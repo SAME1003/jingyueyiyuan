@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>??? · 已上锁</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0a;color:#aaa;font-family:'Courier New',monospace;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.container{max-width:500px;text-align:center;width:100%}
+.lock-icon{width:100px;height:100px;margin:0 auto 30px;position:relative}
+.lock-body{width:80px;height:60px;background:#1a1a1a;border:2px solid #444;border-radius:8px;margin:30px auto 0;display:flex;align-items:center;justify-content:center}
+.lock-shackle{width:50px;height:40px;border:4px solid #444;border-bottom:none;border-radius:25px 25px 0 0;position:absolute;top:0;left:50%;transform:translateX(-50%)}
+.lock-keyhole{width:12px;height:18px;background:#000;border-radius:6px 6px 3px 3px;position:relative}
+.lock-keyhole::after{content:'';position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:6px;height:6px;background:#000;border-radius:50%}
+h1{font-size:24px;color:#888;letter-spacing:4px;margin-bottom:10px}
+.subtitle{font-size:12px;color:#555;letter-spacing:2px;margin-bottom:30px}
+.lock-box{background:#0d0d0d;border:1px solid #222;border-radius:6px;padding:24px;margin-bottom:20px}
+.lock-box h3{color:#aaa;font-size:14px;letter-spacing:2px;margin-bottom:14px}
+.hint{font-size:12px;color:#666;line-height:1.8;margin-bottom:16px;text-align:left}
+.hint .red{color:#8b3030}
+.hint .green{color:#4a9d6f}
+.input-group{display:flex;gap:10px;margin-bottom:14px}
+.input-group input{flex:1;padding:12px;background:#000;border:1px solid #333;color:#00ff00;border-radius:4px;font-size:16px;text-align:center;letter-spacing:4px;font-family:inherit;outline:none}
+.input-group input:focus{border-color:#00ff00}
+.input-group button{padding:12px 24px;background:#001100;border:1px solid #003300;color:#00ff00;border-radius:4px;cursor:pointer;font-size:13px;font-family:inherit;letter-spacing:1px;transition:all .2s}
+.input-group button:hover{background:#003300}
+.error{color:#ff3333;font-size:12px;margin-top:10px;min-height:18px}
+.clues{background:#0a0a0a;border:1px solid #1a1a1a;border-radius:4px;padding:16px;margin-top:20px;text-align:left}
+.clues h4{color:#666;font-size:12px;letter-spacing:1px;margin-bottom:10px}
+.clue-item{font-size:11px;color:#555;line-height:1.8;margin-bottom:6px;padding-left:12px;border-left:2px solid #333}
+.clue-item .num{color:#8b3030;font-weight:bold;margin-right:6px}
+.back{display:inline-block;margin-top:20px;padding:10px 30px;border:1px solid #333;color:#666;font-size:12px;letter-spacing:2px;text-decoration:none;border-radius:4px;transition:all .2s}
+.back:hover{border-color:#8b3030;color:#8b3030}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="lock-icon">
+<div class="lock-shackle"></div>
+<div class="lock-body"><div class="lock-keyhole"></div></div>
+</div>
+<h1>此 页 面 已 上 锁</h1>
+<div class="subtitle">ACCESS DENIED · 需要密码才能访问</div>
+
+<div class="lock-box">
+<h3>▸ 请输入访问密码</h3>
+<div class="hint">
+<p>这个页面记录着景月镇人民医院<span class="red">最深的秘密</span>。</p>
+<p>只有知道密码的人，才能进入。</p>
+<p style="margin-top:10px"><span class="green">提示：</span>密码是一个四位数。</p>
+<p>它藏在医院官网的各个角落。</p>
+<p>张国强的微博、白浩然的保险箱、周驰的笔记本...</p>
+</div>
+<div class="input-group">
+<input type="text" id="password" placeholder="____" maxlength="4" inputmode="numeric">
+<button onclick="checkPassword()">确认</button>
+</div>
+<div class="error" id="error"></div>
+</div>
+
+<div class="clues">
+<h4>▸ 密码线索</h4>
+<div class="clue-item"><span class="num">1.</span> 张国强微博最后一条：摩斯密码 --... ....- = ?</div>
+<div class="clue-item"><span class="num">2.</span> 白浩然办公室保险箱密码：2003（第一层）</div>
+<div class="clue-item"><span class="num">3.</span> 周驰调查笔记最后一页：完整代码 JYZ-2003-B2-OR-???</div>
+<div class="clue-item"><span class="num">4.</span> 神秘代码页面：74是钥匙</div>
+<div class="clue-item"><span class="num">5.</span> 2003年洪水，死亡名单第13人</div>
+<div class="clue-item" style="margin-top:10px;color:#8b3030"><span class="num">★</span> 有些东西，藏在别人的微博里。有些年份，永远不会被忘记。</div>
+</div>
+
+<a href="home.html" class="back">← 返回医院首页</a>
+</div>
+
+<script>
+function checkPassword(){
+  var pwd=document.getElementById('password').value.trim();
+  var error=document.getElementById('error');
+  if(pwd==='7403'||pwd==='0374'){
+    error.style.color='#00ff00';
+    error.textContent='密码正确，正在进入...';
+    setTimeout(function(){location.href='surgery_records.html';},1000);
+  } else if(pwd.length<4){
+    error.style.color='#ff3333';
+    error.textContent='请输入四位密码';
+  } else {
+    error.style.color='#ff3333';
+    error.textContent='密码错误。再想想...';
+    document.getElementById('password').value='';
+  }
+}
+document.getElementById('password').addEventListener('keypress',function(e){
+  if(e.key==='Enter')checkPassword();
+});
+</script>
+</body>
+</html>

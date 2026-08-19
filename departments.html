@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>科室导航 - 景月镇人民医院</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:#f0f4f8;color:#333;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+.top-bar{background:#1a5276;color:#fff;font-size:12px;padding:6px 0}
+.top-bar .container{display:flex;justify-content:space-between;align-items:center}
+.top-bar a{margin-left:15px;opacity:.8}
+header{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);position:sticky;top:0;z-index:100}
+.header-main{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:50px;height:50px;background:linear-gradient(135deg,#2980b9,#1a5276);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:bold}
+.logo-text h1{font-size:22px;color:#1a5276;font-weight:600}
+.logo-text p{font-size:12px;color:#888;letter-spacing:2px}
+.header-right{display:flex;align-items:center;gap:20px}
+.search-box{display:flex;border:1px solid #ddd;border-radius:4px;overflow:hidden}
+.search-box input{border:none;padding:8px 12px;width:200px;outline:none;font-size:13px}
+.search-box button{background:#2980b9;color:#fff;border:none;padding:8px 16px;cursor:pointer;font-size:13px}
+.emergency-btn{background:#c0392b;color:#fff;padding:10px 20px;border-radius:4px;font-size:14px;font-weight:500}
+nav{background:#1a5276}
+nav .container{display:flex}
+nav a{color:#fff;padding:14px 24px;font-size:15px;transition:background .2s}
+nav a:hover,nav a.active{background:#2980b9}
+.breadcrumb{background:#fff;padding:14px 0;font-size:13px;color:#888;border-bottom:1px solid #eee}
+.breadcrumb a{color:#2980b9}
+.page-header{background:linear-gradient(135deg,#1a5276,#2980b9);color:#fff;padding:50px 0;text-align:center}
+.page-header h2{font-size:32px;margin-bottom:8px}
+.page-header p{opacity:.8;font-size:15px}
+.content-section{padding:50px 0}
+.dept-category{margin-bottom:40px}
+.dept-category h3{font-size:20px;color:#1a5276;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid #2980b9}
+.dept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dept-card{background:#fff;border-radius:8px;padding:24px;box-shadow:0 2px 10px rgba(0,0,0,.06);transition:all .3s;cursor:pointer;border:1px solid #eee}
+.dept-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.12);border-color:#2980b9}
+.dept-card-header{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.dept-icon{width:48px;height:48px;background:linear-gradient(135deg,#e8f4f8,#d4eef7);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.dept-card h4{font-size:17px;color:#1a5276}
+.dept-card p{font-size:13px;color:#888;margin-bottom:10px}
+.dept-info{font-size:12px;color:#999;display:flex;gap:12px;flex-wrap:wrap}
+.dept-info span{background:#f5f5f5;padding:2px 8px;border-radius:2px}
+.dept-card.secret{opacity:.6;position:relative}
+.dept-card.secret::after{content:'停诊';position:absolute;top:16px;right:16px;background:#999;color:#fff;font-size:11px;padding:2px 10px;border-radius:2px}
+.dept-card.secret:hover{transform:none;border-color:#eee}
+footer{background:#1a2a3a;color:#aaa;padding:40px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;margin-bottom:30px}
+.footer-about h4{color:#fff;font-size:16px;margin-bottom:14px}
+.footer-about p{font-size:13px;line-height:1.8;margin-bottom:10px}
+.footer-col h5{color:#fff;font-size:14px;margin-bottom:14px}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:8px;font-size:13px}
+.footer-bottom{border-top:1px solid #2a3a4a;padding-top:20px;text-align:center;font-size:12px}
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:12px 24px;border-radius:4px;font-size:14px;z-index:2000;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+body.fear-layer{background:#1a0a0a}
+body.fear-layer header,body.fear-layer .dept-card{background:#2a1515;border-color:#4a2020}
+body.fear-layer .logo-text h1,body.fear-layer .dept-category h3,body.fear-layer .dept-card h4{color:#8b3030}
+@media(max-width:768px){.header-main{flex-direction:column;gap:12px}nav .container{flex-wrap:wrap}nav a{padding:10px 14px;font-size:13px}.dept-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="top-bar"><div class="container"><span>欢迎访问景月镇人民医院官方网站 | 急诊电话：0572-8866120</span><div><a href="#">无障碍浏览</a><a href="#">English</a><a href="easter_egg.html" style="opacity:.3">^_^</a></div></div></div>
+<header><div class="container"><div class="header-main"><div class="logo"><div class="logo-icon">景</div><div class="logo-text"><h1>景月镇人民医院</h1><p>JINGYUE TOWN PEOPLE'S HOSPITAL</p></div></div><div class="header-right"><div class="search-box"><input type="text" id="siteSearch" placeholder="搜索站内信息..."><button onclick="goSearch()">搜索</button></div><a href="#" class="emergency-btn">急诊通道</a></div></div></div></header>
+<nav><div class="container"><a href="home.html">首页</a><a href="about.html">医院介绍</a><a href="departments.html" class="active">科室导航</a><a href="doctors.html">专家团队</a><a href="news.html">新闻动态</a><a href="guide.html">就诊指南</a><a href="contact.html">联系我们</a></div></div></nav>
+<div class="breadcrumb"><div class="container"><a href="home.html">首页</a> / 科室导航</div></div>
+<div class="page-header"><div class="container"><h2>科室导航</h2><p>专业诊疗 全心守护您的健康</p></div></div>
+<section class="content-section"><div class="container">
+<div class="dept-category">
+<h3>临床科室</h3>
+<div class="dept-grid">
+<div class="dept-card" id="neike"><div class="dept-card-header"><div class="dept-icon">❤️</div><h4>内科</h4></div><p>心血管内科、呼吸内科、消化内科、神经内科</p><div class="dept-info"><span>主任医师1名</span><span>床位25张</span></div></div>
+<div class="dept-card" id="waike"><div class="dept-card-header"><div class="dept-icon">🔪</div><h4>外科</h4></div><p>普通外科、骨科、泌尿外科、神经外科</p><div class="dept-info"><span>副主任医师2名</span><span>床位20张</span></div></div>
+<div class="dept-card" id="fuchan"><div class="dept-card-header"><div class="dept-icon">👶</div><h4>妇产科</h4></div><p>妇科、产科、计划生育、妇幼保健</p><div class="dept-info"><span>副主任医师1名</span><span>床位15张</span></div></div>
+<div class="dept-card" id="erke"><div class="dept-card-header"><div class="dept-icon">🧒</div><h4>儿科</h4></div><p>小儿内科、新生儿科、儿童保健</p><div class="dept-info"><span>主治医师2名</span><span>床位10张</span></div></div>
+<div class="dept-card" id="jizhen"><div class="dept-card-header"><div class="dept-icon">🚑</div><h4>急诊科</h4></div><p>24小时急诊救治、创伤急救、中毒救治</p><div class="dept-info"><span>24小时接诊</span><span>抢救室2间</span></div></div>
+<div class="dept-card" id="zhongyi"><div class="dept-card-header"><div class="dept-icon">🌿</div><h4>中医科</h4></div><p>中医内科、针灸推拿、康复理疗</p><div class="dept-info"><span>主治医师1名</span><span>治疗室3间</span></div></div>
+</div>
+</div>
+<div class="dept-category">
+<h3>医技科室</h3>
+<div class="dept-grid">
+<div class="dept-card"><div class="dept-card-header"><div class="dept-icon">🔬</div><h4>医学检验科</h4></div><p>临床检验、生化检验、免疫检验、微生物检验</p><div class="dept-info"><span>全自动生化仪</span><span>每日检测</span></div></div>
+<div class="dept-card"><div class="dept-card-header"><div class="dept-icon">📷</div><h4>医学影像科</h4></div><p>CT、DR、彩超、心电图、脑电图</p><div class="dept-info"><span>16排CT</span><span>彩超2台</span></div></div>
+<div class="dept-card"><div class="dept-card-header"><div class="dept-icon">💊</div><h4>药剂科</h4></div><p>门诊药房、住院药房、中药房、药事管理</p><div class="dept-info"><span>药品500余种</span><span>24小时值班</span></div></div>
+<div class="dept-card"><div class="dept-card-header"><div class="dept-icon">😴</div><h4>麻醉科</h4></div><p>临床麻醉、疼痛治疗、急救复苏</p><div class="dept-info"><span>麻醉师2名</span><span>手术室3间</span></div></div>
+<div class="dept-card secret" onclick="showToast('病理科因设备维护暂停接诊，恢复时间另行通知')"><div class="dept-card-header"><div class="dept-icon">🔬</div><h4>病理科</h4></div><p>组织病理、细胞病理、术中冰冻</p><div class="dept-info"><span>暂停接诊</span></div></div>
+<div class="dept-card secret" onclick="showToast('配型中心因人员调整暂停服务，如需配型请转上级医院')"><div class="dept-card-header"><div class="dept-icon">🧬</div><h4>配型中心</h4></div><p>器官配型、HLA检测、移植前评估</p><div class="dept-info"><span>暂停服务</span></div></div>
+</div>
+</div>
+<div class="dept-category">
+<h3>其他科室</h3>
+<div class="dept-grid">
+<div class="dept-card"><div class="dept-card-header"><div class="dept-icon">👁️</div><h4>眼科</h4></div><p>常见眼病诊治、视力检查、配镜咨询</p></div>
+<div class="dept-card"><div class="dept-card-header"><div class="dept-icon">👂</div><h4>耳鼻喉科</h4></div><p>耳、鼻、咽喉常见疾病诊治</p></div>
+<div class="dept-card"><div class="dept-card-header"><div class="dept-icon">🦷</div><h4>口腔科</h4></div><p>牙体牙髓、牙周病、口腔修复、正畸</p></div>
+<div class="dept-card"><div class="dept-card-header"><div class="dept-icon">🩹</div><h4>皮肤科</h4></div><p>常见皮肤病诊治、性病防治</p></div>
+<div class="dept-card"><div class="dept-card-header"><div class="dept-icon">🏥</div><h4>预防保健科</h4></div><p>预防接种、健康体检、慢病管理</p></div>
+<div class="dept-card" onclick="location.href='underground.html'" style="cursor:pointer"><div class="dept-card-header"><div class="dept-icon">🚪</div><h4>后勤保障部</h4></div><p>物资供应、设备维护、环境卫生、安全保卫</p><div class="dept-info"><span>地下一层</span></div></div>
+</div>
+</div>
+</div></section>
+<div style="margin:40px 0">
+<h3 style="font-size:20px;color:#1a5276;margin-bottom:20px;padding-left:12px;border-left:4px solid #2980b9">▸ 科室环境</h3>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+<div style="border-radius:6px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1)"><img src="emergency_room.jpg" style="width:100%;height:140px;object-fit:cover;display:block"><p style="padding:8px;font-size:12px;color:#666;text-align:center;background:#f8f9fa">急诊科</p></div>
+<div style="border-radius:6px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1)"><img src="ct_room.jpg" style="width:100%;height:140px;object-fit:cover;display:block"><p style="padding:8px;font-size:12px;color:#666;text-align:center;background:#f8f9fa">影像科CT室</p></div>
+<div style="border-radius:6px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1)"><img src="lab_test.jpg" style="width:100%;height:140px;object-fit:cover;display:block"><p style="padding:8px;font-size:12px;color:#666;text-align:center;background:#f8f9fa">医学检验科</p></div>
+<div style="border-radius:6px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1)"><img src="pharmacy.jpg" style="width:100%;height:140px;object-fit:cover;display:block"><p style="padding:8px;font-size:12px;color:#666;text-align:center;background:#f8f9fa">药剂科</p></div>
+<div style="border-radius:6px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1)"><img src="nurse_station.jpg" style="width:100%;height:140px;object-fit:cover;display:block"><p style="padding:8px;font-size:12px;color:#666;text-align:center;background:#f8f9fa">住院部护士站</p></div>
+<div style="border-radius:6px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1)"><img src="pathology_dept.jpg" style="width:100%;height:140px;object-fit:cover;filter:brightness(.7);display:block"><p style="padding:8px;font-size:12px;color:#666;text-align:center;background:#f8f9fa">病理科（暂停接诊）</p></div>
+</div>
+</div>
+<footer><div class="container"><div class="footer-grid"><div class="footer-about"><h4>景月镇人民医院</h4><p>地址：江南省月城市景月镇健康路8号</p><p>邮编：313300</p><p>急诊电话：0572-8866120</p></div><div class="footer-col"><h5>快速导航</h5><ul><li><a href="home.html">首页</a></li><li><a href="about.html">医院介绍</a></li><li><a href="departments.html">科室导航</a></li></ul></div><div class="footer-col"><h5>患者服务</h5><ul><li><a href="guide.html">就诊指南</a></li><li><a href="#">预约挂号</a></li><li><a href="contact.html">联系我们</a></li></ul></div><div class="footer-col"><h5>友情链接</h5><ul><li><a href="#">月城市卫生局</a></li><li><a href="#">江南省卫健委</a></li></ul></div></div><div class="footer-bottom"><p>© 2024 景月镇人民医院 版权所有</p><p>备案号：浙ICP备05012346号</p></div></div></footer>
+<div class="toast" id="toast"></div>
+<script>
+function goSearch(){var q=document.getElementById('siteSearch').value.trim();if(!q){showToast('请输入搜索关键词');return;}if(q.includes('白浩然')||q.includes('管理员')){location.href='admin_log.html';return;}if(q.includes('配型')||q.includes('器官')){location.href='matching_list.html';return;}if(q.includes('失踪')||q.includes('儿童')||q.includes('拐卖')){location.href='missing_children.html';return;}if(q.includes('地下')||q.includes('手术室')){location.href='underground.html';return;}if(q.includes('2003')||q.includes('洪水')){location.href='flood_archive.html';return;}if(q.includes('摩斯')||q.includes('密码')||q.includes('74')){location.href='easter_egg.html';return;}if(q.includes('手术')||q.includes('记录')){location.href='surgery_records.html';return;}if(q.includes('办公室')||q.includes('402')){location.href='bai_office.html';return;}showToast('未找到相关结果');}
+function showToast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2500);}
+document.getElementById('siteSearch').addEventListener('keypress',function(e){if(e.key==='Enter')goSearch();});
+(function(){try{var fear=sessionStorage.getItem('hospital_fear');if(fear==='1'){document.body.classList.add('fear-layer');}}catch(e){}})();
+</script>
+</body>
+</html>

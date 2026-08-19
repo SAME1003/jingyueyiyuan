@@ -1,0 +1,346 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>副院长办公室 - 景月镇人民医院</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:#0a0a0a;color:#aaa;line-height:1.8}
+a{text-decoration:none;color:inherit}
+.container{max-width:1000px;margin:0 auto;padding:40px 20px}
+.header{text-align:center;margin-bottom:30px;padding-bottom:20px;border-bottom:1px solid #222}
+.header h1{color:#8b0000;font-size:24px;letter-spacing:6px;margin-bottom:8px}
+.header .sub{font-size:12px;color:#555;letter-spacing:2px}
+.room-intro{background:#0d0d0d;border:1px solid #222;border-radius:6px;padding:20px;margin-bottom:30px;font-size:13px;color:#777;line-height:2}
+.room-intro .red{color:#8b0000}
+.section{margin-bottom:30px}
+.section-title{color:#8b0000;font-size:16px;letter-spacing:2px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid #222;display:flex;align-items:center;gap:10px}
+.section-title::before{content:'';width:4px;height:16px;background:#8b0000}
+.desk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
+.desk-item{background:#0d0d0d;border:1px solid #222;border-radius:6px;padding:16px;text-align:center;cursor:pointer;transition:all .3s}
+.desk-item:hover{border-color:#8b0000;transform:translateY(-2px)}
+.desk-item .icon{font-size:32px;margin-bottom:10px;filter:grayscale(.5)}
+.desk-item h4{font-size:13px;color:#aaa;margin-bottom:6px}
+.desk-item p{font-size:11px;color:#555}
+.desk-item.secret{border-color:#4a2020}
+.desk-item.secret .icon{filter:grayscale(.2) sepia(.5)}
+.drawer{background:#0d0d0d;border:1px solid #222;border-radius:6px;padding:20px;margin-bottom:16px;display:none}
+.drawer.show{display:block;animation:fadeIn .5s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+.drawer h4{color:#8b0000;font-size:14px;margin-bottom:12px}
+.drawer p{font-size:13px;color:#888;line-height:2;margin-bottom:10px}
+.drawer .quote{background:#111;border-left:3px solid #8b0000;padding:12px 16px;margin:12px 0;font-size:12px;color:#999;font-style:italic}
+.drawer .quote .author{display:block;text-align:right;margin-top:8px;color:#666;font-style:normal}
+.photo-wall{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.photo-frame{background:#111;border:1px solid #333;padding:8px;border-radius:4px;text-align:center;cursor:pointer;transition:all .3s}
+.photo-frame:hover{border-color:#8b0000}
+.photo-frame .photo{height:100px;background:#222;border-radius:2px;display:flex;align-items:center;justify-content:center;color:#444;font-size:11px;margin-bottom:8px;position:relative;overflow:hidden}
+.photo-frame .photo.crossed::after{content:'✕';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8b0000;font-size:40px;font-weight:bold;background:rgba(0,0,0,.3)}
+.photo-frame .caption{font-size:10px;color:#666}
+.cert-wall{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:20px}
+.cert{background:#111;border:1px solid #333;border-radius:4px;padding:14px;text-align:center}
+.cert h5{color:#aaa;font-size:13px;margin-bottom:6px}
+.cert p{font-size:11px;color:#666}
+.cert .year{color:#8b0000;font-size:12px;margin-top:6px}
+.safe-box{background:#111;border:2px solid #4a2020;border-radius:6px;padding:24px;text-align:center;margin:20px 0}
+.safe-box h4{color:#8b0000;font-size:16px;margin-bottom:12px;letter-spacing:2px}
+.safe-box p{font-size:12px;color:#666;margin-bottom:16px}
+.safe-input{display:flex;gap:10px;justify-content:center;align-items:center}
+.safe-input input{width:120px;padding:10px;text-align:center;font-size:18px;letter-spacing:4px;background:#000;border:1px solid #4a2020;color:#8b0000;border-radius:4px;outline:none;font-family:monospace}
+.safe-input button{background:#8b0000;color:#fff;border:none;padding:10px 20px;border-radius:4px;cursor:pointer;font-size:13px}
+.safe-content{display:none;margin-top:20px;padding:16px;background:#0a0000;border:1px solid #8b0000;border-radius:4px;text-align:left}
+.safe-content.show{display:block;animation:fadeIn .5s}
+.safe-content h5{color:#8b0000;font-size:14px;margin-bottom:10px}
+.safe-content p{font-size:12px;color:#999;line-height:2;margin-bottom:8px}
+.nav-links{margin-top:30px;padding-top:20px;border-top:1px solid #222;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.nav-links a{color:#2980b9;font-size:12px;border:1px solid #2980b9;padding:10px 16px;border-radius:4px;letter-spacing:1px}
+.nav-links a:hover{background:#2980b9;color:#fff}
+.nav-links a.danger{color:#8b0000;border-color:#8b0000}
+.nav-links a.danger:hover{background:#8b0000;color:#fff}
+@media(max-width:768px){.desk-grid{grid-template-columns:repeat(2,1fr)}.photo-wall{grid-template-columns:repeat(2,1fr)}.cert-wall{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>副 院 长 办 公 室</h1>
+<div class="sub">行政楼 4楼 402室 · 白浩然 · 非请勿入</div>
+</div>
+
+<div class="room-intro">
+<p>你推开了402室的门。办公室里很暗，窗帘拉着，只有桌上的一盏台灯亮着。</p>
+<div style="margin:20px 0;border-radius:6px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.5)"><img src="bai_office_room.jpg" alt="白浩然办公室" style="width:100%;display:block"></div>
+<p style="font-size:12px;color:#666;text-align:center;margin-top:8px">▲ 402室 · 副院长办公室</p>
+<p>空气里有一股<span class="red">消毒水和某种说不清的味道</span>混合在一起。</p>
+<p>办公桌很整洁，文件摆放得一丝不苟。墙上挂着几幅证书和照片。</p>
+<p style="margin-top:10px;color:#8b0000">你注意到，办公桌的抽屉有一个是锁着的。</p>
+<p style="color:#8b0000">还有墙角的那个保险箱...密码是多少？</p>
+</div>
+
+<!-- 办公桌物品 -->
+<div class="section">
+<div class="section-title">办公桌</div>
+<div class="desk-grid">
+<div class="desk-item" onclick="toggleDrawer('diary')">
+<div class="icon">📓</div>
+<h4>私人日记</h4>
+<p>黑色封皮，带锁</p>
+</div>
+<div class="desk-item" onclick="toggleDrawer('photo')">
+<div class="icon">🖼️</div>
+<h4>相框</h4>
+<p>里面的人脸被划掉了</p>
+</div>
+<div class="desk-item secret" onclick="toggleDrawer('key')">
+<div class="icon">🔑</div>
+<h4>钥匙</h4>
+<p>刻着"井"字，生锈</p>
+</div>
+<div class="desk-item" onclick="toggleDrawer('letter')">
+<div class="icon">✉️</div>
+<h4>未寄出的信</h4>
+<p>收件人：张明德</p>
+</div>
+<div class="desk-item" onclick="toggleDrawer('medicine')">
+<div class="icon">💊</div>
+<h4>药瓶</h4>
+<p>标签已被撕掉</p>
+</div>
+<div class="desk-item secret" onclick="toggleDrawer('knife')">
+<div class="icon">🔪</div>
+<h4>手术刀</h4>
+<p>还带着褐色污渍</p>
+</div>
+</div>
+
+<!-- 抽屉内容 -->
+<div class="drawer" id="diary">
+<h4>📓 私人日记（节选）</h4>
+<div class="quote">
+"2003年7月14日。洪水来了。一切都在按照计划进行。张国强那个傻子还在救人，他看到了地下二层的入口。我告诉他那是旧仓库，他信了。但他的眼神...他没有完全相信。没关系，井底的东西已经等了很久了。"
+<span class="author">—— 7月14日 深夜</span>
+</div>
+<div class="quote">
+"2003年7月15日。手术很成功。从今天起，世界上再没有原来的我了。张明德手抖得厉害，但还能用。他知道得太多了，但现在还需要他。等他没用了...再说。"
+<span class="author">—— 7月15日 清晨</span>
+</div>
+<div class="quote">
+"2007年10月8日。周驰查到了医院。他以为自己在调查井水上游污染。蠢货。他的配型很稀有，三个器官卖了个好价钱。他的家人已经'妥善安置'了。以后调查这种事，应该早点处理。"
+<span class="author">—— 10月8日 凌晨</span>
+</div>
+<div class="quote">
+"2024年3月15日。又一个好奇的人打开了网站。你的IP已经被定位了。你以为你在调查真相吗？你只是在自己走进手术室而已。我在地下二层等你。"
+<span class="author">—— 今天</span>
+</div>
+</div>
+
+<div class="drawer" id="photo">
+<h4>🖼️ 相框</h4>
+<p>相框里是一张合影，看起来是2003年抗洪救灾后，医院领导班子的合照。</p>
+<p>照片上有7个人，站在医院大楼前。每个人都在笑，除了一个人。</p>
+<p style="color:#8b0000">站在最右边的那个人，脸被用刀片仔细地划掉了。划痕很深，几乎要把照片划破。</p>
+<p>照片背面写着一行字，墨迹已经褪色：</p>
+<div class="quote">"2003年7月，抗洪救灾表彰大会。左起：王建国、李秀英、张明德、赵志明、孙丽华、周驰、<span style="color:#8b0000">白浩然</span>。"</div>
+<p style="margin-top:10px;color:#666">你数了数，照片上只有6个人的脸是完整的。第7个...被划掉了。</p>
+<p style="color:#8b0000">被划掉的那个人，站的位置和白浩然现在办公室里的其他照片...不太一样。</p>
+</div>
+
+<div class="drawer" id="key">
+<h4>🔑 刻着"井"字的钥匙</h4>
+<p>一把生锈的铁钥匙，大约5厘米长。钥匙柄上刻着一个字：<span style="color:#8b0000;font-size:18px">井</span></p>
+<p>钥匙上还挂着一个小标签，标签已经泛黄，上面用钢笔写着：</p>
+<div class="quote">"2003年7月14日，从第13人身上取得。身份不明。口袋中唯一物品。"</div>
+<p style="margin-top:10px">你想起了洪水档案里的记录：第13人，身份不明，口袋中有一枚刻"井"字的钥匙。</p>
+<p style="color:#8b0000">这把钥匙...是从一个死人身上拿下来的。</p>
+<p style="color:#8b0000">而白浩然把它放在自己的办公桌里。</p>
+<p style="margin-top:10px;color:#666">这把钥匙能打开什么？北井？地下二层？还是...白浩然真正的身份？</p>
+</div>
+
+<div class="drawer" id="letter">
+<h4>✉️ 未寄出的信（收件人：张明德）</h4>
+<p>信封上写着"张明德 亲启"，但没有贴邮票，也没有写地址。</p>
+<p>信纸已经泛黄，字迹是白浩然的：</p>
+<div class="quote">
+"明德兄：<br><br>
+好久不见。听说你在外地开了个小诊所，生意还好吗？<br><br>
+2003年的事，已经过去这么多年了。我以为你会忘记，但你每次写信来问，我都不知道该怎么回。<br><br>
+有些事，知道了反而不好。你是聪明人，应该明白我的意思。<br><br>
+你的配型样本，我还留着。如果有一天你想'回来看看'，随时欢迎。<br><br>
+地下二层的灯，一直为你亮着。<br><br>
+—— 白浩然 2015年3月"
+</div>
+<p style="margin-top:10px;color:#8b0000">这封信从未寄出。白浩然把它放在抽屉里，像是在等一个合适的时机。</p>
+<p style="color:#666">张明德...他知道多少？他还活着吗？</p>
+</div>
+
+<div class="drawer" id="medicine">
+<h4>💊 药瓶（标签已被撕掉）</h4>
+<p>一个棕色的玻璃药瓶，容量大约100ml。标签已经被仔细地撕掉了，瓶身上还残留着胶水的痕迹。</p>
+<p>瓶子里还剩大约半瓶白色药片。</p>
+<p>你拧开瓶盖，闻了闻。有一股<span style="color:#8b0000">淡淡的杏仁味</span>。</p>
+<div class="quote">
+"杏仁味...氰化物？不，氰化物是苦杏仁味。这个更淡一些。"<br><br>
+"是安眠药？还是...某种镇静剂？"<br><br>
+"白浩然为什么要在办公室里放一瓶没有标签的药？"
+</div>
+<p style="margin-top:10px;color:#666">你想起了手术记录里的麻醉方式：乙醚、静脉镇静...还有"未使用麻醉"。</p>
+<p style="color:#8b0000">这瓶药...是给谁准备的？</p>
+</div>
+
+<div class="drawer" id="knife">
+<h4>🔪 手术刀（带褐色污渍）</h4>
+<p>一把标准的外科手术刀，刀柄是不锈钢的，刀片已经有些生锈。</p>
+<p>刀刃上有褐色的污渍，已经干涸了。看起来不像是最近留下的。</p>
+<p>你把手术刀翻过来，看到刀柄上刻着一行小字：</p>
+<div class="quote">"JYZ-2003-OR-B-001"<br><br>
+（景月镇人民医院 2003年 旧手术室B 第1号）</div>
+<p style="margin-top:10px">这把手术刀...是2003年地下二层旧手术室B的。</p>
+<p>按照医院记录，旧手术室B在2003年9月就已经"停止使用"了。</p>
+<p style="color:#8b0000">但这把手术刀上的污渍...是2003年留下的，还是...最近？</p>
+<p style="color:#8b0000">白浩然为什么要把一把用过的手术刀放在自己的办公桌里？</p>
+<p style="margin-top:10px;color:#666">是纪念？是警告？还是...他还在用？</p>
+</div>
+</div>
+
+<!-- 照片墙 -->
+<div class="section">
+<div class="section-title">照片墙</div>
+<div class="photo-wall">
+<div class="photo-frame" onclick="showToast('2003年抗洪救灾表彰大会，第7人面部被划掉')">
+<div class="photo crossed">合影</div>
+<div class="caption">2003年 表彰大会</div>
+</div>
+<div class="photo-frame" onclick="showToast('白浩然上任副院长时的照片，表情僵硬')">
+<div class="photo">上任照</div>
+<div class="caption">2003年 上任</div>
+</div>
+<div class="photo-frame" onclick="showToast('医院新门诊大楼落成典礼，白浩然站在角落')">
+<div class="photo">落成典礼</div>
+<div class="caption">2015年 新大楼</div>
+</div>
+<div class="photo-frame" onclick="showToast('一张空椅子的照片，椅子上放着一件白大褂')">
+<div class="photo">空椅子</div>
+<div class="caption">？？？</div>
+</div>
+<div class="photo-frame" onclick="showToast('北井的照片，井口被木板封着')">
+<div class="photo">北井</div>
+<div class="caption">景月镇 北井</div>
+</div>
+<div class="photo-frame" onclick="showToast('地下二层走廊的照片，灯光闪烁')">
+<div class="photo">走廊</div>
+<div class="caption">地下二层</div>
+</div>
+<div class="photo-frame" onclick="showToast('一张儿童的照片，背面写着编号HLA-2010-034')">
+<div class="photo crossed">儿童</div>
+<div class="caption">编号 034</div>
+</div>
+<div class="photo-frame" onclick="showToast('一面白墙，什么都没有。但照片角落有一个影子')">
+<div class="photo">白墙</div>
+<div class="caption">？？？</div>
+</div>
+</div>
+</div>
+
+<!-- 证书墙 -->
+<div class="section">
+<div class="section-title">荣誉证书</div>
+<div class="cert-wall">
+<div class="cert">
+<h5>抗洪抢险先进个人</h5>
+<p>2003年度 · 景月镇政府</p>
+<div class="year">2003年</div>
+</div>
+<div class="cert">
+<h5>优秀医院管理者</h5>
+<p>2008年度 · 月城市卫生局</p>
+<div class="year">2008年</div>
+</div>
+<div class="cert">
+<h5>卫生系统先进工作者</h5>
+<p>2015年度 · 江南省卫健委</p>
+<div class="year">2015年</div>
+</div>
+<div class="cert">
+<h5>优秀共产党员</h5>
+<p>2020年度 · 景月镇党委</p>
+<div class="year">2020年</div>
+</div>
+</div>
+<p style="font-size:12px;color:#555;text-align:center;margin-top:10px">每一张证书的背后，都有一条人命。</p>
+</div>
+
+<!-- 保险箱 -->
+<div class="section">
+<div class="section-title">墙角的保险箱</div>
+<div class="safe-box">
+<h4>🔒 电子保险箱</h4>
+<p>一个黑色的电子保险箱，嵌在墙角。屏幕上显示"请输入密码"。</p>
+<p style="color:#8b0000">密码提示：白浩然最在意的数字？</p>
+<div class="safe-input">
+<input type="text" id="safeCode" placeholder="四位密码" maxlength="4">
+<button onclick="checkSafe()">确认</button>
+</div>
+<div class="safe-content" id="safeContent">
+<h5>🔓 保险箱内容</h5>
+<p>保险箱里有一个文件夹，封面写着"井"字。</p>
+<p>文件夹里是一叠泛黄的纸，最上面一张写着：</p>
+<div class="quote" style="color:#999">
+"景月镇北井 井下空间 测绘图<br>
+深度：约18米<br>
+井底空间：约40平方米<br>
+连通：地下二层 旧手术室B<br>
+状态：已封井（2003年7月）<br>
+实际状态：<span style="color:#8b0000">仍在使用</span>"
+</div>
+<p style="margin-top:10px">文件夹里还有一张名单，上面写着12个名字，每个名字后面都有一个编号。</p>
+<p style="color:#8b0000">名单的最后，有一行用红笔写的字：</p>
+<p style="color:#8b0000;font-size:14px;text-align:center">"第13个，是我。"</p>
+<p style="margin-top:10px;color:#666">你终于明白了。白浩然不是原来的白浩然。他是从井底爬出来的第13个人。他取代了真正的白浩然，然后...用这个身份，继续了21年。</p>
+<p style="color:#8b0000">而井底，还有12个孩子在等。</p>
+</div>
+</div>
+</div>
+
+<div class="nav-links">
+<a href="home.html">← 离开办公室</a>
+<a href="admin_log.html" class="danger">管理员日志 →</a>
+<a href="surgery_records.html" class="danger">手术记录 →</a>
+<a href="underground.html" class="danger">地下二层 →</a>
+<a href="ending.html" class="danger">面对结局 →</a>
+</div>
+</div>
+
+<div class="toast" id="toast" style="position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:12px 24px;border-radius:4px;font-size:14px;z-index:2000;opacity:0;transition:opacity .3s;pointer-events:none"></div>
+
+<script>
+function toggleDrawer(id){
+  var d=document.getElementById(id);
+  if(d.classList.contains('show')){d.classList.remove('show');}
+  else{
+    document.querySelectorAll('.drawer').forEach(function(x){x.classList.remove('show');});
+    d.classList.add('show');
+    d.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
+function showToast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.style.opacity='1';
+  setTimeout(function(){t.style.opacity='0';},2500);
+}
+function checkSafe(){
+  var code=document.getElementById('safeCode').value;
+  if(code==='2003'||code==='0714'||code==='0013'){
+    document.getElementById('safeContent').classList.add('show');
+    showToast('密码正确');
+  } else {
+    showToast('密码错误，再想想...');
+  }
+}
+(function(){
+  try{sessionStorage.setItem('hospital_fear','1');}catch(e){}
+  document.body.style.background='#000';
+})();
+</script>
+</body>
+</html>

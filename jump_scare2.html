@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>???</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#000}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000}
+.face{width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#1a1a1a 0%,#000 70%);display:flex;align-items:center;justify-content:center;position:relative;animation:zoom 3s forwards}
+@keyframes zoom{0%{transform:scale(0.1);opacity:0}50%{transform:scale(1.2);opacity:1}100%{transform:scale(2);opacity:1}}
+.eyes{display:flex;gap:40px;margin-bottom:20px}
+.eye{width:50px;height:50px;background:#ff0000;border-radius:50%;box-shadow:0 0 30px rgba(255,0,0,.8);animation:blink 2s infinite}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(0.1)}}
+.mouth{width:120px;height:40px;border-bottom:4px solid #ff0000;border-radius:0 0 60px 60px}
+.text{position:absolute;bottom:15%;left:0;right:0;text-align:center;font-size:48px;color:#ff0000;letter-spacing:10px;font-weight:bold;text-shadow:0 0 30px rgba(255,0,0,.6);opacity:0;animation:fadeIn .5s forwards 2s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.subtext{position:absolute;bottom:10%;left:0;right:0;text-align:center;font-size:18px;color:#ff0000;letter-spacing:4px;opacity:0;animation:fadeIn .5s forwards 2.5s}
+</style>
+<script src="audio.js"></script>
+</head>
+<body onload="setTimeout(function(){HospitalAudio.unlock();HospitalAudio.jumpscareSound();},500)">
+<div class="screen">
+<div class="face">
+<div style="text-align:center">
+<div class="eyes"><div class="eye"></div><div class="eye"></div></div>
+<div class="mouth"></div>
+</div>
+</div>
+<div class="text">别 回 头</div>
+<div class="subtext">他就在你身后</div>
+</div>
+<script>
+setTimeout(function(){
+  location.href='admin_log.html';
+},4000);
+</script>
+</body>
+</html>

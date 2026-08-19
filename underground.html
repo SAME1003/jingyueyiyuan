@@ -1,0 +1,181 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地下二层 - 景月镇人民医院</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Courier New',monospace;background:#000;color:#8b0000;line-height:1.8;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.container{max-width:900px;margin:0 auto;padding:40px 20px}
+.flicker{animation:flicker 3s infinite}
+@keyframes flicker{0%,100%{opacity:1}50%{opacity:.8}52%{opacity:.4}54%{opacity:.9}}
+.header{text-align:center;margin-bottom:40px;padding-bottom:20px;border-bottom:1px solid #4a0000}
+.header h1{color:#c0392b;font-size:28px;letter-spacing:8px;margin-bottom:10px;text-shadow:0 0 20px rgba(192,57,43,.5)}
+.header .sub{font-size:12px;color:#666;letter-spacing:2px}
+.warning-box{background:#1a0000;border:1px solid #4a0000;padding:20px;border-radius:4px;margin-bottom:30px}
+.warning-box h3{color:#c0392b;font-size:14px;letter-spacing:4px;margin-bottom:10px}
+.warning-box p{font-size:12px;color:#888;line-height:1.8}
+.room{margin-bottom:40px;padding:20px;background:#0a0000;border:1px solid #2a0000;border-radius:4px}
+.room-title{color:#c0392b;font-size:16px;letter-spacing:2px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #2a0000}
+.room-desc{font-size:13px;color:#666;line-height:2;margin-bottom:14px}
+.room-desc .red{color:#c0392b}
+.room-desc .blink{animation:blink 1s infinite}
+@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+.equipment-list{list-style:none;padding-left:0}
+.equipment-list li{font-size:12px;color:#555;padding:6px 0;border-bottom:1px dashed #1a0000}
+.equipment-list li::before{content:'▸ ';color:#4a0000}
+.log-entry{background:#050000;border-left:2px solid #4a0000;padding:12px 16px;margin-bottom:12px;font-size:12px;color:#555}
+.log-entry .date{color:#c0392b;font-weight:bold;margin-right:10px}
+.log-entry .content{color:#666}
+.screen{background:#000;border:2px solid #2a0000;border-radius:4px;padding:20px;margin:20px 0;font-family:'Courier New',monospace;min-height:150px}
+.screen .line{font-size:12px;color:#00ff00;line-height:1.8;opacity:.8}
+.screen .line.error{color:#ff0000}
+.screen .line.warning{color:#ffff00}
+.drip{position:fixed;top:0;left:50%;width:2px;height:100%;background:linear-gradient(to bottom,transparent,#8b0000,transparent);opacity:.3;animation:drip 4s infinite}
+@keyframes drip{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
+.heartbeat{position:fixed;bottom:20px;right:20px;font-size:11px;color:#4a0000;letter-spacing:1px}
+.heartbeat .pulse{display:inline-block;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.nav-links{margin-top:40px;padding-top:20px;border-top:1px solid #2a0000;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.nav-links a{color:#c0392b;font-size:12px;border:1px solid #4a0000;padding:10px 18px;border-radius:4px;letter-spacing:1px;transition:all .2s}
+.nav-links a:hover{background:#4a0000;color:#fff}
+.nav-links a.back{color:#666;border-color:#333}
+@media(max-width:768px){.container{padding:20px 15px}.header h1{font-size:20px;letter-spacing:4px}}
+</style>
+<script src="audio.js"></script>
+</head>
+<body onload="setTimeout(function(){HospitalAudio.unlock();HospitalAudio.startAmbient(45,0.08);},500)">
+<div class="drip"></div>
+<div class="heartbeat"><span class="pulse">♥</span> 心率监测：正常 <span class="pulse">♥</span></div>
+<div class="container flicker">
+<div class="header">
+<h1>地 下 二 层</h1>
+<div class="sub">B2 FLOOR · 旧手术室 · 设备机房 · 档案室</div>
+<div class="sub" style="margin-top:8px;color:#4a0000">你不应该来这里</div>
+</div>
+
+<div class="warning-box">
+<h3>⚠ 非授权区域 禁止进入</h3>
+<p>本区域为医院旧手术室及设备机房，因设备老化已停止使用。未经白浩然副院长授权，任何人不得进入。</p>
+<p style="margin-top:8px;color:#c0392b">电梯按钮已经被拆除。你是怎么下来的？</p>
+</div>
+
+<div class="room">
+<div class="room-title">▸ 旧手术室 A</div>
+<div style="margin-bottom:16px;border-radius:4px;overflow:hidden;border:1px solid #2a0000">
+<img src="underground_or.jpg" alt="旧手术室" style="width:100%;height:250px;object-fit:cover;filter:brightness(.6) contrast(1.1)">
+</div>
+<div class="room-desc">
+<p>手术台还在。上面的<span class="red">污渍</span>已经干涸了，呈现出深褐色。</p>
+<p>无影灯还亮着，发出<span class="blink">微弱的闪烁</span>。灯泡应该早就坏了。</p>
+<p>器械盘里还放着手术刀、止血钳、缝合针。上面有<span class="red">锈迹</span>，还有一些...其他的东西。</p>
+<p>墙角有一个冷藏柜。温度显示<span class="red">4°C</span>。柜门半开着，里面放着一些<span class="red">标签模糊的容器</span>。</p>
+</div>
+<ul class="equipment-list">
+<li>手术台 × 2（其中一张有绑带痕迹）</li>
+<li>无影灯 × 1（仍在工作，原因不明）</li>
+<li>麻醉机 × 1（乙醚罐已空）</li>
+<li>器械盘 × 3（手术刀、止血钳、缝合针）</li>
+<li>冷藏柜 × 1（温度4°C，内有未知样本）</li>
+<li>生命体征监护仪 × 1（屏幕显示：<span class="red">— — —</span>）</li>
+</ul>
+</div>
+
+<div class="room">
+<div class="room-title">▸ 旧手术室 B</div>
+<div class="room-desc">
+<p>这间手术室更大。中间有一个<span class="red">奇怪的装置</span>，看起来像是手术台和某种机器的结合体。</p>
+<p>地上有<span class="red">拖拽的痕迹</span>，从手术台一直延伸到墙角的暗门。</p>
+<p>墙上挂着一块白板，上面用红色记号笔写着一些<span class="red">编号和日期</span>：</p>
+<p style="margin-left:20px;color:#c0392b">HLA-2003-013 → 07/15 → 已完成</p>
+<p style="margin-left:20px;color:#c0392b">HLA-2005-089 → 10/08 → 已完成</p>
+<p style="margin-left:20px;color:#c0392b">HLA-2024-008 → 03/10 → <span class="blink">待处理</span></p>
+</div>
+</div>
+
+<div class="room">
+<div class="room-title">▸ 冷藏室</div>
+<div class="room-desc">
+<p>温度很低。你呼出的气变成了<span class="red">白雾</span>。</p>
+<p>一排排金属抽屉整齐地排列着。每个抽屉上都有一个标签，写着编号和日期。</p>
+<p>有些抽屉是空的。有些...<span class="red">你不想打开</span>。</p>
+<p>最里面有一个较大的冷藏柜，上面写着<span class="red">"稀有型号 待匹配"</span>。</p>
+</div>
+</div>
+
+<div class="room">
+<div class="room-title">▸ 档案室</div>
+<div style="margin:16px 0;border-radius:4px;overflow:hidden"><img src="underground_archive.jpg" alt="地下档案室" style="width:100%;height:220px;object-fit:cover;filter:brightness(.5) contrast(1.1)"></div>
+<p style="font-size:12px;color:#555;text-align:center;margin-top:8px">▲ 地下二层档案室 · 247份配型样本存放于此</p>
+<div class="room-desc">
+<p>文件堆积如山。大部分已经泛黄，有些被<span class="red">水浸泡过</span>（2003年的洪水？）。</p>
+<p>你随手翻开一本。里面是<span class="red">配型单和手术记录</span>，日期从2003年一直到最近。</p>
+<p>每一份记录上都有一个签名：<span class="red">白浩然</span>。</p>
+<p>墙角有一个碎纸机，里面还有一些<span class="red">未完全销毁的文件</span>。</p>
+</div>
+</div>
+
+<div class="screen">
+<div class="line">[系统启动] 景月镇人民医院 地下二层 监控系统 v2.1</div>
+<div class="line">[2024-03-15 03:47:12] 监控A1：正常</div>
+<div class="line">[2024-03-15 03:47:12] 监控A2：正常</div>
+<div class="line">[2024-03-15 03:47:13] 监控B1（旧手术室A）：<span class="warning">信号干扰</span></div>
+<div class="line">[2024-03-15 03:47:14] 监控B2（旧手术室B）：<span class="error">离线</span></div>
+<div class="line">[2024-03-15 03:47:15] 冷藏室温度：4.2°C <span class="warning">（略高）</span></div>
+<div class="line">[2024-03-15 03:47:16] 电梯B2：<span class="error">已拆除</span></div>
+<div class="line">[2024-03-15 03:47:18] <span class="error">检测到未授权人员进入</span></div>
+<div class="line">[2024-03-15 03:47:19] 位置：旧手术室B</div>
+<div class="line">[2024-03-15 03:47:20] <span class="error">通知管理员...</span></div>
+<div class="line">[2024-03-15 03:47:21] 管理员白浩然：<span class="error">已收到</span></div>
+<div class="line">[2024-03-15 03:47:22] <span class="blink">管理员正在前往地下二层...</span></div>
+</div>
+
+<div class="warning-box" style="border-color:#c0392b;margin-top:30px">
+<h3 style="color:#c0392b">你听到了脚步声</h3>
+<p>从走廊的尽头传来。很慢，很有节奏。</p>
+<p>一步...一步...一步...</p>
+<p style="margin-top:10px;color:#c0392b;font-size:14px">他来了。</p>
+<p style="margin-top:10px;color:#666">你应该跑。但你知道，已经来不及了。</p>
+<div style="margin-top:20px;text-align:center">
+<div style="margin:30px 0">
+<h3 style="font-size:18px;color:#8b0000;margin-bottom:16px;letter-spacing:2px">⚠ 地下区域其他位置</h3>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+<div style="border-radius:4px;overflow:hidden;position:relative"><img src="morgue.jpg" style="width:100%;height:120px;object-fit:cover;filter:brightness(.5) contrast(1.1);display:block"><div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.7);padding:6px;font-size:11px;color:#aaa;text-align:center;letter-spacing:1px">太平间 B1-01</div></div>
+<div style="border-radius:4px;overflow:hidden;position:relative"><img src="abandoned_ward.jpg" style="width:100%;height:120px;object-fit:cover;filter:brightness(.5) contrast(1.1);display:block"><div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.7);padding:6px;font-size:11px;color:#aaa;text-align:center;letter-spacing:1px">废弃病房 B2-03</div></div>
+<div style="border-radius:4px;overflow:hidden;position:relative"><img src="hospital_elevator.jpg" style="width:100%;height:120px;object-fit:cover;filter:brightness(.5) contrast(1.1);display:block"><div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.7);padding:6px;font-size:11px;color:#aaa;text-align:center;letter-spacing:1px">货梯 B2</div></div>
+<div style="border-radius:4px;overflow:hidden;position:relative"><img src="hospital_stairs.jpg" style="width:100%;height:120px;object-fit:cover;filter:brightness(.5) contrast(1.1);display:block"><div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.7);padding:6px;font-size:11px;color:#aaa;text-align:center;letter-spacing:1px">消防通道</div></div>
+<div style="border-radius:4px;overflow:hidden;position:relative"><img src="underground_parking.jpg" style="width:100%;height:120px;object-fit:cover;filter:brightness(.5) contrast(1.1);display:block"><div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.7);padding:6px;font-size:11px;color:#aaa;text-align:center;letter-spacing:1px">地下停车场 B3</div></div>
+<div style="border-radius:4px;overflow:hidden;position:relative;background:#1a0000;display:flex;align-items:center;justify-content:center;height:120px"><span style="color:#8b0000;font-size:14px;letter-spacing:4px">???</span></div>
+</div>
+<p style="font-size:11px;color:#555;margin-top:12px;text-align:center">* 以上区域均已封锁，未经授权不得进入</p>
+</div>
+<a href="ending.html" style="display:inline-block;padding:14px 40px;background:#c0392b;color:#fff;border-radius:4px;font-size:14px;letter-spacing:4px;text-decoration:none;animation:pulse 2s infinite">面对结局 →</a>
+</div>
+</div>
+
+<div class="nav-links">
+<a href="home.html" class="back">← 逃回地面</a>
+<a href="admin_log.html">管理员日志 →</a>
+<a href="matching_list.html">配型数据库 →</a>
+<a href="missing_children.html">失踪儿童 →</a>
+<a href="surgery_records.html">手术记录 →</a>
+<a href="bai_office.html">副院长办公室 →</a>
+<a href="easter_egg.html">??? →</a>
+</div>
+</div>
+<script>
+(function(){
+  try{sessionStorage.setItem('hospital_fear','1');}catch(e){}
+  // 随机闪烁
+  setInterval(function(){
+    if(Math.random()>0.9){
+      document.body.style.opacity='0.5';
+      setTimeout(function(){document.body.style.opacity='1';},100);
+    }
+  },2000);
+})();
+</script>
+</body>
+</html>

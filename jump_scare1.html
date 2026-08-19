@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>!!!</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#000}
+.jumpscare{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000;animation:shake .1s infinite}
+@keyframes shake{0%,100%{transform:translate(0,0)}25%{transform:translate(-2px,2px)}50%{transform:translate(2px,-2px)}75%{transform:translate(-2px,-2px)}}
+.text{font-size:120px;color:#ff0000;font-weight:bold;letter-spacing:20px;text-shadow:0 0 50px rgba(255,0,0,.8);animation:glitch .2s infinite;opacity:0;animation:fadeIn .1s forwards,glitch .2s infinite .1s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes glitch{0%,100%{transform:translate(0)}20%{transform:translate(-5px,5px)}40%{transform:translate(5px,-5px)}60%{transform:translate(-5px,-5px)}80%{transform:translate(5px,5px)}}
+.subtext{position:absolute;bottom:20%;left:0;right:0;text-align:center;font-size:24px;color:#ff0000;letter-spacing:8px;opacity:0;animation:fadeIn .5s forwards 1s}
+.noise{position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.3'/%3E%3C/svg%3E");pointer-events:none;z-index:100}
+</style>
+<script src="audio.js"></script>
+</head>
+<body onload="setTimeout(function(){HospitalAudio.unlock();HospitalAudio.jumpscareSound();},300)">
+<div class="jumpscare">
+<div class="text">你找到我了</div>
+</div>
+<div class="subtext">我在你身后</div>
+<div class="noise"></div>
+<script>
+setTimeout(function(){
+  location.href='underground.html';
+},3000);
+</script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>监控录像 · B2-OR-B</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;color:#00ff00;font-family:'Courier New',monospace;min-height:100vh;padding:20px}
+.container{max-width:800px;margin:0 auto}
+.monitor{background:#000;border:2px solid #003300;border-radius:4px;overflow:hidden;margin-bottom:20px}
+.monitor-header{background:#001100;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #003300}
+.monitor-title{font-size:12px;color:#00ff00;letter-spacing:1px}
+.monitor-status{font-size:11px;color:#00ff00;display:flex;align-items:center;gap:6px}
+.rec-dot{width:8px;height:8px;background:#ff0000;border-radius:50%;animation:blink 1s infinite}
+@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+.monitor-screen{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.monitor-screen::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,0,.03) 2px,rgba(0,255,0,.03) 4px);pointer-events:none}
+.scanline{position:absolute;top:0;left:0;width:100%;height:2px;background:rgba(0,255,0,.1);animation:scan 4s linear infinite}
+@keyframes scan{0%{top:0}100%{top:100%}}
+.timestamp{position:absolute;top:10px;right:10px;font-size:11px;color:#00ff00;text-shadow:0 0 5px rgba(0,255,0,.5)}
+.camera-label{position:absolute;top:10px;left:10px;font-size:11px;color:#00ff00}
+.scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 1s}
+.scene.active{opacity:1}
+.scene-content{text-align:center;color:#00ff00;font-size:14px;line-height:2;max-width:80%}
+.scene-content .red{color:#ff3333}
+.scene-content .yellow{color:#ffff00}
+.scene-content .big{font-size:24px;letter-spacing:4px;margin:10px 0}
+.monitor-footer{background:#001100;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #003300;font-size:11px;color:#006600}
+.controls{display:flex;gap:8px;justify-content:center;margin-bottom:20px}
+.controls button{background:#001100;border:1px solid #003300;color:#00ff00;padding:8px 16px;font-size:12px;cursor:pointer;font-family:inherit;border-radius:2px;transition:all .2s}
+.controls button:hover,.controls button.active{background:#003300}
+.log{background:#000;border:1px solid #003300;border-radius:4px;padding:16px;margin-top:20px}
+.log h4{color:#00ff00;font-size:13px;letter-spacing:1px;margin-bottom:12px}
+.log-entry{font-size:11px;color:#006600;line-height:1.8;margin-bottom:4px}
+.log-entry .time{color:#00ff00;margin-right:8px}
+.log-entry .alert{color:#ff3333}
+.back{display:block;text-align:center;margin-top:20px;padding:10px 30px;border:1px solid #003300;color:#00ff00;font-size:12px;text-decoration:none;border-radius:2px}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="monitor">
+<div class="monitor-header">
+<div class="monitor-title">CAMERA B2-OR-B · 地下二层 旧手术室B</div>
+<div class="monitor-status"><span class="rec-dot"></span> REC · 2003-07-15</div>
+</div>
+<div class="monitor-screen">
+<div class="scanline"></div>
+<div class="camera-label">CAM 04 · B2-OR-B</div>
+<div class="timestamp" id="timestamp">03:47:12</div>
+
+<div class="scene active" id="scene1">
+<div class="scene-content">
+<p>2003年7月15日 凌晨 03:47</p>
+<p class="big">地下二层 旧手术室B</p>
+<p>监控画面模糊，灯光闪烁</p>
+<p class="yellow">检测到未授权人员进入</p>
+</div>
+</div>
+
+<div class="scene" id="scene2">
+<div class="scene-content">
+<p>03:50:23</p>
+<p class="big">手术开始</p>
+<p>患者编号：HLA-2003-001</p>
+<p>手术类型：左肾摘取术</p>
+<p>主刀：白浩然</p>
+<p class="red">患者未使用麻醉</p>
+</div>
+</div>
+
+<div class="scene" id="scene3">
+<div class="scene-content">
+<p>04:30:15</p>
+<p class="big">患者生命体征异常</p>
+<p>心率：130次/分</p>
+<p>血压：85/50mmHg</p>
+<p>血氧：88%</p>
+<p class="red">状态：危急</p>
+<p class="yellow">继续手术</p>
+</div>
+</div>
+
+<div class="scene" id="scene4">
+<div class="scene-content">
+<p>06:02:47</p>
+<p class="big red">患者死亡</p>
+<p>心率：—</p>
+<p>血压：—</p>
+<p>血氧：—</p>
+<p>左肾已成功摘取</p>
+<p class="yellow">保存于4°C冷藏柜</p>
+<p>编号：ORG-2003-001</p>
+</div>
+</div>
+
+<div class="scene" id="scene5">
+<div class="scene-content">
+<p>06:15:30</p>
+<p class="big">第二例手术开始</p>
+<p>患者编号：HLA-2003-002</p>
+<p>手术类型：骨髓采集</p>
+<p class="red">患者年龄：8岁</p>
+<p class="yellow">继续</p>
+</div>
+</div>
+
+<div class="scene" id="scene6">
+<div class="scene-content">
+<p>11:30:00</p>
+<p class="big red">第13例</p>
+<p>患者编号：HLA-2003-013</p>
+<p>身份：不明</p>
+<p>手术类型：<span class="yellow">身份置换术</span></p>
+<p>面部重塑 · 指纹处理 · 声带调整</p>
+<p class="red">术后患者以"白浩然"身份出院</p>
+</div>
+</div>
+
+<div class="scene" id="scene7">
+<div class="scene-content">
+<p>23:47:00</p>
+<p class="big">当日手术结束</p>
+<p>总计：13例</p>
+<p>成功：13例</p>
+<p>患者死亡：13例</p>
+<p class="yellow">器官保存：13份</p>
+<p class="red">遗体处理：全部"火化"</p>
+<p style="margin-top:20px">监控录像将于24小时后自动覆盖</p>
+<p class="red">但这段录像...被保存了下来</p>
+</div>
+</div>
+
+</div>
+<div class="monitor-footer">
+<span>RESOLUTION: 320x240 · LOW LIGHT</span>
+<span>STORAGE: INTERNAL · CLASSIFIED</span>
+</div>
+</div>
+
+<div class="controls">
+<button class="active" onclick="showScene(1)">03:47</button>
+<button onclick="showScene(2)">03:50</button>
+<button onclick="showScene(3)">04:30</button>
+<button onclick="showScene(4)">06:02</button>
+<button onclick="showScene(5)">06:15</button>
+<button onclick="showScene(6)">11:30</button>
+<button onclick="showScene(7)">23:47</button>
+</div>
+
+<div class="log">
+<h4>▸ 系统日志</h4>
+<div style="margin:16px 0;border-radius:4px;overflow:hidden;border:1px solid #003300"><img src="cctv_screenshot.jpg" alt="监控录像截图" style="width:100%;display:block;filter:hue-rotate(60deg) contrast(1.2)"></div>
+<p style="font-size:11px;color:#006600;text-align:center;margin-top:8px">▲ CAM 04 · B2-OR-B · 2003-07-15 03:47:12</p>
+<div class="log-entry"><span class="time">03:47:12</span> 监控B2-OR-B启动 · 检测到人员进入</div>
+<div class="log-entry"><span class="time">03:50:23</span> 手术开始 · 患者HLA-2003-001</div>
+<div class="log-entry"><span class="time">04:30:15</span> <span class="alert">患者生命体征异常 · 继续手术</span></div>
+<div class="log-entry"><span class="time">06:02:47</span> <span class="alert">患者死亡 · 左肾摘取成功</span></div>
+<div class="log-entry"><span class="time">06:15:30</span> 第二例手术开始 · 患者8岁</div>
+<div class="log-entry"><span class="time">11:30:00</span> <span class="alert">第13例 · 身份置换术 · 患者以"白浩然"身份出院</span></div>
+<div class="log-entry"><span class="time">23:47:00</span> 当日手术结束 · 13例全部"成功"</div>
+<div class="log-entry"><span class="time">23:50:00</span> <span class="alert">监控录像被标记为"永久保存" · 操作人：不明</span></div>
+</div>
+
+<a href="home.html" class="back">← 关闭监控</a>
+</div>
+
+<script>
+var currentScene=1;
+function showScene(n){
+  document.querySelectorAll('.scene').forEach(function(s,i){s.classList.toggle('active',i===n-1);});
+  document.querySelectorAll('.controls button').forEach(function(b,i){b.classList.toggle('active',i===n-1);});
+  currentScene=n;
+  var times=['03:47:12','03:50:23','04:30:15','06:02:47','06:15:30','11:30:00','23:47:00'];
+  document.getElementById('timestamp').textContent=times[n-1];
+}
+// 自动播放
+var autoPlay=setInterval(function(){
+  currentScene++;
+  if(currentScene>7)currentScene=1;
+  showScene(currentScene);
+},5000);
+</script>
+</body>
+</html>

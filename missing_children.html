@@ -1,0 +1,264 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>失踪儿童档案 - 景月镇人民医院</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:#0a0a0a;color:#c0c0c0;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{max-width:1100px;margin:0 auto;padding:40px 20px}
+.header{border-bottom:1px solid #333;padding-bottom:20px;margin-bottom:30px}
+.header h1{color:#c0392b;font-size:24px;letter-spacing:2px;margin-bottom:8px}
+.header .meta{font-size:12px;color:#666}
+.warning{background:#1a0a0a;border:1px solid #c0392b;padding:14px 18px;border-radius:4px;margin-bottom:24px;font-size:12px;color:#999}
+.warning .title{color:#c0392b;font-weight:bold;margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:30px}
+.stat-card{background:#111;border:1px solid #333;border-radius:4px;padding:16px;text-align:center}
+.stat-num{font-size:28px;color:#c0392b;font-weight:bold}
+.stat-label{font-size:11px;color:#666;margin-top:4px}
+.child-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:30px}
+.child-card{background:#111;border:1px solid #333;border-radius:6px;overflow:hidden;transition:border-color .2s}
+.child-card:hover{border-color:#c0392b}
+.child-photo{height:180px;background:#222;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.child-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(.5) brightness(.7)}
+.child-photo .placeholder{color:#555;font-size:14px;text-align:center}
+.child-photo .status-badge{position:absolute;top:10px;right:10px;padding:4px 10px;border-radius:2px;font-size:11px;font-weight:bold}
+.status-badge.missing{background:#c0392b;color:#fff}
+.status-badge.found{background:#27ae60;color:#fff}
+.status-badge.unknown{background:#7f8c8d;color:#fff}
+.child-info{padding:16px}
+.child-info h4{font-size:15px;color:#ddd;margin-bottom:6px}
+.child-info .id{font-size:11px;color:#2ecc71;font-family:monospace;margin-bottom:8px}
+.child-info p{font-size:12px;color:#888;margin-bottom:4px;line-height:1.6}
+.child-info .detail{font-size:11px;color:#666;margin-top:10px;padding-top:10px;border-top:1px solid #222}
+.child-info .detail .red{color:#c0392b}
+.nav-links{margin-top:30px;padding-top:20px;border-top:1px solid #333;display:flex;gap:16px;flex-wrap:wrap}
+.nav-links a{color:#2980b9;font-size:13px;border:1px solid #2980b9;padding:8px 16px;border-radius:4px}
+.nav-links a:hover{background:#2980b9;color:#fff}
+.nav-links a.danger{color:#c0392b;border-color:#c0392b}
+.nav-links a.danger:hover{background:#c0392b;color:#fff}
+@media(max-width:768px){.container{padding:20px 15px}.stats{grid-template-columns:repeat(2,1fr)}.child-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.child-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>失 踪 儿 童 档 案 库</h1>
+<div class="meta">
+<span>记录编号：JYZ-MISSING-2003-2024</span>
+<span>记录人：白浩然</span>
+<span>最后更新：2024-03-15</span>
+</div>
+</div>
+<div class="warning">
+<div class="title">⚠ 内部档案 禁止公开</div>
+本档案库记录了2003年至2024年间，景月镇及周边地区失踪儿童的相关信息。所有内容均为医院内部记录，不得向外界透露。
+<p style="margin-top:6px;color:#c0392b">这些孩子...大多数已经不在了。</p>
+</div>
+<div class="stats">
+<div class="stat-card"><div class="stat-num">47</div><div class="stat-label">记录总数</div></div>
+<div class="stat-card"><div class="stat-num">12</div><div class="stat-label">已找到（遗体）</div></div>
+<div class="stat-card"><div class="stat-num">35</div><div class="stat-label">下落不明</div></div>
+<div class="stat-card"><div class="stat-num">8</div><div class="stat-label">井湾村</div></div>
+</div>
+<div class="child-grid">
+
+<div class="child-card">
+<div class="child-photo">
+<div class="placeholder">照片已模糊处理</div>
+<span class="status-badge missing">失踪</span>
+</div>
+<div class="child-info">
+<h4>李小宝</h4>
+<div class="id">MISS-2003-007</div>
+<p>性别：男 | 年龄：12岁</p>
+<p>籍贯：景月镇井湾村</p>
+<p>失踪日期：2003年7月14日</p>
+<div class="detail">
+<p>失踪地点：北井附近</p>
+<p>最后目击者：村支书张国强</p>
+<p class="red">备注：洪水后未找到遗体，官方记录为"遇难"</p>
+</div>
+</div>
+</div>
+
+<div class="child-card">
+<div class="child-photo">
+<div class="placeholder">照片已模糊处理</div>
+<span class="status-badge missing">失踪</span>
+</div>
+<div class="child-info">
+<h4>王小明</h4>
+<div class="id">MISS-2005-012</div>
+<p>性别：男 | 年龄：8岁</p>
+<p>籍贯：景月镇沉湖村</p>
+<p>失踪日期：2005年6月12日</p>
+<div class="detail">
+<p>失踪地点：上学途中</p>
+<p>最后目击者：同学</p>
+<p class="red">备注：配型结果HLA-A*11:02，已"使用"</p>
+</div>
+</div>
+</div>
+
+<div class="child-card">
+<div class="child-photo">
+<div class="placeholder">照片已模糊处理</div>
+<span class="status-badge missing">失踪</span>
+</div>
+<div class="child-info">
+<h4>张小雨</h4>
+<div class="id">MISS-2008-023</div>
+<p>性别：女 | 年龄：10岁</p>
+<p>籍贯：月城市区</p>
+<p>失踪日期：2008年9月3日</p>
+<div class="detail">
+<p>失踪地点：景月镇医院附近</p>
+<p>最后目击者：医院保安</p>
+<p class="red">备注：来医院看病后失踪，家属多次上访</p>
+</div>
+</div>
+</div>
+
+<div class="child-card">
+<div class="child-photo">
+<div class="placeholder">照片已模糊处理</div>
+<span class="status-badge found">已找到</span>
+</div>
+<div class="child-info">
+<h4>刘小强</h4>
+<div class="id">MISS-2010-034</div>
+<p>性别：男 | 年龄：9岁</p>
+<p>籍贯：邻县</p>
+<p>失踪日期：2010年6月12日</p>
+<div class="detail">
+<p>失踪地点：景月镇集市</p>
+<p>最后目击者：摊主</p>
+<p class="red">备注：2012年在下游找到遗体，死因"溺水"</p>
+</div>
+</div>
+</div>
+
+<div class="child-card">
+<div class="child-photo">
+<div class="placeholder">照片已模糊处理</div>
+<span class="status-badge missing">失踪</span>
+</div>
+<div class="child-info">
+<h4>陈小燕</h4>
+<div class="id">MISS-2012-045</div>
+<p>性别：女 | 年龄：7岁</p>
+<p>籍贯：景月镇石桥村</p>
+<p>失踪日期：2012年11月5日</p>
+<div class="detail">
+<p>失踪地点：放学回家途中</p>
+<p>最后目击者：老师</p>
+<p class="red">备注：配型结果稀有，"待匹配"</p>
+</div>
+</div>
+</div>
+
+<div class="child-card">
+<div class="child-photo">
+<div class="placeholder">照片已模糊处理</div>
+<span class="status-badge missing">失踪</span>
+</div>
+<div class="child-info">
+<h4>赵小宇</h4>
+<div class="id">MISS-2015-201</div>
+<p>性别：男 | 年龄：11岁</p>
+<p>籍贯：景月镇井湾村</p>
+<p>失踪日期：2015年8月23日</p>
+<div class="detail">
+<p>失踪地点：北井公园</p>
+<p>最后目击者：邻居</p>
+<p class="red">备注：在北井附近失踪，与2003年 pattern 一致</p>
+</div>
+</div>
+</div>
+
+<div class="child-card">
+<div class="child-photo">
+<div class="placeholder">照片已模糊处理</div>
+<span class="status-badge missing">失踪</span>
+</div>
+<div class="child-info">
+<h4>孙小乐</h4>
+<div class="id">MISS-2018-056</div>
+<p>性别：男 | 年龄：6岁</p>
+<p>籍贯：月城市区</p>
+<p>失踪日期：2018年4月17日</p>
+<div class="detail">
+<p>失踪地点：医院儿科门诊</p>
+<p>最后目击者：护士</p>
+<p class="red">备注：来医院看病后失踪，监控"恰好"损坏</p>
+</div>
+</div>
+</div>
+
+<div class="child-card">
+<div class="child-photo">
+<div class="placeholder">照片已模糊处理</div>
+<span class="status-badge missing">失踪</span>
+</div>
+<div class="child-info">
+<h4>周小星</h4>
+<div class="id">MISS-2020-112</div>
+<p>性别：男 | 年龄：8岁</p>
+<p>籍贯：沉湖村</p>
+<p>失踪日期：2020年12月3日</p>
+<div class="detail">
+<p>失踪地点：村外小路</p>
+<p>最后目击者：村民</p>
+<p class="red">备注：配型结果HLA-A*02:06，"可用"</p>
+</div>
+</div>
+</div>
+
+<div class="child-card">
+<div class="child-photo">
+<div class="placeholder">照片已模糊处理</div>
+<span class="status-badge unknown">未知</span>
+</div>
+<div class="child-info">
+<h4>？？？</h4>
+<div class="id">MISS-2024-008</div>
+<p>性别：男 | 年龄：约7岁</p>
+<p>籍贯：未知</p>
+<p>录入日期：2024年3月10日</p>
+<div class="detail">
+<p>来源：新到样本</p>
+<p>身份待确认</p>
+<p class="red">备注：全器官配型检测中，结果待出</p>
+</div>
+</div>
+</div>
+
+</div>
+<div class="warning" style="margin-top:20px">
+<div class="title">📊 统计分析</div>
+<p>• 2003年洪水后，景月镇及周边地区儿童失踪率上升了<span style="color:#c0392b;font-weight:bold">340%</span></p>
+<p>• 失踪地点多集中在<span style="color:#c0392b">北井附近</span>和<span style="color:#c0392b">景月镇人民医院</span>周边</p>
+<p>• 所有失踪儿童的HLA配型数据均已录入数据库</p>
+<p>• 官方记录中，这些孩子大多被列为"溺水身亡"或"下落不明"</p>
+<p style="margin-top:8px;color:#c0392b">井底的孩子们...还在等。</p>
+</div>
+<div class="nav-links">
+<a href="home.html">返回医院首页</a>
+<a href="admin_log.html" class="danger">管理员日志 →</a>
+<a href="matching_list.html" class="danger">配型数据库 →</a>
+<a href="underground.html" class="danger">地下手术室 →</a>
+<a href="surgery_records.html" class="danger">手术记录 →</a>`n<a href="bai_office.html" class="danger">副院长办公室 →</a>`n<a href="easter_egg.html">彩蛋文档</a>
+</div>
+</div>
+<script>
+(function(){
+  try{sessionStorage.setItem('hospital_fear','1');}catch(e){}
+  document.body.style.background='#000';
+})();
+</script>
+</body>
+</html>

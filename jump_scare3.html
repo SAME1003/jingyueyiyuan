@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>井底</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#000}
+.well{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center,#0a0a0a 0%,#000 70%)}
+.wall{width:100%;height:100%;background:repeating-linear-gradient(90deg,#0a0a0a,#0a0a0a 20px,#0d0d0d 20px,#0d0d0d 40px);position:absolute;animation:fall 2s linear infinite}
+@keyframes fall{0%{transform:translateY(0)}100%{transform:translateY(40px)}}
+.center{position:relative;z-index:1;text-align:center}
+.children{font-size:14px;color:#ff0000;line-height:2.5;margin-bottom:30px;animation:fadeIn 1s forwards}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.children .name{color:#ff0000;font-size:16px;letter-spacing:2px}
+.voice{font-size:36px;color:#ff0000;letter-spacing:8px;font-weight:bold;text-shadow:0 0 30px rgba(255,0,0,.6);margin:30px 0;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.1)}}
+.count{font-size:72px;color:#ff0000;font-weight:bold;text-shadow:0 0 50px rgba(255,0,0,.8);margin:20px 0}
+.sub{font-size:18px;color:#ff0000;letter-spacing:4px;margin-top:20px}
+</style>
+<script src="audio.js"></script>
+</head>
+<body onload="setTimeout(function(){HospitalAudio.unlock();HospitalAudio.startAmbient(40,0.1);setTimeout(function(){HospitalAudio.jumpscareSound();},1000);},300)">
+<div class="well">
+<div class="wall"></div>
+<div class="center">
+<div class="children">
+<p><span class="name">李小宝</span> · 王小明 · 张小雨 · 刘小强</p>
+<p><span class="name">陈小燕</span> · 赵小宇 · 孙小乐 · 周小星</p>
+<p><span class="name">吴小婷</span> · 郑小浩 · 钱小芳 · 冯小磊</p>
+</div>
+<div class="count">12</div>
+<div class="voice">我 们 在 井 底</div>
+<div class="sub">等你很久了</div>
+<div class="sub" style="margin-top:30px;font-size:14px;color:#666">+1 = 你</div>
+</div>
+</div>
+<script>
+setTimeout(function(){
+  location.href='easter_egg2.html';
+},4000);
+</script>
+</body>
+</html>

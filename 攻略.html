@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>攻略 · 景月镇人民医院 第二篇</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0a;color:#ccc;font-family:'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.8;padding:40px 20px}
+.container{max-width:900px;margin:0 auto}
+.header{text-align:center;margin-bottom:50px;padding-bottom:30px;border-bottom:1px solid #222}
+.header .cross{font-size:48px;color:#8b0000;margin-bottom:10px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.header h1{font-size:28px;color:#fff;letter-spacing:6px;margin-bottom:8px}
+.header .subtitle{font-size:13px;color:#666;letter-spacing:3px}
+.header .author{font-size:12px;color:#444;margin-top:14px;letter-spacing:2px}
+.nav{background:#111;border:1px solid #222;border-radius:8px;padding:20px;margin-bottom:40px;position:sticky;top:20px;z-index:10;backdrop-filter:blur(10px)}
+.nav h3{font-size:14px;color:#8b0000;margin-bottom:12px;letter-spacing:2px}
+.nav-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.nav a{display:block;padding:8px 12px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:4px;color:#aaa;font-size:12px;text-decoration:none;text-align:center;transition:all .2s}
+.nav a:hover{border-color:#8b0000;color:#8b0000;background:#1a0a0a}
+.section{margin-bottom:50px;background:#0d0d0d;border:1px solid #1a1a1a;border-radius:8px;padding:30px}
+.section h2{font-size:20px;color:#fff;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid #222;letter-spacing:2px}
+.section h2::before{content:'▸ ';color:#8b0000}
+.section h3{font-size:16px;color:#ddd;margin:24px 0 12px;padding-left:10px;border-left:3px solid #8b0000}
+.section p{font-size:14px;color:#999;margin-bottom:12px}
+.section ul,.section ol{margin:12px 0 12px 24px}
+.section li{font-size:14px;color:#999;margin-bottom:8px}
+.table-wrap{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#1a1a1a;color:#ccc;padding:10px 12px;text-align:left;border-bottom:2px solid #333;letter-spacing:1px}
+td{padding:10px 12px;border-bottom:1px solid #1a1a1a;color:#888}
+tr:hover td{background:#111}
+.highlight{color:#8b0000;font-weight:bold}
+.tip{background:#1a0a0a;border-left:3px solid #8b0000;padding:14px 18px;margin:16px 0;border-radius:0 4px 4px 0}
+.tip p{color:#aa6666;font-size:13px;margin:0}
+.warn{background:#1a1a0a;border-left:3px solid #8b8b00;padding:14px 18px;margin:16px 0;border-radius:0 4px 4px 0}
+.warn p{color:#aaaa66;font-size:13px;margin:0}
+.easter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:16px 0}
+.easter-card{background:#111;border:1px solid #222;border-radius:6px;padding:14px;transition:all .2s}
+.easter-card:hover{border-color:#8b0000;transform:translateY(-2px)}
+.easter-card .num{font-size:24px;color:#8b0000;font-weight:bold;margin-bottom:6px}
+.easter-card .name{font-size:14px;color:#ddd;margin-bottom:6px}
+.easter-card .desc{font-size:12px;color:#666}
+.footer{text-align:center;margin-top:60px;padding-top:30px;border-top:1px solid #222}
+.footer p{font-size:12px;color:#444;letter-spacing:2px;margin-bottom:6px}
+.footer .back{display:inline-block;margin-top:16px;padding:10px 30px;border:1px solid #333;color:#888;font-size:13px;letter-spacing:2px;text-decoration:none;border-radius:4px;transition:all .2s}
+.footer .back:hover{border-color:#8b0000;color:#8b0000}
+@media(max-width:768px){.nav-grid{grid-template-columns:repeat(2,1fr)}.section{padding:20px}.header h1{font-size:20px;letter-spacing:3px}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+<div class="cross">✚</div>
+<h1>景月镇人民医院 · 第二篇</h1>
+<div class="subtitle">医 院 事 件 · 完 整 攻 略</div>
+<div class="author">A GUIDE BY BLACK GOOSE · 预计游玩 2-4 小时</div>
+</div>
+
+<div class="nav">
+<h3>▸ 快速导航</h3>
+<div class="nav-grid">
+<a href="#overview">游戏概述</a>
+<a href="#entry">入口页</a>
+<a href="#search">搜索关键词</a>
+<a href="#pages">页面清单</a>
+<a href="#puzzle">关键解密</a>
+<a href="#easter">七个彩蛋</a>
+<a href="#route">推荐路线</a>
+<a href="#ending">结局触发</a>
+</div>
+</div>
+
+<div class="section" id="overview">
+<h2>游戏概述</h2>
+<p>景月镇人民医院第二篇是一个伪装成乡镇医院官网的微恐ARG游戏。玩家扮演匿名调查者，通过搜索、解密、页面跳转等方式，揭开2003年景月镇洪水背后的真相。</p>
+<div class="tip">
+<p><strong>核心设定：</strong>白浩然不是真正的白浩然，他是从北井井底爬出来的第13个人。2003年洪水是用来掩盖证据的手段。医院地下二层旧手术室B仍在运营。井底有12个孩子，等了21年。玩家最终会成为第248号样本。</p>
+</div>
+</div>
+
+<div class="section" id="entry">
+<h2>入口页</h2>
+<p>从 <span class="highlight">entry.html</span> 开始游戏。</p>
+<ul>
+<li>暗黑医疗风格入口，红色十字脉冲Logo</li>
+<li>点击"进入医院" → 首页 index.html</li>
+<li>右下角神秘图标"?" → 彩蛋7（邺山彼处致敬）</li>
+<li>作者名：BLACK GOOSE</li>
+</ul>
+<div class="warn">
+<p><strong>建议：</strong>从入口页开始，不要直接跳转到隐藏页面，否则会错过剧情铺垫。</p>
+</div>
+</div>
+
+<div class="section" id="search">
+<h2>搜索关键词</h2>
+<p>所有常规页面顶部都有搜索框，输入关键词跳转隐藏页面。</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>搜什么</th><th>跳转到</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>白浩然 / 管理员</td><td>admin_log.html</td><td>管理员日志</td></tr>
+<tr><td>配型 / 器官</td><td>matching_list.html</td><td>HLA配型数据库</td></tr>
+<tr><td>失踪 / 儿童 / 拐卖</td><td>missing_children.html</td><td>失踪儿童档案</td></tr>
+<tr><td>地下 / 手术室</td><td>underground.html</td><td>地下二层</td></tr>
+<tr><td>2003 / 洪水</td><td>flood_archive.html</td><td>抗洪档案</td></tr>
+<tr><td>摩斯 / 密码 / 74</td><td>easter_egg.html</td><td>彩蛋1</td></tr>
+<tr><td>手术 / 记录</td><td>surgery_records.html</td><td>手术记录档案</td></tr>
+<tr><td>办公室 / 402</td><td>bai_office.html</td><td>白浩然办公室</td></tr>
+<tr><td>微信 / 聊天</td><td>wechat.html</td><td>微信聊天记录</td></tr>
+<tr><td>微博 / 热搜</td><td>weibo.html</td><td>假微博</td></tr>
+<tr><td>病历 / 档案</td><td>medical_records.html</td><td>病历档案</td></tr>
+<tr><td>沉湖村 / 周驰</td><td>chenhu_cun.html</td><td>沉湖村专题</td></tr>
+<tr><td>代码 / JYZ</td><td>code_page.html</td><td>神秘代码页面</td></tr>
+<tr><td>上锁 / 密码</td><td>locked_page.html</td><td>上锁页面</td></tr>
+<tr><td>邺山 / 彼处</td><td>easter_egg7.html</td><td>彩蛋7</td></tr>
+</tbody>
+</table>
+</div>
+<h3>人名搜索</h3>
+<p>以下人名可直接搜索跳转对应页面：白浩然、张国强、周驰、张明德、陈秀英、李小宝、王小明、张小雨、刘小强、陈小燕、赵小宇、孙小乐、周小星、吴小婷、郑小浩、钱小芳、冯小磊、王建国、李秀英、赵志明、孙丽华。</p>
+</div>
+
+<div class="section" id="pages">
+<h2>页面清单（32个HTML）</h2>
+<h3>入口页（1个）</h3>
+<p>entry.html — 精致入口页</p>
+<h3>常规页面（7个）</h3>
+<p>index.html（首页）、about.html（医院介绍）、departments.html（科室导航）、doctors.html（专家团队）、news.html（新闻动态）、guide.html（就诊指南）、contact.html（联系我们）</p>
+<h3>隐藏剧情页面（10个）</h3>
+<p>admin_log.html（管理员日志）、matching_list.html（配型数据库）、missing_children.html（失踪儿童档案）、underground.html（地下二层）、flood_archive.html（洪水档案）、surgery_records.html（手术记录）、bai_office.html（白浩然办公室）、wechat.html（微信聊天）、weibo.html（假微博）、code_page.html（神秘代码页面）</p>
+<h3>专题页面（2个）</h3>
+<p>medical_records.html（病历档案）、chenhu_cun.html（沉湖村专题）</p>
+<h3>彩蛋页面（7个）</h3>
+<p>easter_egg.html ~ easter_egg7.html</p>
+<h3>吓人跳转+上锁+结局（3个）</h3>
+<p>jump_scare1-3.html（吓人跳转）、locked_page.html（上锁页面）、ending.html（结局）</p>
+</div>
+
+<div class="section" id="puzzle">
+<h2>关键解密</h2>
+<h3>1. 白浩然办公室保险箱</h3>
+<p>在 bai_office.html 中，点击办公桌物品探索，找到电子保险箱。</p>
+<ul>
+<li>密码：<span class="highlight">2003</span>（也可试 0714 / 0013）</li>
+<li>打开后获得：北井测绘图 + "第13个是我"真相</li>
+</ul>
+<h3>2. 微信聊天完整代码</h3>
+<p>在 wechat.html 中，与神秘人（张国强）对话，最后点击代码框输入。</p>
+<ul>
+<li>完整代码：<span class="highlight">JYZ-2003-B2-OR-74</span></li>
+<li>输入后跳转：code_page.html（神秘代码解析页面）</li>
+</ul>
+<h3>3. 上锁页面密码</h3>
+<p>在 locked_page.html 中，需要四位数密码。</p>
+<ul>
+<li>线索：张国强微博的摩斯密码 + 2003年的后两位</li>
+<li>密码：<span class="highlight">7403</span>（也可试 0374）</li>
+<li>正确后跳转：surgery_records.html</li>
+</ul>
+<h3>4. 交互式探索</h3>
+<ul>
+<li>白浩然办公室：6件物品可点击展开（日记/相框/钥匙/信/药瓶/手术刀）</li>
+<li>病历档案：6份病历可切换查看</li>
+<li>监控录像：7个时间节点可切换</li>
+<li>配型数据库：可搜索过滤247份样本</li>
+</ul>
+</div>
+
+<div class="section" id="easter">
+<h2>七个彩蛋</h2>
+<div class="easter-grid">
+<div class="easter-card"><div class="num">01</div><div class="name">摩斯密码</div><div class="desc">搜"摩斯"或"74"进入，张国强微博摩斯密码 --... ....- = 74</div></div>
+<div class="easter-card"><div class="num">02</div><div class="name">井底的孩子们</div><div class="desc">12个孩子名单+自述，"你找到我们了吗"</div></div>
+<div class="easter-card"><div class="num">03</div><div class="name">白浩然真实身份</div><div class="desc">真正的白浩然 vs 现在的白浩然对比</div></div>
+<div class="easter-card"><div class="num">04</div><div class="name">张国强最后微博</div><div class="desc">微博全文+摩斯密码+完整代码线索</div></div>
+<div class="easter-card"><div class="num">05</div><div class="name">周驰调查笔记</div><div class="desc">楷体手写风格，2007年调查记录</div></div>
+<div class="easter-card"><div class="num">06</div><div class="name">监控录像</div><div class="desc">地下二层B2-OR-B，7个时间节点可切换</div></div>
+<div class="easter-card"><div class="num">07</div><div class="name">邺山彼处致敬</div><div class="desc">入口页右下角"?"进入，跨游戏联动</div></div>
+</div>
+</div>
+
+<div class="section" id="route">
+<h2>推荐路线（五阶段）</h2>
+<h3>第一阶段：初探医院（30分钟）</h3>
+<ol>
+<li>从 entry.html 进入，点击"进入医院"</li>
+<li>浏览 index.html 首页，注意病理科、配型中心"停诊"</li>
+<li>点击专家团队中的白浩然卡片 → admin_log.html</li>
+<li>阅读管理员日志，了解基本剧情</li>
+<li>从日志底部导航进入 matching_list.html、missing_children.html</li>
+</ol>
+<h3>第二阶段：深入调查（1小时）</h3>
+<ol>
+<li>搜"2003"或"洪水" → flood_archive.html，阅读13人死亡名单</li>
+<li>搜"地下"或"手术室" → underground.html，探索地下二层</li>
+<li>搜"手术"或"记录" → surgery_records.html，阅读6例手术记录</li>
+<li>搜"办公室"或"402" → bai_office.html，探索6件物品</li>
+<li>在白浩然办公室输入保险箱密码 2003，获得北井测绘图</li>
+</ol>
+<h3>第三阶段：真相浮现（1小时）</h3>
+<ol>
+<li>搜"微信"或"聊天" → wechat.html，与神秘人对话</li>
+<li>点击代码框，输入完整代码 JYZ-2003-B2-OR-74 → code_page.html</li>
+<li>搜"微博"或"热搜" → weibo.html，阅读网友爆料</li>
+<li>搜"病历"或"档案" → medical_records.html，阅读6份病历</li>
+<li>搜"沉湖村"或"周驰" → chenhu_cun.html，阅读周驰调查笔记</li>
+<li>搜"上锁"或"密码" → locked_page.html，输入密码 7403</li>
+</ol>
+<h3>第四阶段：彩蛋收集（30分钟）</h3>
+<ol>
+<li>搜"摩斯"或"74" → easter_egg.html（彩蛋1）</li>
+<li>从入口页右下角"?" → easter_egg7.html（彩蛋7）</li>
+<li>探索各页面隐藏链接，收集彩蛋2-6</li>
+</ol>
+<h3>第五阶段：结局（10分钟）</h3>
+<ol>
+<li>从地下二层 underground.html 点击"面对结局" → ending.html</li>
+<li>观看四阶段结局动画</li>
+<li>结局后可选择"重新开始"或查看彩蛋</li>
+</ol>
+</div>
+
+<div class="section" id="ending">
+<h2>结局触发</h2>
+<p>在 underground.html（地下二层）页面，点击"面对结局"按钮 → ending.html。</p>
+<h3>四阶段结局动画</h3>
+<ol>
+<li><strong>黑屏醒来</strong>：打字机效果，你在手术台上醒来</li>
+<li><strong>真相揭示</strong>："你没有逃掉"，白浩然知道你是谁</li>
+<li><strong>手术台场景</strong>：ECG心电监护仪，心率从72动态变化到"—"</li>
+<li><strong>第248号</strong>：最终结局，你的配型结果已录入数据库</li>
+</ol>
+<div class="tip">
+<p><strong>结局说明：</strong>结局是固定的（第248号），没有多结局选择。结局动画约2分钟，包含黑屏打字、真相揭示、手术台场景、最终编号。结局后可重新开始或查看彩蛋。</p>
+</div>
+</div>
+
+<div class="footer">
+<p>景月镇人民医院 · 第二篇 · 医院事件</p>
+<p>© 2003-2024 BLACK GOOSE · ALL PATIENTS RESERVED</p>
+<a href="entry.html" class="back">← 返回游戏入口</a>
+</div>
+
+</div>
+</body>
+</html>

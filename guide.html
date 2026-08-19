@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>就诊指南 - 景月镇人民医院</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:#f0f4f8;color:#333;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+.top-bar{background:#1a5276;color:#fff;font-size:12px;padding:6px 0}
+.top-bar .container{display:flex;justify-content:space-between;align-items:center}
+.top-bar a{margin-left:15px;opacity:.8}
+header{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);position:sticky;top:0;z-index:100}
+.header-main{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:50px;height:50px;background:linear-gradient(135deg,#2980b9,#1a5276);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:bold}
+.logo-text h1{font-size:22px;color:#1a5276;font-weight:600}
+.logo-text p{font-size:12px;color:#888;letter-spacing:2px}
+.header-right{display:flex;align-items:center;gap:20px}
+.search-box{display:flex;border:1px solid #ddd;border-radius:4px;overflow:hidden}
+.search-box input{border:none;padding:8px 12px;width:200px;outline:none;font-size:13px}
+.search-box button{background:#2980b9;color:#fff;border:none;padding:8px 16px;cursor:pointer;font-size:13px}
+.emergency-btn{background:#c0392b;color:#fff;padding:10px 20px;border-radius:4px;font-size:14px;font-weight:500}
+nav{background:#1a5276}
+nav .container{display:flex}
+nav a{color:#fff;padding:14px 24px;font-size:15px;transition:background .2s}
+nav a:hover,nav a.active{background:#2980b9}
+.breadcrumb{background:#fff;padding:14px 0;font-size:13px;color:#888;border-bottom:1px solid #eee}
+.breadcrumb a{color:#2980b9}
+.page-header{background:linear-gradient(135deg,#1a5276,#2980b9);color:#fff;padding:50px 0;text-align:center}
+.page-header h2{font-size:32px;margin-bottom:8px}
+.page-header p{opacity:.8;font-size:15px}
+.content-section{padding:50px 0}
+.guide-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-bottom:40px}
+.guide-card{background:#fff;border-radius:8px;padding:30px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.guide-card h3{font-size:20px;color:#1a5276;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.guide-icon{width:40px;height:40px;background:linear-gradient(135deg,#e8f4f8,#d4eef7);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.guide-card ol,.guide-card ul{padding-left:20px;margin-bottom:14px}
+.guide-card li{font-size:14px;color:#555;margin-bottom:8px;line-height:1.7}
+.guide-card p{font-size:14px;color:#555;margin-bottom:10px;line-height:1.7}
+.time-table{width:100%;border-collapse:collapse;margin-top:14px}
+.time-table th,.time-table td{border:1px solid #eee;padding:10px;text-align:center;font-size:13px}
+.time-table th{background:#f0f4f8;color:#1a5276}
+.time-table td{color:#666}
+.notice{background:#fff8e1;border-left:3px solid #ff9800;padding:16px 20px;border-radius:4px;margin:20px 0}
+.notice h4{color:#e65100;font-size:15px;margin-bottom:8px}
+.notice p{font-size:13px;color:#666;line-height:1.7}
+.floor-guide{background:#fff;border-radius:8px;padding:30px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-top:30px}
+.floor-guide h3{font-size:20px;color:#1a5276;margin-bottom:20px}
+.floor-list{display:flex;flex-direction:column;gap:12px}
+.floor-item{display:flex;gap:16px;padding:14px;background:#f8fafc;border-radius:6px;align-items:flex-start}
+.floor-num{min-width:60px;text-align:center;font-size:18px;font-weight:600;color:#2980b9}
+.floor-desc{font-size:14px;color:#555}
+.floor-item.secret{opacity:.5}
+.floor-item.secret .floor-desc::after{content:' [设备维护中]';color:#999;font-size:12px}
+footer{background:#1a2a3a;color:#aaa;padding:40px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;margin-bottom:30px}
+.footer-about h4{color:#fff;font-size:16px;margin-bottom:14px}
+.footer-about p{font-size:13px;line-height:1.8;margin-bottom:10px}
+.footer-col h5{color:#fff;font-size:14px;margin-bottom:14px}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:8px;font-size:13px}
+.footer-bottom{border-top:1px solid #2a3a4a;padding-top:20px;text-align:center;font-size:12px}
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:12px 24px;border-radius:4px;font-size:14px;z-index:2000;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+body.fear-layer{background:#1a0a0a}
+body.fear-layer header,body.fear-layer .guide-card,body.fear-layer .floor-guide,body.fear-layer .floor-item{background:#2a1515}
+body.fear-layer .logo-text h1,body.fear-layer .guide-card h3,body.fear-layer .floor-guide h3{color:#8b3030}
+@media(max-width:768px){.header-main{flex-direction:column;gap:12px}nav .container{flex-wrap:wrap}nav a{padding:10px 14px;font-size:13px}.guide-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="top-bar"><div class="container"><span>欢迎访问景月镇人民医院官方网站 | 急诊电话：0572-8866120</span><div><a href="#">无障碍浏览</a><a href="#">English</a><a href="easter_egg.html" style="opacity:.3">^_^</a></div></div></div>
+<header><div class="container"><div class="header-main"><div class="logo"><div class="logo-icon">景</div><div class="logo-text"><h1>景月镇人民医院</h1><p>JINGYUE TOWN PEOPLE'S HOSPITAL</p></div></div><div class="header-right"><div class="search-box"><input type="text" id="siteSearch" placeholder="搜索站内信息..."><button onclick="goSearch()">搜索</button></div><a href="#" class="emergency-btn">急诊通道</a></div></div></div></header>
+<nav><div class="container"><a href="home.html">首页</a><a href="about.html">医院介绍</a><a href="departments.html">科室导航</a><a href="doctors.html">专家团队</a><a href="news.html">新闻动态</a><a href="guide.html" class="active">就诊指南</a><a href="contact.html">联系我们</a></div></div></nav>
+<div class="breadcrumb"><div class="container"><a href="home.html">首页</a> / 就诊指南</div></div>
+<div class="page-header"><div class="container"><h2>就诊指南</h2><p>便捷就医 贴心服务</p></div></div>
+<section class="content-section"><div class="container">
+<div class="guide-grid">
+<div class="guide-card"><h3><span class="guide-icon">📋</span>门诊就诊流程</h3><ol><li>挂号：门诊一楼挂号窗口或自助机挂号</li><li>候诊：到相应科室候诊区等候叫号</li><li>就诊：按叫号顺序进入诊室就诊</li><li>检查：医生开具检查单后到相应科室检查</li><li>缴费：检查结果出来后回诊室，医生开具处方</li><li>取药：到门诊药房取药</li><li>离院或办理住院</li></ol></div>
+<div class="guide-card"><h3><span class="guide-icon">⏰</span>门诊时间</h3><table class="time-table"><tr><th>时段</th><th>时间</th></tr><tr><td>上午</td><td>8:00 - 11:30</td></tr><tr><td>下午</td><td>13:30 - 17:00</td></tr><tr><td>急诊科</td><td>24小时接诊</td></tr></table><div class="notice" style="margin-top:16px"><h4>温馨提示</h4><p>周末及节假日门诊正常开放，部分专家门诊可能调整，请提前电话咨询：0572-8866000</p></div></div>
+<div class="guide-card"><h3><span class="guide-icon">💳</span>挂号须知</h3><ul><li>初诊患者请携带身份证办理就诊卡</li><li>复诊患者可直接使用就诊卡或电子健康卡</li><li>医保患者请携带医保卡</li><li>专家门诊号源有限，建议提前预约</li><li>挂号当日有效，隔日需重新挂号</li></ul></div>
+<div class="guide-card"><h3><span class="guide-icon">💰</span>缴费须知</h3><ul><li>支持现金、银行卡、微信、支付宝等多种支付方式</li><li>门诊一楼、二楼均设有缴费窗口</li><li>自助机支持24小时自助缴费</li><li>医保患者可直接刷医保卡结算</li><li>缴费后请妥善保管收据，作为报销凭证</li></ul></div>
+</div>
+<div class="floor-guide"><h3>楼层索引</h3><div class="floor-list">
+<div class="floor-item"><div class="floor-num">1F</div><div class="floor-desc">门诊大厅、挂号收费处、急诊科、药房、检验科、放射科、CT室、导诊台</div></div>
+<div class="floor-item"><div class="floor-num">2F</div><div class="floor-desc">内科门诊、外科门诊、妇产科门诊、儿科门诊、中医科门诊、专家门诊、B超室、心电图室</div></div>
+<div class="floor-item"><div class="floor-num">3F</div><div class="floor-desc">内科病房、外科病房、妇产科病房、护士站、医生办公室</div></div>
+<div class="floor-item"><div class="floor-num">4F</div><div class="floor-desc">儿科病房、手术室、麻醉科、重症监护室（ICU）</div></div>
+<div class="floor-item secret"><div class="floor-num">B1</div><div class="floor-desc">后勤保障部、设备科、物资仓库、太平间、配电室</div></div>
+<div class="floor-item secret" onclick="location.href='underground.html'" style="cursor:pointer"><div class="floor-num">B2</div><div class="floor-desc">设备机房、档案室、旧手术室（已停用）</div></div>
+</div></div>
+<div class="notice"><h4>急诊就医指南</h4><p>急诊科24小时开放，位于门诊一楼东侧。急危重症患者请直接拨打120或我院急诊电话：0572-8866120</p><p style="margin-top:8px">急诊就诊流程：分诊 → 挂号 → 急诊诊室 → 检查/抢救 → 缴费 → 取药/住院/离院</p></div>
+</div></section>
+<div style="margin:40px 0">
+<h3 style="font-size:20px;color:#1a5276;margin-bottom:20px;padding-left:12px;border-left:4px solid #2980b9">▸ 就诊环境</h3>
+<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px">
+<div style="border-radius:6px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1)"><img src="outpatient_hall.jpg" style="width:100%;height:180px;object-fit:cover;display:block"><p style="padding:10px;font-size:13px;color:#555;text-align:center;background:#f8f9fa">门诊大厅</p></div>
+<div style="border-radius:6px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1)"><img src="information_desk.jpg" style="width:100%;height:180px;object-fit:cover;display:block"><p style="padding:10px;font-size:13px;color:#555;text-align:center;background:#f8f9fa">导诊台</p></div>
+<div style="border-radius:6px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1)"><img src="cashier.jpg" style="width:100%;height:180px;object-fit:cover;display:block"><p style="padding:10px;font-size:13px;color:#555;text-align:center;background:#f8f9fa">收费处</p></div>
+<div style="border-radius:6px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1)"><img src="waiting_area.jpg" style="width:100%;height:180px;object-fit:cover;display:block"><p style="padding:10px;font-size:13px;color:#555;text-align:center;background:#f8f9fa">候诊区</p></div>
+</div>
+</div>
+<footer><div class="container"><div class="footer-grid"><div class="footer-about"><h4>景月镇人民医院</h4><p>地址：江南省月城市景月镇健康路8号</p><p>邮编：313300</p><p>急诊电话：0572-8866120</p></div><div class="footer-col"><h5>快速导航</h5><ul><li><a href="home.html">首页</a></li><li><a href="about.html">医院介绍</a></li><li><a href="departments.html">科室导航</a></li></ul></div><div class="footer-col"><h5>患者服务</h5><ul><li><a href="guide.html">就诊指南</a></li><li><a href="#">预约挂号</a></li><li><a href="contact.html">联系我们</a></li></ul></div><div class="footer-col"><h5>友情链接</h5><ul><li><a href="#">月城市卫生局</a></li><li><a href="#">江南省卫健委</a></li></ul></div></div><div class="footer-bottom"><p>© 2024 景月镇人民医院 版权所有</p><p>备案号：浙ICP备05012346号</p></div></div></footer>
+<div class="toast" id="toast"></div>
+<script>
+function goSearch(){var q=document.getElementById('siteSearch').value.trim();if(!q){showToast('请输入搜索关键词');return;}if(q.includes('白浩然')||q.includes('管理员')){location.href='admin_log.html';return;}if(q.includes('配型')||q.includes('器官')){location.href='matching_list.html';return;}if(q.includes('失踪')||q.includes('儿童')||q.includes('拐卖')){location.href='missing_children.html';return;}if(q.includes('地下')||q.includes('手术室')){location.href='underground.html';return;}if(q.includes('2003')||q.includes('洪水')){location.href='flood_archive.html';return;}if(q.includes('摩斯')||q.includes('密码')||q.includes('74')){location.href='easter_egg.html';return;}if(q.includes('手术')||q.includes('记录')){location.href='surgery_records.html';return;}if(q.includes('办公室')||q.includes('402')){location.href='bai_office.html';return;}showToast('未找到相关结果');}
+function showToast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2500);}
+document.getElementById('siteSearch').addEventListener('keypress',function(e){if(e.key==='Enter')goSearch();});
+(function(){try{var fear=sessionStorage.getItem('hospital_fear');if(fear==='1'){document.body.classList.add('fear-layer');}}catch(e){}})();
+</script>
+</body>
+</html>

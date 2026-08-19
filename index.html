@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>景月镇人民医院 · 第二篇</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:#000;color:#fff;position:relative}
+.bg-layer{position:fixed;inset:0;background:radial-gradient(ellipse at center,#0a0a0a 0%,#000 100%);z-index:0}
+.bg-image{position:fixed;inset:0;background:url('hospital_building.jpg') center/cover;opacity:.15;z-index:1;filter:grayscale(.8) contrast(1.2)}
+.bg-overlay{position:fixed;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.4) 50%,rgba(0,0,0,.9) 100%);z-index:2}
+.scanlines{position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,255,.02) 2px,rgba(0,255,255,.02) 4px);z-index:3;pointer-events:none}
+.vignette{position:fixed;inset:0;box-shadow:inset 0 0 200px rgba(0,0,0,.9);z-index:4;pointer-events:none}
+.content{position:relative;z-index:10;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px}
+.logo-section{text-align:center;margin-bottom:40px;animation:fadeIn 2s ease-out}
+.hospital-icon{width:100px;height:100px;margin:0 auto 24px;position:relative}
+.hospital-icon .cross{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.hospital-icon .cross::before,.hospital-icon .cross::after{content:'';position:absolute;background:linear-gradient(180deg,#c0392b,#8b0000);border-radius:2px}
+.hospital-icon .cross::before{width:20px;height:70px}
+.hospital-icon .cross::after{width:70px;height:20px}
+.hospital-icon .ring{position:absolute;inset:0;border:2px solid rgba(192,57,43,.3);border-radius:50%;animation:ringPulse 3s infinite}
+.hospital-icon .ring2{position:absolute;inset:-15px;border:1px solid rgba(192,57,43,.15);border-radius:50%;animation:ringPulse 3s infinite .5s}
+@keyframes ringPulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.1);opacity:.2}}
+.title{font-size:42px;font-weight:300;letter-spacing:12px;color:#fff;margin-bottom:8px;text-shadow:0 0 30px rgba(192,57,43,.5)}
+.title .red{color:#c0392b;font-weight:600}
+.subtitle{font-size:14px;letter-spacing:8px;color:#888;margin-bottom:4px}
+.subtitle-en{font-size:11px;letter-spacing:4px;color:#555;font-family:'Courier New',monospace}
+.divider{width:200px;height:1px;background:linear-gradient(90deg,transparent,#c0392b,transparent);margin:30px 0;position:relative}
+.divider::before{content:'';position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:7px;height:7px;background:#c0392b;border-radius:50%;box-shadow:0 0 10px #c0392b}
+.story-intro{max-width:500px;text-align:center;margin-bottom:40px;animation:fadeIn 2s ease-out .5s both}
+.story-intro p{font-size:13px;color:#aaa;line-height:2;margin-bottom:10px}
+.story-intro .highlight{color:#c0392b}
+.enter-section{animation:fadeIn 2s ease-out 1s both}
+.enter-btn{display:inline-block;padding:16px 60px;background:transparent;border:1px solid #c0392b;color:#c0392b;font-size:16px;letter-spacing:6px;cursor:pointer;transition:all .4s;position:relative;overflow:hidden;text-decoration:none}
+.enter-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(192,57,43,.2),transparent);transition:left .5s}
+.enter-btn:hover{background:#c0392b;color:#fff;box-shadow:0 0 30px rgba(192,57,43,.5);transform:translateY(-2px)}
+.enter-btn:hover::before{left:100%}
+.enter-hint{font-size:11px;color:#555;margin-top:16px;letter-spacing:2px}
+.bottom-info{position:fixed;bottom:30px;left:0;right:0;text-align:center;z-index:10;animation:fadeIn 2s ease-out 1.5s both}
+.author{font-size:12px;color:#666;letter-spacing:2px;margin-bottom:6px}
+.author .name{color:#c0392b;font-family:'Courier New',monospace}
+.copyright{font-size:10px;color:#444;letter-spacing:1px}
+.corner-text{position:fixed;font-size:10px;color:#333;font-family:'Courier New',monospace;letter-spacing:1px;z-index:10}
+.corner-tl{top:20px;left:20px}
+.corner-tr{top:20px;right:20px;text-align:right}
+.corner-bl{bottom:20px;left:20px}
+.corner-br{bottom:20px;right:20px;text-align:right}
+.mystery-icon{position:fixed;bottom:80px;right:30px;width:30px;height:30px;border:1px solid #333;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20;transition:all .3s;animation:float 3s infinite}
+.mystery-icon:hover{border-color:#c0392b;box-shadow:0 0 15px rgba(192,57,43,.3)}
+.mystery-icon span{color:#555;font-size:14px;transition:color .3s}
+.mystery-icon:hover span{color:#c0392b}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.glitch{position:relative}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%}
+.glitch::before{color:#c0392b;animation:glitch1 3s infinite;clip-path:polygon(0 0,100% 0,100% 45%,0 45%)}
+.glitch::after{color:#00ffff;animation:glitch2 3s infinite;clip-path:polygon(0 55%,100% 55%,100% 100%,0 100%)}
+@keyframes glitch1{0%,100%{transform:translate(0)}20%{transform:translate(-2px,2px)}40%{transform:translate(2px,-1px)}60%{transform:translate(-1px,1px)}}
+@keyframes glitch2{0%,100%{transform:translate(0)}20%{transform:translate(2px,-2px)}40%{transform:translate(-2px,1px)}60%{transform:translate(1px,-1px)}}
+@media(max-width:768px){.title{font-size:28px;letter-spacing:6px}.enter-btn{padding:14px 40px;font-size:14px;letter-spacing:4px}.corner-text{display:none}}
+.cursor-glow{position:fixed;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(139,0,0,.15),transparent 70%);pointer-events:none;z-index:1;transform:translate(-50%,-50%);transition:opacity .3s;mix-blend-mode:screen}
+.fade-in{opacity:0;transform:translateY(20px);animation:fadeInUp 1s forwards}
+.fade-in-delay1{animation-delay:.3s}
+.fade-in-delay2{animation-delay:.6s}
+.fade-in-delay3{animation-delay:.9s}
+@keyframes fadeInUp{to{opacity:1;transform:translateY(0)}}
+.btn-glitch:hover{animation:btnGlitch .3s infinite}
+@keyframes btnGlitch{0%,100%{transform:translate(0)}20%{transform:translate(-2px,2px)}40%{transform:translate(2px,-2px)}60%{transform:translate(-2px,-2px)}80%{transform:translate(2px,2px)}}
+.scanline2{position:fixed;top:0;left:0;width:100%;height:100%;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);pointer-events:none;z-index:100;animation:scanMove 8s linear infinite}
+@keyframes scanMove{0%{background-position:0 0}100%{background-position:0 100px}}
+.particles{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.particle{position:absolute;width:2px;height:2px;background:rgba(139,0,0,.5);border-radius:50%;animation:float 10s infinite linear}
+@keyframes float{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-10vh) scale(1);opacity:0}}
+</style>
+<script src="audio.js"></script>
+</head>
+<body onload="setTimeout(function(){HospitalAudio.unlock();HospitalAudio.startAmbient(55,0.06);},800)">
+<div class="bg-layer"></div>
+<div class="bg-image"></div>
+<div class="bg-overlay"></div>
+<div class="scanlines"></div>
+<div class="vignette"></div>
+
+<div class="corner-text corner-tl">JINGYUE TOWN PEOPLE'S HOSPITAL<br>EST. 1958</div>
+<div class="corner-text corner-tr">CASE FILE #002<br>STATUS: <span style="color:#c0392b">CLASSIFIED</span></div>
+<div class="corner-text corner-bl">PATIENT: <span style="color:#c0392b">???</span><br>ROOM: B2-OR</div>
+<div class="corner-text corner-br">WARNING:<br>DO NOT ENTER</div>
+
+<div class="content">
+<div class="logo-section">
+<div class="hospital-icon">
+<div class="ring2"></div>
+<div class="ring"></div>
+<div class="cross"></div>
+</div>
+<h1 class="title glitch" data-text="景月镇人民医院">景月镇<span class="red">人民医院</span></h1>
+<div class="subtitle">第 二 篇 · 医 院 事 件</div>
+<div class="subtitle-en">JINGYUE TOWN HOSPITAL INCIDENT · CHAPTER II</div>
+</div>
+
+<div class="divider"></div>
+
+<div class="story-intro">
+<p>2003年7月，景月镇遭遇特大洪水。</p>
+<p>官方记录：12人遇难，1人失踪。</p>
+<p>但医院的档案里，写着<span class="highlight">13</span>。</p>
+<p style="margin-top:14px;color:#888;font-size:12px">21年后，一个匿名者打开了这家医院的官网。</p>
+<p style="color:#888;font-size:12px">他以为自己在调查真相。</p>
+<p style="color:#c0392b;font-size:12px">他不知道，自己已经是第248号。</p>
+</div>
+
+<div class="enter-section">
+<a href="home.html" class="enter-btn btn-glitch">进 入 医 院</a>
+<div style="margin-top:20px"><a href="攻略.html" style="color:#666;font-size:13px;letter-spacing:2px;text-decoration:none;border-bottom:1px solid #333;padding-bottom:2px;transition:all .2s">查 看 攻 略</a></div>
+<div class="enter-hint">建议佩戴耳机 · 调暗灯光 · 独自游玩</div>
+</div>
+</div>
+
+<div class="mystery-icon" onclick="location.href='easter_egg7.html'" title="???">
+<span>?</span>
+</div>
+
+<div class="bottom-info">
+<div class="author">A GAME BY <span class="name">BLACK GOOSE</span></div>
+<div class="copyright">© 2024 JINGYUE TOWN ARG · ALL PATIENTS RESERVED</div>
+</div>
+
+<script>
+(function(){
+  try{sessionStorage.removeItem('hospital_fear');}catch(e){}
+  // 随机闪烁
+  setInterval(function(){
+    if(Math.random()>0.95){
+      document.body.style.opacity='0.7';
+      setTimeout(function(){document.body.style.opacity='1';},80);
+    }
+  },2000);
+})();
+</script>
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="scanline2"></div>
+<div class="particles" id="particles"></div>
+<script>
+document.addEventListener('mousemove',function(e){
+  var glow=document.getElementById('cursorGlow');
+  glow.style.left=e.clientX+'px';
+  glow.style.top=e.clientY+'px';
+});
+var particlesContainer=document.getElementById('particles');
+for(var i=0;i<30;i++){
+  var p=document.createElement('div');
+  p.className='particle';
+  p.style.left=Math.random()*100+'%';
+  p.style.animationDelay=Math.random()*10+'s';
+  p.style.animationDuration=(8+Math.random()*6)+'s';
+  particlesContainer.appendChild(p);
+}
+document.querySelector('.enter-btn').addEventListener('mouseenter',function(){
+  for(var i=0;i<10;i++){
+    var spark=document.createElement('div');
+    spark.style.cssText='position:fixed;width:4px;height:4px;background:#8b0000;border-radius:50%;pointer-events:none;z-index:999;box-shadow:0 0 10px #8b0000';
+    spark.style.left=(event.clientX+(Math.random()-0.5)*100)+'px';
+    spark.style.top=(event.clientY+(Math.random()-0.5)*50)+'px';
+    document.body.appendChild(spark);
+    setTimeout(function(s){s.remove();},500);
+  }
+});
+</script>
+</body>
+</html>

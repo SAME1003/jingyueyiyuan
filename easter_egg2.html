@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>???</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;color:#c0392b;font-family:'Courier New',monospace;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.container{max-width:600px;text-align:center}
+.children{font-size:14px;line-height:3;margin-bottom:30px;animation:fadeIn 3s ease-out}
+.children .name{color:#c0392b;font-size:16px;letter-spacing:2px}
+.children .age{color:#666;font-size:11px;margin-left:10px}
+.title{font-size:24px;letter-spacing:8px;margin-bottom:30px;color:#8b0000;text-shadow:0 0 20px rgba(139,0,0,.5)}
+.message{font-size:13px;color:#888;line-height:2.5;margin-bottom:30px}
+.message .red{color:#c0392b}
+.voice{font-size:18px;color:#c0392b;letter-spacing:4px;margin:30px 0;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.back{display:inline-block;margin-top:30px;padding:10px 30px;border:1px solid #4a2020;color:#8b0000;font-size:12px;letter-spacing:2px;text-decoration:none;transition:all .3s}
+.back:hover{background:#4a2020;color:#fff}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="title">井 底 的 孩 子 们</div>
+<div class="children">
+<p><span class="name">李小宝</span><span class="age">12岁 · 2003-07-14</span></p>
+<p><span class="name">王小明</span><span class="age">8岁 · 2003-07-14</span></p>
+<p><span class="name">张小雨</span><span class="age">10岁 · 2003-07-14</span></p>
+<p><span class="name">刘小强</span><span class="age">9岁 · 2003-07-13</span></p>
+<p><span class="name">陈小燕</span><span class="age">7岁 · 2003-07-13</span></p>
+<p><span class="name">赵小宇</span><span class="age">11岁 · 2003-07-12</span></p>
+<p><span class="name">孙小乐</span><span class="age">6岁 · 2003-07-12</span></p>
+<p><span class="name">周小星</span><span class="age">8岁 · 2003-07-11</span></p>
+<p><span class="name">吴小婷</span><span class="age">9岁 · 2003-07-11</span></p>
+<p><span class="name">郑小浩</span><span class="age">10岁 · 2003-07-10</span></p>
+<p><span class="name">钱小芳</span><span class="age">8岁 · 2003-07-10</span></p>
+<p><span class="name">冯小磊</span><span class="age">11岁 · 2003-07-09</span></p>
+</div>
+<div class="voice">"你找到我们了吗？"</div>
+<div style="margin:30px auto;max-width:400px;border-radius:50%;overflow:hidden;box-shadow:0 0 50px rgba(255,0,0,.3)"><img src="well_bottom_view.jpg" alt="井底视角" style="width:100%;display:block;filter:brightness(.7) contrast(1.2)"></div>
+<p style="font-size:12px;color:#666;text-align:center;margin-top:10px">▲ 从井底向上看 · 井口的那一小片天空</p>
+<div class="message">
+<p>2003年7月，白浩然把我们关在井底。</p>
+<p>他说洪水会洗掉一切痕迹。</p>
+<p>他从井底爬出去，取代了真正的白浩然。</p>
+<p>而我们...留在了这里。</p>
+<p class="red">21年了。我们一直在等。</p>
+<p class="red">等一个能把真相说出去的人。</p>
+<p style="margin-top:20px;color:#666">张国强跳下来的时候，他试图救我们。但他失败了。</p>
+<p style="color:#666">周驰查到了这里。但他也失败了。</p>
+<p style="margin-top:20px;color:#c0392b;font-size:16px">现在，轮到你了。</p>
+<p style="color:#c0392b">你会把我们的故事说出去吗？</p>
+<p style="color:#c0392b">还是...你也会变成第248号？</p>
+</div>
+<div class="voice">"我们在井底等你。"</div>
+<a href="home.html" class="back">← 离开井底</a>
+</div>
+<script>
+setInterval(function(){
+  if(Math.random()>0.9){
+    document.body.style.opacity='0.7';
+    setTimeout(function(){document.body.style.opacity='1';},100);
+  }
+},2000);
+</script>
+</body>
+</html>

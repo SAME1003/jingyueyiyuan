@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>配型数据库 - 景月镇人民医院</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Courier New',monospace;background:#0a0a0a;color:#c0c0c0;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{max-width:1100px;margin:0 auto;padding:40px 20px}
+.header{border-bottom:1px solid #333;padding-bottom:20px;margin-bottom:30px}
+.header h1{color:#c0392b;font-size:22px;letter-spacing:2px;margin-bottom:8px}
+.header .meta{font-size:12px;color:#666}
+.warning{background:#1a0a0a;border:1px solid #c0392b;padding:14px 18px;border-radius:4px;margin-bottom:24px;font-size:12px;color:#999}
+.warning .title{color:#c0392b;font-weight:bold;margin-bottom:6px;letter-spacing:1px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:30px}
+.stat-card{background:#111;border:1px solid #333;border-radius:4px;padding:16px;text-align:center}
+.stat-num{font-size:28px;color:#c0392b;font-weight:bold}
+.stat-label{font-size:11px;color:#666;margin-top:4px}
+.search-bar{display:flex;gap:10px;margin-bottom:20px}
+.search-bar input{flex:1;background:#111;border:1px solid #333;color:#c0c0c0;padding:10px 14px;border-radius:4px;font-family:inherit;font-size:13px;outline:none}
+.search-bar input:focus{border-color:#c0392b}
+.search-bar button{background:#c0392b;color:#fff;border:none;padding:10px 20px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:13px}
+table{width:100%;border-collapse:collapse;margin-bottom:20px;font-size:12px}
+th{background:#1a1a1a;color:#c0392b;padding:10px 8px;text-align:left;border-bottom:2px solid #c0392b;font-weight:normal;letter-spacing:1px}
+td{padding:10px 8px;border-bottom:1px solid #222;color:#aaa}
+tr:hover{background:#111}
+tr.highlight td{color:#e74c3c}
+.id{color:#2ecc71;font-family:monospace}
+.status{display:inline-block;padding:2px 8px;border-radius:2px;font-size:11px}
+.status.available{background:#1a3a1a;color:#2ecc71}
+.status.used{background:#3a1a1a;color:#e74c3c}
+.status.pending{background:#3a3a1a;color:#f1c40f}
+.type-tag{display:inline-block;padding:2px 6px;background:#222;border-radius:2px;font-size:11px;margin-right:4px}
+.nav-links{margin-top:30px;padding-top:20px;border-top:1px solid #333;display:flex;gap:16px;flex-wrap:wrap}
+.nav-links a{color:#2980b9;font-size:12px;border:1px solid #2980b9;padding:8px 14px;border-radius:4px}
+.nav-links a:hover{background:#2980b9;color:#fff}
+.nav-links a.danger{color:#c0392b;border-color:#c0392b}
+.nav-links a.danger:hover{background:#c0392b;color:#fff}
+.pagination{display:flex;justify-content:center;gap:8px;margin-top:20px}
+.pagination button{background:#111;border:1px solid #333;color:#aaa;padding:6px 12px;border-radius:2px;cursor:pointer;font-family:inherit;font-size:12px}
+.pagination button.active{background:#c0392b;border-color:#c0392b;color:#fff}
+@media(max-width:768px){.container{padding:20px 15px}.stats{grid-template-columns:repeat(2,1fr)}table{font-size:11px}th,td{padding:8px 4px}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>人 类 白 细 胞 抗 原 配 型 数 据 库</h1>
+<div class="meta">
+<span>系统版本：v3.2.1</span>
+<span>最后更新：2024-03-15</span>
+<span>管理员：白浩然</span>
+</div>
+</div>
+<div class="warning">
+<div class="title">⚠ 内部系统 禁止外传</div>
+本数据库包含景月镇人民医院及合作机构的HLA配型信息，所有数据均为机密。未经白浩然副院长授权，任何人不得查阅、复制或导出。
+</div>
+<div class="stats">
+<div class="stat-card"><div class="stat-num">247</div><div class="stat-label">总样本数</div></div>
+<div class="stat-card"><div class="stat-num">189</div><div class="stat-label">已使用</div></div>
+<div class="stat-card"><div class="stat-num">58</div><div class="stat-label">待匹配</div></div>
+<div class="stat-card"><div class="stat-num">13</div><div class="stat-label">稀有型号</div></div>
+</div>
+<div class="search-bar">
+<input type="text" id="searchInput" placeholder="输入编号/姓名/型号搜索..." oninput="filterTable()">
+<button onclick="filterTable()">搜索</button>
+</div>
+<table id="matchingTable">
+<thead>
+<tr>
+<th>编号</th>
+<th>来源</th>
+<th>HLA-A</th>
+<th>HLA-B</th>
+<th>HLA-DR</th>
+<th>器官类型</th>
+<th>状态</th>
+<th>录入日期</th>
+</tr>
+</thead>
+<tbody>
+<tr class="highlight"><td class="id">HLA-2003-013</td><td>白浩然（抗洪"牺牲"）</td><td>A*02:01</td><td>B*46:01</td><td>DRB1*09:01</td><td><span class="type-tag">肾</span><span class="type-tag">肝</span></td><td><span class="status used">已使用</span></td><td>2003-07-15</td></tr>
+<tr><td class="id">HLA-2003-001</td><td>抗洪伤员-001</td><td>A*11:01</td><td>B*15:02</td><td>DRB1*12:02</td><td><span class="type-tag">肾</span></td><td><span class="status used">已使用</span></td><td>2003-07-14</td></tr>
+<tr><td class="id">HLA-2003-007</td><td>抗洪伤员-007（儿童）</td><td>A*02:03</td><td>B*38:02</td><td>DRB1*13:02</td><td><span class="type-tag">角膜</span><span class="type-tag">肾</span></td><td><span class="status used">已使用</span></td><td>2003-07-14</td></tr>
+<tr><td class="id">HLA-2005-089</td><td>周驰（原副镇长）</td><td>A*24:02</td><td>B*54:01</td><td>DRB1*04:05</td><td><span class="type-tag">肝</span><span class="type-tag">肾</span><span class="type-tag">心脏</span></td><td><span class="status used">已使用</span></td><td>2007-10-08</td></tr>
+<tr><td class="id">HLA-2007-156</td><td>张明德（原外科主任）</td><td>A*02:07</td><td>B*46:01</td><td>DRB1*08:03</td><td><span class="type-tag">肾</span></td><td><span class="status pending">待匹配</span></td><td>2015-03-20</td></tr>
+<tr><td class="id">HLA-2010-034</td><td>失踪儿童-034</td><td>A*11:02</td><td>B*13:01</td><td>DRB1*15:01</td><td><span class="type-tag">骨髓</span><span class="type-tag">肾</span></td><td><span class="status used">已使用</span></td><td>2010-06-12</td></tr>
+<tr><td class="id">HLA-2012-078</td><td>流浪人员-078</td><td>A*02:01</td><td>B*07:02</td><td>DRB1*15:01</td><td><span class="type-tag">肝</span><span class="type-tag">肾</span></td><td><span class="status used">已使用</span></td><td>2012-11-05</td></tr>
+<tr><td class="id">HLA-2015-201</td><td>失踪儿童-201</td><td>A*24:02</td><td>B*52:01</td><td>DRB1*15:02</td><td><span class="type-tag">心脏</span><span class="type-tag">肺</span></td><td><span class="status pending">待匹配</span></td><td>2015-08-23</td></tr>
+<tr><td class="id">HLA-2018-045</td><td>流浪汉-045</td><td>A*11:01</td><td>B*35:01</td><td>DRB1*01:01</td><td><span class="type-tag">肾</span><span class="type-tag">肝</span></td><td><span class="status used">已使用</span></td><td>2018-04-17</td></tr>
+<tr><td class="id">HLA-2020-112</td><td>失踪儿童-112</td><td>A*02:06</td><td>B*46:01</td><td>DRB1*09:01</td><td><span class="type-tag">骨髓</span><span class="type-tag">肾</span><span class="type-tag">角膜</span></td><td><span class="status available">可用</span></td><td>2020-12-03</td></tr>
+<tr><td class="id">HLA-2022-067</td><td>无人认领-067</td><td>A*33:03</td><td>B*44:03</td><td>DRB1*13:02</td><td><span class="type-tag">肝</span><span class="type-tag">肾</span></td><td><span class="status available">可用</span></td><td>2022-09-15</td></tr>
+<tr><td class="id">HLA-2024-008</td><td>新到样本-008（儿童）</td><td>A*02:01</td><td>B*27:05</td><td>DRB1*01:01</td><td><span class="type-tag">心脏</span><span class="type-tag">肾</span><span class="type-tag">肝</span><span class="type-tag">肺</span></td><td><span class="status pending">检测中</span></td><td>2024-03-10</td></tr>
+</tbody>
+</table>
+<div class="pagination">
+<button class="active">1</button>
+<button>2</button>
+<button>3</button>
+<button>...</button>
+<button>21</button>
+</div>
+<div class="nav-links">
+<a href="home.html">返回医院首页</a>
+<a href="admin_log.html" class="danger">管理员日志 →</a>
+<a href="missing_children.html" class="danger">失踪儿童档案 →</a>
+<a href="underground.html" class="danger">地下手术室 →</a>
+<a href="surgery_records.html" class="danger">手术记录 →</a>`n<a href="bai_office.html" class="danger">副院长办公室 →</a>`n<a href="easter_egg.html">彩蛋文档</a>
+</div>
+</div>
+<script>
+function filterTable(){
+  var q=document.getElementById('searchInput').value.toLowerCase();
+  var rows=document.querySelectorAll('#matchingTable tbody tr');
+  rows.forEach(function(row){
+    if(row.textContent.toLowerCase().includes(q)){row.style.display='';}
+    else{row.style.display='none';}
+  });
+}
+(function(){
+  try{sessionStorage.setItem('hospital_fear','1');}catch(e){}
+  document.body.style.background='#000';
+})();
+</script>
+</body>
+</html>

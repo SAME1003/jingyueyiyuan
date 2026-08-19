@@ -1,0 +1,200 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>沉湖村 - 景月镇</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:#0a0a0a;color:#aaa;line-height:1.8}
+a{text-decoration:none;color:inherit}
+.container{max-width:1000px;margin:0 auto;padding:40px 20px}
+.header{text-align:center;margin-bottom:40px;padding-bottom:20px;border-bottom:1px solid #222}
+.header h1{font-size:32px;color:#2c5f3e;letter-spacing:8px;margin-bottom:8px;text-shadow:0 0 20px rgba(44,95,62,.3)}
+.header .sub{font-size:13px;color:#555;letter-spacing:4px}
+.header .sub-en{font-size:11px;color:#444;letter-spacing:2px;font-family:'Courier New',monospace;margin-top:4px}
+.village-intro{background:#0d0d0d;border:1px solid #1a3a2a;border-radius:6px;padding:24px;margin-bottom:30px}
+.village-intro h3{color:#2c5f3e;font-size:18px;margin-bottom:14px;letter-spacing:2px}
+.village-intro p{font-size:14px;color:#888;line-height:2;margin-bottom:12px}
+.village-intro .highlight{color:#4a9d6f}
+.village-intro .red{color:#8b3030}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0}
+.stat-card{background:#0a0a0a;border:1px solid #1a3a2a;border-radius:4px;padding:16px;text-align:center}
+.stat-num{font-size:24px;color:#4a9d6f;font-weight:bold}
+.stat-label{font-size:11px;color:#555;margin-top:4px}
+.section{margin-bottom:30px}
+.section-title{color:#2c5f3e;font-size:16px;letter-spacing:2px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid #1a3a2a;display:flex;align-items:center;gap:10px}
+.section-title::before{content:'';width:4px;height:16px;background:#2c5f3e}
+.timeline{position:relative;padding-left:30px}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:#1a3a2a}
+.timeline-item{position:relative;margin-bottom:20px}
+.timeline-item::before{content:'';position:absolute;left:-26px;top:6px;width:12px;height:12px;background:#2c5f3e;border-radius:50%;box-shadow:0 0 10px rgba(44,95,62,.5)}
+.timeline-item .year{color:#4a9d6f;font-size:14px;font-weight:bold;margin-bottom:6px}
+.timeline-item .desc{font-size:13px;color:#888;line-height:1.8}
+.timeline-item .red{color:#8b3030}
+.people-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
+.person-card{background:#0d0d0d;border:1px solid #1a3a2a;border-radius:6px;padding:16px;cursor:pointer;transition:all .3s}
+.person-card:hover{border-color:#2c5f3e;transform:translateY(-2px)}
+.person-card .name{color:#4a9d6f;font-size:15px;font-weight:bold;margin-bottom:6px}
+.person-card .role{font-size:11px;color:#555;margin-bottom:8px}
+.person-card .desc{font-size:12px;color:#777;line-height:1.7}
+.person-card .status{display:inline-block;margin-top:8px;padding:2px 8px;border-radius:2px;font-size:10px}
+.status.missing{background:#3a1a1a;color:#8b3030}
+.status.alive{background:#1a3a1a;color:#4a9d6f}
+.status.unknown{background:#2a2a2a;color:#777}
+.well-section{background:#0a0a0a;border:1px solid #2a1a1a;border-radius:6px;padding:24px;margin:20px 0}
+.well-section h4{color:#8b3030;font-size:16px;margin-bottom:14px;letter-spacing:2px}
+.well-section p{font-size:13px;color:#777;line-height:2;margin-bottom:10px}
+.well-section .red{color:#8b3030}
+.nav-links{margin-top:30px;padding-top:20px;border-top:1px solid #222;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.nav-links a{color:#2c5f3e;font-size:12px;border:1px solid #1a3a2a;padding:10px 18px;border-radius:4px;letter-spacing:1px}
+.nav-links a:hover{background:#1a3a2a;color:#4a9d6f}
+.nav-links a.red{color:#8b3030;border-color:#3a1a1a}
+.nav-links a.red:hover{background:#3a1a1a}
+@media(max-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr)}.people-grid{grid-template-columns:1fr 1fr}.header h1{font-size:24px;letter-spacing:4px}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>沉 湖 村</h1>
+<div class="sub">景月镇 · 沉湖村 · 井水上游</div>
+<div class="sub-en">CHENHU VILLAGE · JINGYUE TOWN · EST. 1952</div>
+</div>
+
+<div class="village-intro">
+<h3>▸ 村庄概况</h3>
+<p>沉湖村位于景月镇东北部，景月湖上游，因村前有一湖常年水位下降、湖底沉积而得名。全村现有居民约320户，人口约1100人，以农业和渔业为主。</p>
+<div style="margin:20px 0;border-radius:6px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.3)"><img src="chenhu_village.jpg" alt="沉湖村全景" style="width:100%;display:block"></div>
+<p style="font-size:12px;color:#666;text-align:center;margin-top:8px">▲ 沉湖村全景（2007年周驰拍摄）</p>
+<p>沉湖村是景月镇井水的上游水源地。村北有一口古井，名为"沉湖井"，井水清澈甘甜，是全村主要饮用水源。</p>
+<p class="red">但2003年洪水后，沉湖村的井水...变了。</p>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-num">320</div><div class="stat-label">住户</div></div>
+<div class="stat-card"><div class="stat-num">1100</div><div class="stat-label">人口</div></div>
+<div class="stat-card"><div class="stat-num">1952</div><div class="stat-label">建村年份</div></div>
+<div class="stat-card"><div class="stat-num red" style="color:#8b3030">47</div><div class="stat-label">失踪人口</div></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">村庄历史时间线</div>
+<div class="timeline">
+<div class="timeline-item">
+<div class="year">1952年</div>
+<div class="desc">沉湖村建村。村民主要由外地移民组成，以渔业和农业为生。村北古井"沉湖井"被发现，井水清澈甘甜。</div>
+</div>
+<div class="timeline-item">
+<div class="year">1978年</div>
+<div class="desc">沉湖村进行第一次扩建，人口增至500余人。村办小学成立，周驰的父亲任第一任校长。</div>
+</div>
+<div class="timeline-item">
+<div class="year">1995年</div>
+<div class="desc">沉湖村被评为"景月镇文明村"。村办企业发展，村民生活水平提高。</div>
+</div>
+<div class="timeline-item">
+<div class="year">2003年7月</div>
+<div class="desc"><span class="red">景月镇遭遇特大洪水。沉湖村受灾严重，全村被淹。洪水过后，村里开始出现"怪事"——井水变味、孩子失踪、夜里有奇怪的声音。</span></div>
+</div>
+<div class="timeline-item">
+<div class="year">2003年9月</div>
+<div class="desc">周驰辞去景月镇副镇长职务，回到沉湖村调查"井水上游污染"事件。他在村里待了半年，整个人瘦了一圈，眼神不对。</div>
+</div>
+<div class="timeline-item">
+<div class="year">2007年10月</div>
+<div class="desc"><span class="red">周驰返回景月镇，前往景月镇人民医院质问白浩然。随后"转院治疗"，下落不明。</span></div>
+<div style="margin:20px 0;border-radius:4px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.2)"><img src="old_photo_2003.jpg" alt="2003年合影" style="width:100%;display:block;filter:sepia(.3) contrast(1.1)"></div>
+<p style="font-size:12px;color:#666;text-align:center;margin-top:8px">▲ 周驰遗物中发现的老照片 · 2003年景月镇政府门口合影 · 其中一人脸被红笔划掉</p>
+</div>
+<div class="timeline-item">
+<div class="year">2010年至今</div>
+<div class="desc">沉湖村人口持续减少，年轻人纷纷外出打工，村里只剩老人和孩子。井水依然有怪味，但没有人再敢提。</div>
+</div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">沉湖村关键人物</div>
+<div class="people-grid">
+<div class="person-card" onclick="location.href='medical_records.html'">
+<div class="name">周驰</div>
+<div class="role">原景月镇副镇长 / 沉湖村人</div>
+<div class="desc">2007年辞去副镇长职务，回沉湖村调查井水上游污染事件。发现了地下二层的秘密后"转院治疗"，下落不明。</div>
+<span class="status missing">失踪</span>
+</div>
+<div class="person-card">
+<div class="name">周校长</div>
+<div class="role">沉湖村小学原校长 / 周驰父亲</div>
+<div class="desc">1978年任沉湖村小学第一任校长。2003年洪水后"因病退休"，此后闭门不出，拒绝见任何人。</div>
+<span class="status unknown">近况不明</span>
+</div>
+<div class="person-card">
+<div class="name">陈老支书</div>
+<div class="role">沉湖村原村支书</div>
+<div class="desc">在沉湖村担任村支书30余年。2003年洪水后"主动让贤"，推荐年轻人接任。此后很少在村里露面。</div>
+<span class="status alive">在世</span>
+</div>
+<div class="person-card">
+<div class="name">王渔民</div>
+<div class="role">沉湖村渔民 / 目击者</div>
+<div class="desc">2003年洪水期间，声称看到"有人从北井里爬出来"。被村民认为是"吓糊涂了"。此后不再捕鱼，搬去了外地。</div>
+<span class="status missing">搬离</span>
+</div>
+<div class="person-card">
+<div class="name">李寡妇</div>
+<div class="role">沉湖村村民 / 失踪儿童母亲</div>
+<div class="desc">2003年洪水后，儿子李小宝"失踪"。多次上访要求调查，均被"洪水遇难"为由驳回。此后精神失常，常年在北井边坐着。</div>
+<span class="status alive">在世（精神失常）</span>
+</div>
+<div class="person-card">
+<div class="name">赵医生</div>
+<div class="role">沉湖村卫生所原医生</div>
+<div class="desc">2003年洪水后，发现村里多名孩子"发烧说胡话"，提及"井下有孩子唱歌"。向上级报告后被"调往乡镇卫生院"，此后失联。</div>
+<span class="status missing">调走失联</span>
+</div>
+</div>
+</div>
+
+<div class="well-section">
+<h4>⚠ 沉湖井 · 北井</h4>
+<p>沉湖村北有一口古井，名为"沉湖井"，村民俗称"北井"。井水清澈甘甜，是全村主要饮用水源。</p>
+<p>但2003年洪水后，井水开始变味——有一股淡淡的消毒水味，还有一丝...血腥味。</p>
+<p>村民向镇政府反映，得到的答复是"洪水后水质正常变化，煮沸后可饮用"。</p>
+<p class="red">但没有人知道，北井的井底，连通着景月镇人民医院地下二层的旧手术室B。</p>
+<div style="margin:20px 0;border-radius:6px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.3)"><img src="north_well.jpg" alt="北井" style="width:100%;display:block"></div>
+<p style="font-size:12px;color:#666;text-align:center;margin-top:8px">▲ 沉湖村北井（2007年周驰拍摄，井底一片漆黑）</p>
+<p class="red">2003年洪水前，白浩然把12个孩子关在井底。洪水来了，他从井底爬出来，取代了真正的白浩然。</p>
+<p class="red">而那12个孩子...还在井底。21年了。</p>
+<p style="margin-top:14px;color:#555;font-size:12px">周驰在沉湖村调查时，发现了北井与医院地下二层的连通关系。他试图把真相公之于众，但他失败了。</p>
+<p style="color:#555;font-size:12px">现在，轮到你了。</p>
+</div>
+
+<div class="section">
+<div class="section-title">沉湖村调查记录（周驰遗留）</div>
+<div class="village-intro" style="border-color:#2a1a1a">
+<p style="color:#777;font-size:13px;font-style:italic">以下内容来自周驰2007年在沉湖村调查时留下的笔记本。笔记本在他"转院"后被家属发现，交给了警方，但警方"未予立案"。</p>
+<p style="margin-top:14px"><span class="highlight">2007年3月15日：</span>回到沉湖村已经一个月了。村里的变化太大了。年轻人都走了，只剩老人和孩子。井水确实有怪味，我喝了一口，有消毒水的味道，还有一丝...说不上来的味道。</p>
+<p><span class="highlight">2007年4月2日：</span>李寡妇又在北井边坐着了。她每天都去，从早坐到晚。她说她儿子在井底叫她。村里人都说她疯了，但我觉得...她可能是对的。</p>
+<p><span class="highlight">2007年5月10日：</span>我在北井边待了一整夜。凌晨3点，我真的听到了...声音。像是孩子在唱歌，又像是在哭。声音从井底传上来，很轻，但很清晰。</p>
+<p><span class="highlight">2007年6月20日：</span>我找到了北井的结构图。这口井不是普通的井。井底有一个空间，大约40平方米。而且...井底有一个通道，通向景月镇人民医院的方向。</p>
+<p class="red">2007年7月15日：我明白了。2003年洪水不是天灾，是人祸。白浩然用洪水掩盖了一切。井底的12个孩子，医院地下二层的手术室，配型单...这一切都是真的。</p>
+<p class="red">2007年8月30日：我必须去医院。我必须当面质问白浩然。如果我回不来...请看到这本笔记本的人，把真相公之于众。</p>
+<p style="margin-top:14px;color:#555;font-size:12px;font-style:italic">（笔记本最后一页，只有一行字，用红笔写的："他知道我来了。"）</p>
+</div>
+</div>
+
+<div class="nav-links">
+<a href="home.html">← 返回医院首页</a>
+<a href="medical_records.html" class="red">病历档案 →</a>
+<a href="code_page.html" class="red">神秘代码 →</a>
+<a href="underground.html" class="red">地下二层 →</a>
+<a href="ending.html" class="red">面对真相 →</a>
+</div>
+</div>
+<script>
+(function(){
+  try{sessionStorage.setItem('hospital_fear','1');}catch(e){}
+})();
+</script>
+</body>
+</html>

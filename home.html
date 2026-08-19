@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>景月镇人民医院 - 生命至上 患者至尊</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:#f0f4f8;color:#333;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* 顶部栏 */
+.top-bar{background:#1a5276;color:#fff;font-size:12px;padding:6px 0}
+.top-bar .container{display:flex;justify-content:space-between;align-items:center}
+.top-bar a{margin-left:15px;opacity:.8}
+.top-bar a:hover{opacity:1}
+
+/* 头部 */
+header{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);position:sticky;top:0;z-index:100}
+.header-main{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:50px;height:50px;background:linear-gradient(135deg,#2980b9,#1a5276);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:bold}
+.logo-text h1{font-size:22px;color:#1a5276;font-weight:600}
+.logo-text p{font-size:12px;color:#888;letter-spacing:2px}
+.header-right{display:flex;align-items:center;gap:20px}
+.search-box{display:flex;border:1px solid #ddd;border-radius:4px;overflow:hidden}
+.search-box input{border:none;padding:8px 12px;width:200px;outline:none;font-size:13px}
+.search-box button{background:#2980b9;color:#fff;border:none;padding:8px 16px;cursor:pointer;font-size:13px}
+.emergency-btn{background:#c0392b;color:#fff;padding:10px 20px;border-radius:4px;font-size:14px;font-weight:500}
+
+/* 导航 */
+nav{background:#1a5276}
+nav .container{display:flex}
+nav a{color:#fff;padding:14px 24px;font-size:15px;transition:background .2s;position:relative}
+nav a:hover,nav a.active{background:#2980b9}
+nav a.hidden-link{color:#1a5276;cursor:default}
+nav a.hidden-link:hover{background:#1a5276}
+
+/* Banner */
+.banner{height:380px;background:linear-gradient(135deg,rgba(26,82,118,.85),rgba(41,128,185,.7)),url('hospital_building.jpg') center/cover;display:flex;align-items:center;color:#fff;position:relative;overflow:hidden}
+.banner::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,.03) 2px,rgba(255,255,255,.03) 4px)}
+.banner-content{position:relative;z-index:1}
+.banner h2{font-size:38px;margin-bottom:12px;font-weight:600}
+.banner p{font-size:16px;opacity:.9;margin-bottom:24px;max-width:500px}
+.banner-btns{display:flex;gap:12px}
+.banner-btn{padding:12px 28px;border-radius:4px;font-size:15px;font-weight:500;transition:transform .2s}
+.banner-btn.primary{background:#fff;color:#1a5276}
+.banner-btn.outline{border:2px solid #fff;color:#fff}
+.banner-btn:hover{transform:translateY(-2px)}
+
+/* 快捷服务 */
+.quick-services{background:#fff;padding:30px 0;margin-top:-40px;position:relative;z-index:2;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+.quick-services .container{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.quick-item{text-align:center;cursor:pointer;transition:transform .2s}
+.quick-item:hover{transform:translateY(-4px)}
+.quick-icon{width:50px;height:50px;margin:0 auto 10px;background:#e8f4f8;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;color:#2980b9}
+.quick-item p{font-size:13px;color:#555}
+
+/* 通用区块 */
+.section{padding:50px 0}
+.section-title{text-align:center;margin-bottom:36px}
+.section-title h2{font-size:28px;color:#1a5276;margin-bottom:8px}
+.section-title p{color:#888;font-size:14px}
+.title-line{width:60px;height:3px;background:#2980b9;margin:12px auto 0}
+
+/* 医院介绍 */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about-text h3{font-size:22px;color:#1a5276;margin-bottom:16px}
+.about-text p{color:#666;margin-bottom:14px;font-size:15px}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+.stat-item{text-align:center;padding:16px;background:#f8fafc;border-radius:6px}
+.stat-num{font-size:28px;color:#2980b9;font-weight:600}
+.stat-label{font-size:12px;color:#888;margin-top:4px}
+.about-img{border-radius:8px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+.about-img img{width:100%;height:320px;object-fit:cover;display:block}
+
+/* 重点科室 */
+.dept-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.dept-card{background:#fff;border-radius:8px;padding:24px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.06);transition:all .3s;cursor:pointer;border:1px solid #eee}
+.dept-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.12);border-color:#2980b9}
+.dept-icon{width:60px;height:60px;margin:0 auto 14px;background:linear-gradient(135deg,#e8f4f8,#d4eef7);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px}
+.dept-card h4{font-size:16px;color:#1a5276;margin-bottom:6px}
+.dept-card p{font-size:12px;color:#999}
+.dept-card.secret{position:relative}
+.dept-card.secret::after{content:'停诊';position:absolute;top:10px;right:10px;background:#999;color:#fff;font-size:10px;padding:2px 8px;border-radius:2px}
+
+/* 专家团队 */
+.doctor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.doctor-card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);transition:transform .3s}
+.doctor-card:hover{transform:translateY(-4px)}
+.doctor-img{height:200px;overflow:hidden;position:relative}
+.doctor-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2)}
+.doctor-img.blurred img{filter:blur(3px) grayscale(.5)}
+.doctor-info{padding:16px;text-align:center}
+.doctor-info h4{font-size:16px;color:#1a5276;margin-bottom:4px}
+.doctor-info .title{font-size:12px;color:#2980b9;margin-bottom:6px}
+.doctor-info .dept{font-size:12px;color:#999}
+.doctor-card.missing .doctor-img::after{content:'离职';position:absolute;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;letter-spacing:4px}
+
+/* 新闻动态 */
+.news-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.news-main{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.news-main-img{height:240px;overflow:hidden}
+.news-main-img img{width:100%;height:100%;object-fit:cover}
+.news-main-content{padding:24px}
+.news-main-content h3{font-size:18px;color:#1a5276;margin-bottom:10px}
+.news-main-content p{font-size:14px;color:#666;margin-bottom:12px}
+.news-meta{font-size:12px;color:#999;display:flex;gap:16px}
+.news-list{display:flex;flex-direction:column;gap:16px}
+.news-item{display:flex;gap:16px;background:#fff;padding:16px;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.06);cursor:pointer;transition:transform .2s}
+.news-item:hover{transform:translateX(4px)}
+.news-date{min-width:60px;text-align:center;padding:8px;background:#f0f4f8;border-radius:4px}
+.news-date .day{font-size:22px;color:#2980b9;font-weight:600}
+.news-date .month{font-size:11px;color:#999}
+.news-item-content h4{font-size:15px;color:#333;margin-bottom:6px}
+.news-item-content p{font-size:12px;color:#999}
+.news-item.redacted h4{color:#999}
+.news-item.redacted h4::after{content:' [内容已归档]';color:#bbb;font-size:11px}
+
+/* 就诊指南 */
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.guide-card{background:#fff;border-radius:8px;padding:28px;box-shadow:0 2px 10px rgba(0,0,0,.06);text-align:center}
+.guide-icon{font-size:36px;margin-bottom:14px}
+.guide-card h4{font-size:17px;color:#1a5276;margin-bottom:10px}
+.guide-card p{font-size:13px;color:#666;margin-bottom:14px}
+.guide-card a{color:#2980b9;font-size:13px}
+
+/* 页脚 */
+footer{background:#1a2a3a;color:#aaa;padding:40px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;margin-bottom:30px}
+.footer-about h4{color:#fff;font-size:16px;margin-bottom:14px}
+.footer-about p{font-size:13px;line-height:1.8;margin-bottom:10px}
+.footer-col h5{color:#fff;font-size:14px;margin-bottom:14px}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:8px;font-size:13px}
+.footer-col a:hover{color:#fff}
+.footer-bottom{border-top:1px solid #2a3a4a;padding-top:20px;text-align:center;font-size:12px}
+.footer-bottom p{margin-bottom:6px}
+
+/* 恐怖层 */
+body.fear-layer{background:#1a0a0a}
+body.fear-layer header,body.fear-layer .quick-services,body.fear-layer .dept-card,body.fear-layer .doctor-card,body.fear-layer .news-main,body.fear-layer .news-item,body.fear-layer .guide-card{background:#2a1515;border-color:#4a2020}
+body.fear-layer .logo-text h1,body.fear-layer .section-title h2,body.fear-layer .about-text h3,body.fear-layer .dept-card h4,body.fear-layer .doctor-info h4,body.fear-layer .news-main-content h3{color:#8b3030}
+body.fear-layer .banner{background:linear-gradient(135deg,rgba(80,10,10,.9),rgba(120,20,20,.8)),url('hospital_building.jpg') center/cover}
+body.fear-layer::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 30%,rgba(80,0,0,.3) 100%);pointer-events:none;z-index:9999}
+
+/* 弹窗 */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:1000}
+.modal-overlay.show{display:flex}
+.modal-box{background:#fff;border-radius:8px;max-width:500px;width:90%;padding:30px;position:relative}
+.modal-close{position:absolute;top:12px;right:16px;font-size:24px;cursor:pointer;color:#999}
+.modal-box h3{color:#1a5276;margin-bottom:16px;font-size:20px}
+.modal-box p{color:#666;font-size:14px;margin-bottom:12px;line-height:1.8}
+
+/* toast */
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:12px 24px;border-radius:4px;font-size:14px;z-index:2000;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+
+/* 响应式 */
+@media(max-width:768px){
+  .header-main{flex-direction:column;gap:12px}
+  nav .container{flex-wrap:wrap}
+  nav a{padding:10px 14px;font-size:13px}
+  .banner h2{font-size:26px}
+  .quick-services .container{grid-template-columns:repeat(3,1fr)}
+  .about-grid,.news-grid{grid-template-columns:1fr}
+  .dept-grid,.doctor-grid{grid-template-columns:repeat(2,1fr)}
+  .guide-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- 顶部栏 -->
+<div class="top-bar">
+  <div class="container">
+    <a href="index.html" style="color:#ffd700;font-weight:bold;margin-right:10px">← 返回入口页</a><span>欢迎访问景月镇人民医院官方网站 | 急诊电话：0572-8866120</span>
+    <div>
+      <a href="#">无障碍浏览</a>
+      <a href="#">English</a>
+      <a href="easter_egg.html" style="opacity:.3">^_^</a>
+    </div>
+  </div>
+</div>
+
+<!-- 头部 -->
+<header>
+  <div class="container">
+    <div class="header-main">
+      <div class="logo">
+        <div class="logo-icon">景</div>
+        <div class="logo-text">
+          <h1>景月镇人民医院</h1>
+          <p>JINGYUE TOWN PEOPLE'S HOSPITAL</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="search-box">
+          <input type="text" id="siteSearch" placeholder="搜索">
+          <button onclick="goSearch()">搜索</button>
+        </div>
+        <a href="#" class="emergency-btn">急诊通道</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 导航 -->
+<nav>
+  <div class="container">
+    <a href="home.html" class="active">首页</a>
+    <a href="about.html">医院介绍</a>
+    <a href="departments.html">科室导航</a>
+    <a href="doctors.html">专家团队</a>
+    <a href="news.html">新闻动态</a>
+    <a href="guide.html">就诊指南</a>
+    <a href="contact.html">联系我们</a>
+    <a href="#" class="hidden-link" onclick="showToast('该页面正在维护中')">体检中心</a>
+  </div>
+</nav>
+
+<!-- Banner -->
+<section class="banner">
+  <div class="container">
+    <div class="banner-content">
+      <h2>生命至上 患者至尊</h2>
+      <p>景月镇人民医院始建于1958年，是一所集医疗、教学、科研、预防保健于一体的综合性医院。</p>
+      <div class="banner-btns">
+        <a href="guide.html" class="banner-btn primary">预约挂号</a>
+        <a href="about.html" class="banner-btn outline">了解医院</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 快捷服务 -->
+<section class="quick-services">
+  <div class="container">
+    <div class="quick-item" onclick="showToast('预约挂号功能开发中')">
+      <div class="quick-icon">📅</div>
+      <p>预约挂号</p>
+    </div>
+    <div class="quick-item" onclick="showToast('报告查询功能开发中')">
+      <div class="quick-icon">📋</div>
+      <p>报告查询</p>
+    </div>
+    <div class="quick-item" onclick="showToast('在线咨询功能开发中')">
+      <div class="quick-icon">💬</div>
+      <p>在线咨询</p>
+    </div>
+    <div class="quick-item" onclick="showToast('就诊卡功能开发中')">
+      <div class="quick-icon">💳</div>
+      <p>就诊卡</p>
+    </div>
+    <div class="quick-item" onclick="showToast('医保查询功能开发中')">
+      <div class="quick-icon">🏥</div>
+      <p>医保查询</p>
+    </div>
+    <div class="quick-item" onclick="showToast('交通指南功能开发中')">
+      <div class="quick-icon">🗺️</div>
+      <p>交通指南</p>
+    </div>
+  </div>
+</section>
+
+<!-- 医院介绍 -->
+<section class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>医院简介</h2>
+<div style="margin:16px 0;border-radius:8px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.1)"><img src="hospital_gate.jpg" alt="景月镇人民医院" style="width:100%;height:280px;object-fit:cover;display:block"></div>
+      <p>六十余载春华秋实 守护景月人民健康</p>
+      <div class="title-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h3>景月镇人民医院</h3>
+        <p>景月镇人民医院始建于1958年，位于景月镇健康路8号，占地面积约35亩，建筑面积2.8万平方米。医院编制床位80张，开放床位120张，现有职工120余人，其中卫生技术人员98人，高级职称12人，中级职称35人。</p>
+        <p>医院设有内科、外科、妇产科、儿科、急诊科、中医科、口腔科、眼科、耳鼻喉科、皮肤科、麻醉科、医学检验科、医学影像科等临床医技科室20余个。</p>
+        <p>2003年7月，景月镇遭遇特大洪水，我院全体医护人员坚守岗位，共收治抗洪救灾相关伤员47人，为保障灾区人民生命健康做出了重要贡献。</p>
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="stat-num">67</div>
+            <div class="stat-label">建院年数</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">120</div>
+            <div class="stat-label">开放床位</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">20+</div>
+            <div class="stat-label">临床科室</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-img">
+        <img src="hospital_building.jpg" alt="景月镇人民医院">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 重点科室 -->
+<section class="section" style="background:#fff">
+  <div class="container">
+    <div class="section-title">
+      <h2>重点科室</h2>
+      <p>专业诊疗 全心守护</p>
+      <div class="title-line"></div>
+    </div>
+    <div class="dept-grid">
+      <div class="dept-card" onclick="location.href='departments.html#neike'">
+        <div class="dept-icon">❤️</div>
+        <h4>内科</h4>
+        <p>心血管/呼吸/消化</p>
+      </div>
+      <div class="dept-card" onclick="location.href='departments.html#waike'">
+        <div class="dept-icon">🔪</div>
+        <h4>外科</h4>
+        <p>普外/骨科/泌尿</p>
+      </div>
+      <div class="dept-card" onclick="location.href='departments.html#fuchan'">
+        <div class="dept-icon">👶</div>
+        <h4>妇产科</h4>
+        <p>妇科/产科/计生</p>
+      </div>
+      <div class="dept-card" onclick="location.href='departments.html#erke'">
+        <div class="dept-icon">🧒</div>
+        <h4>儿科</h4>
+        <p>小儿内科/保健</p>
+      </div>
+      <div class="dept-card" onclick="location.href='departments.html#jizhen'">
+        <div class="dept-icon">🚑</div>
+        <h4>急诊科</h4>
+        <p>24小时急诊救治</p>
+      </div>
+      <div class="dept-card" onclick="location.href='departments.html#zhongyi'">
+        <div class="dept-icon">🌿</div>
+        <h4>中医科</h4>
+        <p>中医内科/针灸</p>
+      </div>
+      <div class="dept-card secret" onclick="showToast('该科室因设备维护暂停接诊')">
+        <div class="dept-icon">🔬</div>
+        <h4>病理科</h4>
+        <p>组织病理/细胞病理</p>
+      </div>
+      <div class="dept-card secret" onclick="showToast('该科室因人员调整暂停接诊')">
+        <div class="dept-icon">🧬</div>
+        <h4>配型中心</h4>
+        <p>器官配型/检测</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 专家团队 -->
+<section class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>专家团队</h2>
+      <p>资深专家 精湛医术</p>
+      <div class="title-line"></div>
+    </div>
+    <div class="doctor-grid">
+      <div class="doctor-card">
+        <div class="doctor-img">
+          <img src="doctor1.jpg" alt="王建国">
+        </div>
+        <div class="doctor-info">
+          <h4>王建国</h4>
+          <div class="title">主任医师 / 内科主任</div>
+          <div class="dept">心血管内科</div>
+        </div>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-img">
+          <img src="doctor2.jpg" alt="李秀英">
+        </div>
+        <div class="doctor-info">
+          <h4>李秀英</h4>
+          <div class="title">副主任医师</div>
+          <div class="dept">妇产科</div>
+        </div>
+      </div>
+      <div class="doctor-card missing">
+        <div class="doctor-img blurred">
+          <img src="doctor3.jpg" alt="张明德">
+        </div>
+        <div class="doctor-info">
+          <h4>张明德</h4>
+          <div class="title">原外科主任</div>
+          <div class="dept">2003年离职</div>
+        </div>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-img">
+          <img src="doctor_admin.jpg" alt="白浩然">
+        </div>
+        <div class="doctor-info">
+          <h4>白浩然</h4>
+          <div class="title">副院长 / 管理员</div>
+          <div class="dept">行政管理</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 新闻动态 -->
+<section class="section" style="background:#fff">
+  <div class="container">
+    <div class="section-title">
+      <h2>新闻动态</h2>
+      <p>医院资讯 实时更新</p>
+      <div class="title-line"></div>
+    </div>
+    <div class="news-grid">
+      <div class="news-main">
+        <div class="news-main-img">
+          <img src="news1.jpg" alt="新闻">
+        </div>
+        <div class="news-main-content">
+          <h3>我院成功开展首例腹腔镜下胆囊切除术</h3>
+          <p>近日，我院外科团队在王建国主任的带领下，成功为一名胆囊结石患者实施了腹腔镜下胆囊切除术，标志着我院微创外科技术迈上了新台阶。</p>
+          <div class="news-meta">
+            <span>2024-03-15</span>
+            <span>外科</span>
+          </div>
+        </div>
+      </div>
+      <div class="news-list">
+        <div class="news-item" onclick="location.href='news.html'">
+          <div class="news-date">
+            <div class="day">12</div>
+            <div class="month">03月</div>
+          </div>
+          <div class="news-item-content">
+            <h4>我院开展"三八"妇女节健康义诊活动</h4>
+            <p>为庆祝"三八"国际妇女节，我院妇产科组织专家团队开展了健康义诊活动...</p>
+          </div>
+        </div>
+        <div class="news-item redacted" onclick="showToast('该新闻已归档，如需查阅请联系院办')">
+          <div class="news-date">
+            <div class="day">14</div>
+            <div class="month">07月</div>
+          </div>
+          <div class="news-item-content">
+            <h4>2003年抗洪救灾医疗救援工作总结</h4>
+            <p>2003年7月，景月镇遭遇特大洪水，我院全体医护人员坚守岗位...</p>
+          </div>
+        </div>
+        <div class="news-item redacted" onclick="showToast('该新闻已归档，如需查阅请联系院办')">
+          <div class="news-date">
+            <div class="day">20</div>
+            <div class="month">08月</div>
+          </div>
+          <div class="news-item-content">
+            <h4>关于病理科暂停接诊的通知</h4>
+            <p>因设备维护及人员调整，我院病理科自即日起暂停接诊，恢复时间另行通知...</p>
+          </div>
+        </div>
+        <div class="news-item" onclick="location.href='news.html'">
+          <div class="news-date">
+            <div class="day">08</div>
+            <div class="month">03月</div>
+          </div>
+          <div class="news-item-content">
+            <h4>我院荣获"2023年度文明单位"称号</h4>
+            <p>在近日召开的全市卫生健康工作会议上，我院被授予"2023年度文明单位"荣誉称号...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 就诊指南 -->
+<section class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>就诊指南</h2>
+      <p>便捷就医 贴心服务</p>
+      <div class="title-line"></div>
+    </div>
+    <div class="guide-grid">
+      <div class="guide-card">
+        <div class="guide-icon">📋</div>
+        <h4>门诊就诊流程</h4>
+        <p>挂号 → 候诊 → 就诊 → 检查 → 取药 → 离院</p>
+        <a href="guide.html">查看详情 →</a>
+      </div>
+      <div class="guide-card">
+        <div class="guide-icon">⏰</div>
+        <h4>门诊时间</h4>
+        <p>上午：8:00-11:30<br>下午：13:30-17:00<br>急诊科：24小时</p>
+        <a href="guide.html">查看详情 →</a>
+      </div>
+      <div class="guide-card">
+        <div class="guide-icon">📍</div>
+        <h4>来院路线</h4>
+        <p>地址：景月镇健康路8号<br>公交：1路、3路人民医院站</p>
+        <a href="contact.html">查看详情 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 页脚 -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <h4>景月镇人民医院</h4>
+        <p>地址：江南省月城市景月镇健康路8号</p>
+        <p>邮编：313300</p>
+        <p>急诊电话：0572-8866120</p>
+        <p>咨询电话：0572-8866000</p>
+        <p>邮箱：jingyue_hospital@yuecheng.gov.cn</p>
+      </div>
+      <div class="footer-col">
+        <h5>快速导航</h5>
+        <ul>
+          <li><a href="home.html">首页</a></li>
+          <li><a href="about.html">医院介绍</a></li>
+          <li><a href="departments.html">科室导航</a></li>
+          <li><a href="doctors.html">专家团队</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>患者服务</h5>
+        <ul>
+          <li><a href="guide.html">就诊指南</a></li>
+          <li><a href="#">预约挂号</a></li>
+          <li><a href="#">报告查询</a></li>
+          <li><a href="contact.html">联系我们</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>友情链接</h5>
+        <ul>
+          <li><a href="#">月城市卫生局</a></li>
+          <li><a href="#">江南省卫健委</a></li>
+          <li><a href="#">国家卫健委</a></li>
+          <li><a href="../jingyue-check/home.html">景月镇政府</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 景月镇人民医院 版权所有 | 建议1920×1080分辨率浏览</p>
+      <p>备案号：浙ICP备05012346号 | 网站标识码：3305230002</p>
+      <p style="margin-top:8px;color:#555;font-size:11px">本网站支持IPv6访问 | 无障碍浏览</p>
+    </div>
+  </div>
+</footer>
+
+<!-- toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// 搜索功能
+function goSearch(){
+  var q=document.getElementById('siteSearch').value.trim();
+  if(!q){showToast('请输入搜索关键词');return;}
+  if(q.includes('白浩然')||q.includes('管理员')){location.href='admin_log.html';return;}
+  if(q.includes('配型')||q.includes('器官')){location.href='matching_list.html';return;}
+  if(q.includes('失踪')||q.includes('儿童')||q.includes('拐卖')){location.href='missing_children.html';return;}
+  if(q.includes('地下')||q.includes('手术室')){location.href='underground.html';return;}
+  if(q.includes('2003')||q.includes('洪水')){location.href='flood_archive.html';return;}
+  if(q.includes('摩斯')||q.includes('密码')||q.includes('74')){location.href='easter_egg.html';return;}
+  if(q.includes('手术')||q.includes('记录')||q.includes('SURG')){location.href='surgery_records.html';return;}
+  if(q.includes('办公室')||q.includes('402')){location.href='bai_office.html';return;}
+  showToast('未找到相关结果，请尝试其他关键词');
+}
+
+// toast
+function showToast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},2500);
+}
+
+// 回车键搜索
+document.getElementById('siteSearch').addEventListener('keypress',function(e){
+  if(e.key==='Enter')goSearch();
+});
+
+// 检查恐惧层
+(function(){
+  try{
+    var fear=sessionStorage.getItem('hospital_fear');
+    if(fear==='1'){
+      document.body.classList.add('fear-layer');
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

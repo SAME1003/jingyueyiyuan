@@ -1,0 +1,252 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>手术记录 - 景月镇人民医院</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Courier New',monospace;background:#0a0a0a;color:#aaa;line-height:1.8}
+a{text-decoration:none;color:inherit}
+.container{max-width:900px;margin:0 auto;padding:40px 20px}
+.header{border-bottom:1px solid #333;padding-bottom:20px;margin-bottom:30px}
+.header h1{color:#c0392b;font-size:22px;letter-spacing:4px;margin-bottom:8px}
+.header .meta{font-size:12px;color:#666}
+.header .meta span{margin-right:20px}
+.warning{background:#1a0a0a;border:1px solid #c0392b;padding:14px 18px;border-radius:4px;margin-bottom:24px;font-size:12px;color:#999}
+.warning .title{color:#c0392b;font-weight:bold;margin-bottom:6px;letter-spacing:2px}
+.record{background:#0d0d0d;border:1px solid #222;border-radius:4px;padding:24px;margin-bottom:24px;position:relative}
+.record::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:#c0392b}
+.record-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px dashed #222}
+.record-id{color:#2ecc71;font-size:14px;font-weight:bold;letter-spacing:1px}
+.record-date{color:#666;font-size:12px}
+.record-status{display:inline-block;padding:2px 10px;border-radius:2px;font-size:11px;letter-spacing:1px}
+.status-success{background:#1a3a1a;color:#2ecc71}
+.status-fail{background:#3a1a1a;color:#e74c3c}
+.status-pending{background:#3a3a1a;color:#f1c40f}
+.record-body{font-size:13px;color:#888;line-height:2}
+.record-body p{margin-bottom:10px}
+.record-body .label{color:#666;display:inline-block;min-width:80px}
+.record-body .value{color:#aaa}
+.record-body .red{color:#c0392b}
+.record-body .green{color:#2ecc71}
+.record-body .yellow{color:#f1c40f}
+.record-body .strike{text-decoration:line-through;color:#444}
+.surgery-notes{background:#0a0a0a;border-left:2px solid #333;padding:14px 18px;margin:14px 0;font-size:12px;color:#666;font-style:italic}
+.surgery-notes .note-label{color:#c0392b;font-style:normal;font-weight:bold;margin-right:8px}
+.vitals-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:11px}
+.vitals-table th{background:#111;color:#666;padding:8px;text-align:left;border-bottom:1px solid #222}
+.vitals-table td{padding:8px;border-bottom:1px solid #1a1a1a;color:#888}
+.vitals-table .critical{color:#e74c3c}
+.vitals-table .stable{color:#2ecc71}
+.nav-links{margin-top:30px;padding-top:20px;border-top:1px solid #222;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.nav-links a{color:#2980b9;font-size:12px;border:1px solid #2980b9;padding:10px 16px;border-radius:4px;letter-spacing:1px}
+.nav-links a:hover{background:#2980b9;color:#fff}
+.nav-links a.danger{color:#c0392b;border-color:#c0392b}
+.nav-links a.danger:hover{background:#c0392b;color:#fff}
+.pagination{display:flex;justify-content:center;gap:8px;margin-top:20px}
+.pagination button{background:#111;border:1px solid #333;color:#888;padding:6px 12px;border-radius:2px;cursor:pointer;font-family:inherit;font-size:12px}
+.pagination button.active{background:#c0392b;border-color:#c0392b;color:#fff}
+@media(max-width:768px){.container{padding:20px 15px}.record{padding:16px}.record-body{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>手 术 记 录 档 案</h1>
+<div class="meta">
+<span>科室：地下二层 旧手术室B</span>
+<span>主刀：白浩然</span>
+<span>记录人：张明德（已离职）</span>
+<span>共 189 例</span>
+</div>
+</div>
+<div class="warning">
+<div class="title">⚠ 机密手术记录 仅限授权人员查阅</div>
+本档案记录景月镇人民医院地下二层旧手术室B的全部手术记录。所有手术均为"内部研究用途"，不纳入医院正式统计。未经白浩然副院长授权，任何人不得查阅、复制或传播。
+<div style="margin:20px 0;border-radius:6px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.3)"><img src="surgery_tools.jpg" alt="手术器械" style="width:100%;display:block;filter:brightness(.8) contrast(1.1)"></div>
+<p style="font-size:12px;color:#666;text-align:center;margin-top:8px">▲ 地下二层旧手术室B · 手术器械托盘</p>
+<p style="margin-top:6px;color:#c0392b">你看到的每一条记录，都是一条人命。</p>
+</div>
+
+<!-- 记录1 -->
+<div class="record">
+<div class="record-header">
+<div>
+<div class="record-id">SURG-2003-001</div>
+<div class="record-date">2003年7月15日 03:47</div>
+</div>
+<span class="record-status status-success">手术完成</span>
+</div>
+<div class="record-body">
+<p><span class="label">患者编号：</span><span class="value">HLA-2003-001（抗洪伤员-001）</span></p>
+<p><span class="label">手术类型：</span><span class="value">左肾摘取术</span></p>
+<p><span class="label">主刀医生：</span><span class="value">白浩然</span></p>
+<p><span class="label">助手：</span><span class="value">张明德</span></p>
+<p><span class="label">麻醉方式：</span><span class="value">全身麻醉（乙醚）</span></p>
+<p><span class="label">手术时长：</span><span class="value">2小时15分钟</span></p>
+<p><span class="label">出血量：</span><span class="value red">约800ml（超出预期）</span></p>
+<p><span class="label">术中生命体征：</span></p>
+<table class="vitals-table">
+<tr><th>时间</th><th>心率</th><th>血压</th><th>血氧</th><th>状态</th></tr>
+<tr><td>03:47</td><td>78</td><td>120/80</td><td>98%</td><td class="stable">稳定</td></tr>
+<tr><td>04:30</td><td>95</td><td>100/60</td><td>94%</td><td class="stable">稳定</td></tr>
+<tr><td>05:15</td><td class="critical">130</td><td class="critical">85/50</td><td class="critical">88%</td><td class="critical">危急</td></tr>
+<tr><td>06:02</td><td class="critical">—</td><td class="critical">—</td><td class="critical">—</td><td class="critical">死亡</td></tr>
+</table>
+<div class="surgery-notes">
+<span class="note-label">手术记录：</span>患者在手术进行至第2小时时出现血压骤降，经抢救无效死亡。左肾已成功摘取，保存于4°C冷藏柜中，编号ORG-2003-001。患者遗体按"抗洪救灾遇难者"处理，移交镇政府。
+</div>
+<div class="surgery-notes">
+<span class="note-label">白浩然备注：</span>第一次。比想象中顺利。张明德手抖得厉害，但还能用。以后需要更多"货源"。
+</div>
+</div>
+</div>
+
+<!-- 记录2 -->
+<div class="record">
+<div class="record-header">
+<div>
+<div class="record-id">SURG-2003-013</div>
+<div class="record-date">2003年7月15日 14:30</div>
+</div>
+<span class="record-status status-success">手术完成</span>
+</div>
+<div class="record-body">
+<p><span class="label">患者编号：</span><span class="value">HLA-2003-013（白浩然 / 身份不明）</span></p>
+<p><span class="label">手术类型：</span><span class="value red">身份置换 / 全身整容术</span></p>
+<p><span class="label">主刀医生：</span><span class="value">白浩然（本人）</span></p>
+<p><span class="label">助手：</span><span class="value">张明德（被胁迫）</span></p>
+<p><span class="label">麻醉方式：</span><span class="value">局部麻醉 + 静脉镇静</span></p>
+<p><span class="label">手术时长：</span><span class="value">6小时40分钟</span></p>
+<div class="surgery-notes">
+<span class="note-label">手术记录：</span>本次手术非器官摘取，而是身份置换。患者（真实身份不明，口袋中有刻"井"字钥匙）面部有多处伤痕，经面部重塑、指纹处理、声带调整后，与"白浩然"身份信息匹配。术后患者以"白浩然"身份出院，担任景月镇人民医院副院长。原"白浩然"（抗洪救灾中"牺牲"）遗体已火化。
+</div>
+<div class="surgery-notes">
+<span class="note-label">白浩然备注：</span>从今天起，世界上再没有原来的我。张明德知道得太多了，但他还需要再用一段时间。等他没用了...再说。
+</div>
+</div>
+</div>
+
+<!-- 记录3 -->
+<div class="record">
+<div class="record-header">
+<div>
+<div class="record-id">SURG-2005-034</div>
+<div class="record-date">2005年6月12日 22:15</div>
+</div>
+<span class="record-status status-success">手术完成</span>
+</div>
+<div class="record-body">
+<p><span class="label">患者编号：</span><span class="value">HLA-2010-034（失踪儿童-034 / 王小明，8岁）</span></p>
+<p><span class="label">手术类型：</span><span class="value">骨髓采集 + 左肾摘取</span></p>
+<p><span class="label">主刀医生：</span><span class="value">白浩然</span></p>
+<p><span class="label">助手：</span><span class="value">无（张明德已离职）</span></p>
+<p><span class="label">麻醉方式：</span><span class="value red">未使用麻醉（患者"已死亡"）</span></p>
+<p><span class="label">手术时长：</span><span class="value">1小时50分钟</span></p>
+<div class="surgery-notes">
+<span class="note-label">手术记录：</span>患者由"渠道"送达时已无生命体征（官方记录为"溺水身亡"）。但经检查，患者死亡时间不超过2小时，器官仍可使用。快速进行骨髓采集和左肾摘取，保存于冷藏柜。患者遗体按"无名尸"处理，火化后骨灰撒入景月湖。
+</div>
+<div class="surgery-notes">
+<span class="note-label">白浩然备注：</span>孩子的器官质量很好。骨髓配型稀有，已经有客户预订了。以后应该多关注这个年龄段的"货源"。
+</div>
+</div>
+</div>
+
+<!-- 记录4 -->
+<div class="record">
+<div class="record-header">
+<div>
+<div class="record-id">SURG-2007-089</div>
+<div class="record-date">2007年10月8日 01:20</div>
+</div>
+<span class="record-status status-success">手术完成</span>
+</div>
+<div class="record-body">
+<p><span class="label">患者编号：</span><span class="value">HLA-2005-089（周驰 / 原景月镇副镇长）</span></p>
+<p><span class="label">手术类型：</span><span class="value">肝移植供体摘取 + 双肾摘取 + 心脏摘取</span></p>
+<p><span class="label">主刀医生：</span><span class="value">白浩然</span></p>
+<p><span class="label">麻醉方式：</span><span class="value">全身麻醉（患者"自愿"）</span></p>
+<p><span class="label">手术时长：</span><span class="value">4小时30分钟</span></p>
+<div class="surgery-notes">
+<span class="note-label">手术记录：</span>患者周驰在调查沉湖村井水上游事件时，发现了地下二层的入口。被"请"到医院后，起初不配合，后经"说服"（家人安全受到威胁）同意"配合研究"。手术过程顺利，摘取肝脏、双肾、心脏，均保存良好。患者术后"因伤势过重抢救无效死亡"，官方记录为"辞去职务后外出打工，下落不明"。
+</div>
+<div class="surgery-notes">
+<span class="note-label">白浩然备注：</span>周驰的配型非常稀有，三个器官分别卖给了三个不同的客户，收入可观。他的家人已经"妥善安置"，不会再有人追问了。以后调查这种事，应该早点处理，不要等到他们查到医院来。
+</div>
+</div>
+</div>
+
+<!-- 记录5 -->
+<div class="record">
+<div class="record-header">
+<div>
+<div class="record-id">SURG-2015-156</div>
+<div class="record-date">2015年3月20日 23:45</div>
+</div>
+<span class="record-status status-pending">待匹配</span>
+</div>
+<div class="record-body">
+<p><span class="label">患者编号：</span><span class="value">HLA-2007-156（张明德 / 原外科主任）</span></p>
+<p><span class="label">手术类型：</span><span class="value red">未执行（患者尚未"到院"）</span></p>
+<p><span class="label">主刀医生：</span><span class="value">白浩然</span></p>
+<p><span class="label">预计手术：</span><span class="value">右肾摘取（配型匹配中）</span></p>
+<div class="surgery-notes">
+<span class="note-label">预备记录：</span>张明德离职后在外地开了个小诊所，这些年一直写信来问"当年的事"。他知道得太多了。他的配型样本还在数据库里，如果有客户匹配上了...就可以"请"他回来"叙旧"了。
+</div>
+<div class="surgery-notes">
+<span class="note-label">白浩然备注：</span>老搭档了，有点舍不得。但知道太多的人，留着总是隐患。等一个合适的配型吧。
+</div>
+</div>
+</div>
+
+<!-- 记录6 -->
+<div class="record">
+<div class="record-header">
+<div>
+<div class="record-id">SURG-2024-248</div>
+<div class="record-date">2024年3月15日 ??:??</div>
+</div>
+<span class="record-status status-pending">待执行</span>
+</div>
+<div class="record-body">
+<p><span class="label">患者编号：</span><span class="value red">HLA-2024-248（未授权访问者 / 你）</span></p>
+<p><span class="label">手术类型：</span><span class="value">全器官摘取（肾/肝/心脏/肺/角膜/骨髓）</span></p>
+<p><span class="label">主刀医生：</span><span class="value">白浩然</span></p>
+<p><span class="label">麻醉方式：</span><span class="value red">待定（取决于你的配合程度）</span></p>
+<p><span class="label">预计手术时长：</span><span class="value">6-8小时</span></p>
+<div class="surgery-notes">
+<span class="note-label">预备记录：</span>患者于2024年3月15日访问景月镇人民医院官网，搜索了"白浩然""配型""地下手术室"等关键词，触发了未授权访问警报。IP地址已定位，身份已确认。患者目前尚未意识到自己已经被"录入"系统。
+</div>
+<div class="surgery-notes">
+<span class="note-label">白浩然备注：</span>又一个好奇的人。你的配型结果已经出来了，很稀有，全器官都可以用。你以为你在调查真相吗？你只是在自己走进手术室而已。
+<p style="margin-top:10px;color:#c0392b;font-size:14px;font-style:normal;font-weight:bold">我在地下二层等你。</p>
+</div>
+</div>
+</div>
+
+<div class="pagination">
+<button class="active">1</button>
+<button>2</button>
+<button>3</button>
+<button>...</button>
+<button>32</button>
+</div>
+
+<div class="nav-links">
+<a href="home.html">返回医院首页</a>
+<a href="admin_log.html" class="danger">管理员日志 →</a>
+<a href="matching_list.html" class="danger">配型数据库 →</a>
+<a href="underground.html" class="danger">地下二层 →</a>
+<a href="bai_office.html" class="danger">副院长办公室 →</a>
+<a href="easter_egg.html">彩蛋文档 →</a>
+</div>
+</div>
+<script>
+(function(){
+  try{sessionStorage.setItem('hospital_fear','1');}catch(e){}
+  document.body.style.background='#000';
+})();
+</script>
+</body>
+</html>

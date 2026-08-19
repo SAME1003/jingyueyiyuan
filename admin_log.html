@@ -1,0 +1,212 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理员日志 - 景月镇人民医院</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Courier New',monospace;background:#0a0a0a;color:#c0c0c0;line-height:1.8}
+a{text-decoration:none;color:inherit}
+.container{max-width:900px;margin:0 auto;padding:40px 20px}
+.header{border-bottom:1px solid #333;padding-bottom:20px;margin-bottom:30px}
+.header h1{color:#c0392b;font-size:24px;letter-spacing:2px;margin-bottom:8px}
+.header .meta{font-size:12px;color:#666}
+.header .meta span{margin-right:20px}
+.warning{background:#1a0a0a;border:1px solid #c0392b;padding:16px 20px;border-radius:4px;margin-bottom:30px}
+.warning h3{color:#c0392b;font-size:14px;margin-bottom:8px;letter-spacing:2px}
+.warning p{font-size:12px;color:#999;line-height:1.7}
+.log-entry{margin-bottom:40px;padding-left:20px;border-left:2px solid #333}
+.log-date{color:#c0392b;font-size:14px;font-weight:bold;margin-bottom:10px;letter-spacing:1px}
+.log-content{font-size:14px;color:#aaa;line-height:2}
+.log-content p{margin-bottom:12px}
+.log-content .redacted{background:#222;color:#222;padding:0 6px;border-radius:2px;user-select:none}
+.log-content .redacted:hover{color:#c0392b}
+.log-content .highlight{color:#e74c3c;font-weight:bold}
+.log-content .code{background:#111;padding:2px 6px;border-radius:2px;color:#2ecc71;font-size:13px}
+.signature{text-align:right;margin-top:40px;padding-top:20px;border-top:1px solid #333}
+.signature p{font-size:13px;color:#666;font-style:italic}
+.signature .name{color:#c0392b;font-size:16px;font-weight:bold;margin-top:8px}
+.nav-links{margin-top:40px;padding-top:20px;border-top:1px solid #333;display:flex;gap:20px;flex-wrap:wrap}
+.nav-links a{color:#2980b9;font-size:13px;border:1px solid #2980b9;padding:8px 16px;border-radius:4px;transition:all .2s}
+.nav-links a:hover{background:#2980b9;color:#fff}
+.nav-links a.danger{color:#c0392b;border-color:#c0392b}
+.nav-links a.danger:hover{background:#c0392b;color:#fff}
+.blink{animation:blink 1s infinite}
+@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+body.fear-layer{background:#000}
+body.fear-layer .log-content{color:#8b3030}
+@media(max-width:768px){.container{padding:20px 15px}.log-content{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>管 理 员 日 志 <span class="blink">_</span></h1>
+<div class="meta">
+<span>权限等级：最高</span>
+<span>记录人：白浩然</span>
+<span>最后更新：2024-03-15</span>
+</div>
+</div>
+<div class="warning">
+<h3>⚠ 机密文件 未经授权禁止查阅</h3>
+<p>本文件包含景月镇人民医院内部运营记录，所有内容均为机密。任何未经授权的查阅、复制、传播行为都将被追究责任。</p>
+<p style="margin-top:8px;color:#c0392b">你已经看到了不该看的东西。</p>
+</div>
+
+<div class="log-entry">
+<div class="log-date">2003年7月10日</div>
+<div class="log-content">
+<p>洪水比预期来得更早。上游的水坝已经撑不住了，镇里的人还在忙着转移。</p>
+<p>张明德那个蠢货还在问我为什么要把病理科的设备搬到地下二层。他永远不会明白，有些东西不能见光。</p>
+<p>第一批<span class="redacted">货</span>已经转移到安全的地方了。洪水会洗掉一切痕迹，这是最好的掩护。</p>
+</div>
+</div>
+
+<div class="log-entry">
+<div class="log-date">2003年7月14日</div>
+<div class="log-content">
+<p>井湾村的水位已经漫过屋顶了。张国强那个傻子还在救人，他以为自己是英雄。</p>
+<p>他看到了不该看的东西——地下二层的入口。我告诉他那是旧仓库，他信了。但他的眼神告诉我，他没有完全相信。</p>
+<p class="highlight">没关系，他不会有机会说出去的。井底的东西已经等了很久了。</p>
+<p>陈秀英那个老太婆也在到处打听"井下的东西"。她整理的那些村志手稿，大部分会被洪水毁掉。剩下的...我会处理的。</p>
+</div>
+</div>
+
+<div class="log-entry">
+<div class="log-date">2003年7月15日</div>
+<div class="log-content">
+<p>张国强跳下去了。有人说他是去救人，有人说他是被洪水冲走的。只有我知道真相——他是自己跳下去的。</p>
+<p>他在井边站了很久，然后跳了下去。他说"井底有人在叫他"。</p>
+<p class="highlight">是的，井底确实有人在叫他。那些孩子们一直在叫。</p>
+<p>官方名单上会写12个人。但实际上，还有第13个。我的新身份——白浩然，"在抗洪中英勇牺牲"。</p>
+<p>从今天起，世界上再没有白浩然这个人了。我会以新的身份回来，继续我们的事业。</p>
+</div>
+</div>
+
+<div class="log-entry">
+<div class="log-date">2003年9月20日</div>
+<div class="log-content">
+<p>灾后重建工作进展顺利。我以"白浩然"的身份调入医院，担任副院长，负责行政管理和后勤保障。</p>
+<p>没有人怀疑我。他们以为我是上级派来的干部。张明德已经辞职了，他说他"受不了良心的谴责"。蠢货。</p>
+<p>地下二层的旧手术室已经重新启用。配型中心和病理科"暂停接诊"，这样就不会有人来打扰我们了。</p>
+<p>第一批配型单已经整理完毕。<span class="code">编号：HLA-2003-001</span> 到 <span class="code">HLA-2003-047</span>。</p>
+<p class="highlight">47个伤员，13个"死亡"，剩下的34个...他们会以"转院治疗"的名义消失。</p>
+</div>
+</div>
+
+<div class="log-entry">
+<div class="log-date">2005年6月12日</div>
+<div class="log-content">
+<p>业务越来越大了。仅靠洪水"伤员"已经不够了。</p>
+<p>我们开始从周边地区"采购"。失踪儿童、流浪人员、无人认领的流浪汉...他们都是最好的"货源"。</p>
+<p>配型数据库已经扩展到<span class="highlight">200多份</span>了。地下二层的冷藏室快不够用了。</p>
+<p>周驰那个家伙在到处打听。他从沉湖村查到了北井，又从北井查到了医院。他以为自己在调查"井水上游污染"。</p>
+<p>他离真相越来越近了。我需要给他一些"线索"，让他往错误的方向走。或者...让他永远消失。</p>
+</div>
+</div>
+
+<div class="log-entry">
+<div class="log-date">2007年10月8日</div>
+<div class="log-content">
+<p>周驰回来了。他在沉湖村待了半年，整个人瘦了一圈，眼神不对。</p>
+<p>他知道了。他知道了井底的孩子们，知道了地下二层的手术室，知道了配型单。</p>
+<p>他来办公室找我，问我"是不是真的"。我告诉他，他需要休息。</p>
+<p class="highlight">他不会有机会说出去的。他会"辞去职务，去南方打工"，然后永远消失。</p>
+<p>他的配型结果已经出来了。<span class="code">HLA-2007-089</span>。很稀有的型号，能卖个好价钱。</p>
+</div>
+</div>
+
+<div class="log-entry">
+<div class="log-date">2009年4月17日</div>
+<div class="log-content">
+<p>今天处理了一个"麻烦"。一个来自月城市的记者，不知道从哪里听到了风声，跑来医院调查"失踪儿童"的事。</p>
+<p>她很聪明，差点就查到了地下二层的入口。我"热情"地接待了她，带她参观了新门诊大楼，给她看了我们的"慈善救助"记录。</p>
+<p>她走的时候，我送了她一盒"医院自制的保健品"。她很高兴，说要写一篇正面报道。</p>
+<p class="highlight">她不会有机会写的。那盒保健品里加了点东西。三天后，她会"突发心脏病"在家里去世。</p>
+<p>她的配型样本已经采集了。<span class="code">HLA-2009-045</span>。又是一个稀有的型号。</p>
+<p>做这行，最麻烦的不是手术，而是"善后"。每一个好奇的人，都需要"处理"掉。</p>
+</div>
+</div>
+
+<div class="log-entry">
+<div class="log-date">2011年8月23日</div>
+<div class="log-content">
+<p>井底的孩子们...最近叫得越来越频繁了。</p>
+<p>我知道这是我的幻觉，但每次去地下二层，都能听到井底传来的声音。像是孩子们在唱歌，又像是在哭。</p>
+<p>2003年封井的时候，我以为把他们封在里面就没事了。但8年过去了，声音越来越清晰。</p>
+<p>上个月，一个新来的护士问我"地下二层是不是有小孩在哭"。我告诉她是水管的声音。她信了，但她的眼神告诉我，她没有完全相信。</p>
+<p class="highlight">她的配型样本已经采集了。如果她再问，就"处理"掉。</p>
+<p>有时候我会想，井底的那些孩子们，是不是真的还活着？在18米深的地下，没有光，没有食物...他们怎么可能还活着？</p>
+<p>但每次我去井口，都能听到他们在叫我的名字。</p>
+<p class="highlight">不是白浩然。是我真正的名字。</p>
+<p>他们记得我。21年了，他们还记得我。</p>
+</div>
+</div>
+
+<div class="log-entry">
+<div class="log-date">2013年11月30日</div>
+<div class="log-content">
+<p>年底盘点。今年一共"处理"了23个"货源"，比去年多了5个。</p>
+<p>其中12个是失踪儿童，7个是流浪人员，3个是"好奇的人"，还有1个...是医院的实习生。</p>
+<p>那个实习生才22岁，刚从医学院毕业。她在整理旧档案的时候，发现了2003年的"特殊记录"。她跑来问我"这些编号是什么意思"。</p>
+<p>我告诉她那是"旧的设备编号"，让她不要管。但她偷偷复印了那些档案。</p>
+<p class="highlight">她的配型结果很好。心脏、肝脏、双肾都能用。手术很顺利。</p>
+<p>她的家人报了失踪。警察来调查过，我给他们看了她"辞职去外地发展"的记录。他们信了。</p>
+<p>做这行21年了，我已经麻木了。但有时候，看到那些年轻的脸，我会想起2003年的自己。</p>
+<p>那时候，我也是从井底爬出来的。第13个人。</p>
+<p class="highlight">我取代了真正的白浩然，然后...变成了他。</p>
+<p>有时候我会忘记自己真正的名字。但井底的孩子们不会忘。他们一直在叫我。</p>
+</div>
+</div>
+
+<div class="log-entry">
+<div class="log-date">2015年3月20日</div>
+<div class="log-content">
+<p>新门诊大楼建成了。地下二层的设施也升级了。</p>
+<p>现在我们有了更先进的设备，更完善的流程。从"采购"、配型、手术到"处理"，一条龙服务。</p>
+<p>客户遍布全国各地，甚至有海外的。价格也水涨船高。</p>
+<p>张明德在外地开了个小诊所，偶尔还会寄信来问"当年的事"。我每次都回信说"都过去了"。</p>
+<p>他不知道，他的配型样本也在我们的数据库里。<span class="code">HLA-2015-156</span>。如果有需要...随时可以"请"他回来。</p>
+</div>
+</div>
+
+<div class="log-entry">
+<div class="log-date">2024年3月15日</div>
+<div class="log-content">
+<p>今天是我"牺牲"21周年纪念日。</p>
+<p>21年了。景月镇的人们还在纪念"抗洪烈士白浩然"。他们不知道，他们纪念的人就站在他们中间。</p>
+<p>井底的孩子们还在叫。21年了，他们的声音从来没有停过。</p>
+<p>有时候我会去井底看看他们。他们还保持着当年的样子，在黑暗中等待。</p>
+<p class="highlight">你看到这里了吗？你以为你是调查者吗？</p>
+<p class="highlight">从你打开这个页面的那一刻起，你的配型样本就已经被采集了。</p>
+<p class="highlight">看看你的周围。你确定你还在原来的地方吗？</p>
+<p class="highlight">井底的孩子们...也在看着你。</p>
+</div>
+</div>
+
+<div class="signature">
+<p>记录完毕</p>
+<p class="name">—— 白浩然</p>
+<p style="margin-top:8px">景月镇人民医院 副院长 / 管理员</p>
+</div>
+
+<div class="nav-links">
+<a href="home.html">返回医院首页</a>
+<a href="matching_list.html" class="danger">查看配型单 →</a>
+<a href="missing_children.html" class="danger">失踪儿童档案 →</a>
+<a href="underground.html" class="danger">地下二层 →</a>
+<a href="surgery_records.html" class="danger">手术记录 →</a>
+<a href="bai_office.html" class="danger">副院长办公室 →</a>
+<a href="easter_egg.html">彩蛋文档</a>
+</div>
+</div>
+<script>
+(function(){
+  try{sessionStorage.setItem('hospital_fear','1');}catch(e){}
+  document.body.classList.add('fear-layer');
+})();
+</script>
+</body>
+</html>

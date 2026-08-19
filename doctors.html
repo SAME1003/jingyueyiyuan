@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>专家团队 - 景月镇人民医院</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:#f0f4f8;color:#333;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+.top-bar{background:#1a5276;color:#fff;font-size:12px;padding:6px 0}
+.top-bar .container{display:flex;justify-content:space-between;align-items:center}
+.top-bar a{margin-left:15px;opacity:.8}
+header{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);position:sticky;top:0;z-index:100}
+.header-main{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:50px;height:50px;background:linear-gradient(135deg,#2980b9,#1a5276);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:bold}
+.logo-text h1{font-size:22px;color:#1a5276;font-weight:600}
+.logo-text p{font-size:12px;color:#888;letter-spacing:2px}
+.header-right{display:flex;align-items:center;gap:20px}
+.search-box{display:flex;border:1px solid #ddd;border-radius:4px;overflow:hidden}
+.search-box input{border:none;padding:8px 12px;width:200px;outline:none;font-size:13px}
+.search-box button{background:#2980b9;color:#fff;border:none;padding:8px 16px;cursor:pointer;font-size:13px}
+.emergency-btn{background:#c0392b;color:#fff;padding:10px 20px;border-radius:4px;font-size:14px;font-weight:500}
+nav{background:#1a5276}
+nav .container{display:flex}
+nav a{color:#fff;padding:14px 24px;font-size:15px;transition:background .2s}
+nav a:hover,nav a.active{background:#2980b9}
+.breadcrumb{background:#fff;padding:14px 0;font-size:13px;color:#888;border-bottom:1px solid #eee}
+.breadcrumb a{color:#2980b9}
+.page-header{background:linear-gradient(135deg,#1a5276,#2980b9);color:#fff;padding:50px 0;text-align:center}
+.page-header h2{font-size:32px;margin-bottom:8px}
+.page-header p{opacity:.8;font-size:15px}
+.content-section{padding:50px 0}
+.doctor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.doctor-card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);transition:transform .3s}
+.doctor-card:hover{transform:translateY(-4px)}
+.doctor-img{height:280px;overflow:hidden;position:relative;background:#ddd}
+.doctor-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15)}
+.doctor-img.blurred img{filter:blur(4px) grayscale(.5)}
+.doctor-badge{position:absolute;top:12px;right:12px;background:#2980b9;color:#fff;font-size:11px;padding:4px 10px;border-radius:2px}
+.doctor-badge.gray{background:#999}
+.doctor-badge.red{background:#c0392b}
+.doctor-info{padding:20px}
+.doctor-info h4{font-size:18px;color:#1a5276;margin-bottom:4px}
+.doctor-title{font-size:13px;color:#2980b9;margin-bottom:6px;font-weight:500}
+.doctor-dept{font-size:12px;color:#999;margin-bottom:12px}
+.doctor-desc{font-size:13px;color:#666;line-height:1.7}
+.doctor-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.doctor-tag{font-size:11px;background:#f0f4f8;color:#666;padding:2px 8px;border-radius:2px}
+.doctor-card.missing .doctor-img::after{content:'已离职';position:absolute;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;letter-spacing:6px}
+.doctor-card.admin .doctor-img::after{content:'管理员';position:absolute;inset:0;background:rgba(192,57,43,.3);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;letter-spacing:4px;backdrop-filter:blur(2px)}
+footer{background:#1a2a3a;color:#aaa;padding:40px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;margin-bottom:30px}
+.footer-about h4{color:#fff;font-size:16px;margin-bottom:14px}
+.footer-about p{font-size:13px;line-height:1.8;margin-bottom:10px}
+.footer-col h5{color:#fff;font-size:14px;margin-bottom:14px}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:8px;font-size:13px}
+.footer-bottom{border-top:1px solid #2a3a4a;padding-top:20px;text-align:center;font-size:12px}
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:12px 24px;border-radius:4px;font-size:14px;z-index:2000;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+body.fear-layer{background:#1a0a0a}
+body.fear-layer header,body.fear-layer .doctor-card{background:#2a1515}
+body.fear-layer .logo-text h1,body.fear-layer .doctor-info h4{color:#8b3030}
+@media(max-width:768px){.header-main{flex-direction:column;gap:12px}nav .container{flex-wrap:wrap}nav a{padding:10px 14px;font-size:13px}.doctor-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="top-bar"><div class="container"><span>欢迎访问景月镇人民医院官方网站 | 急诊电话：0572-8866120</span><div><a href="#">无障碍浏览</a><a href="#">English</a><a href="easter_egg.html" style="opacity:.3">^_^</a></div></div></div>
+<header><div class="container"><div class="header-main"><div class="logo"><div class="logo-icon">景</div><div class="logo-text"><h1>景月镇人民医院</h1><p>JINGYUE TOWN PEOPLE'S HOSPITAL</p></div></div><div class="header-right"><div class="search-box"><input type="text" id="siteSearch" placeholder="搜索站内信息..."><button onclick="goSearch()">搜索</button></div><a href="#" class="emergency-btn">急诊通道</a></div></div></div></header>
+<nav><div class="container"><a href="home.html">首页</a><a href="about.html">医院介绍</a><a href="departments.html">科室导航</a><a href="doctors.html" class="active">专家团队</a><a href="news.html">新闻动态</a><a href="guide.html">就诊指南</a><a href="contact.html">联系我们</a></div></div></nav>
+<div class="breadcrumb"><div class="container"><a href="home.html">首页</a> / 专家团队</div></div>
+<div class="page-header"><div class="container"><h2>专家团队</h2><p>资深专家 精湛医术 全心守护</p></div></div>
+<section class="content-section"><div class="container">
+<div class="doctor-grid">
+<div class="doctor-card"><div class="doctor-img"><img src="doctor1.jpg" alt="王建国"><span class="doctor-badge">主任医师</span></div><div class="doctor-info"><h4>王建国</h4><div class="doctor-title">内科主任 / 学科带头人</div><div class="doctor-dept">心血管内科</div><div class="doctor-desc">从事内科临床工作30余年，擅长心血管疾病诊治，在高血压、冠心病、心律失常等疾病的诊疗方面有丰富经验。</div><div class="doctor-tags"><span class="doctor-tag">高血压</span><span class="doctor-tag">冠心病</span><span class="doctor-tag">心律失常</span></div></div></div>
+<div class="doctor-card"><div class="doctor-img"><img src="doctor2.jpg" alt="李秀英"><span class="doctor-badge">副主任医师</span></div><div class="doctor-info"><h4>李秀英</h4><div class="doctor-title">妇产科副主任</div><div class="doctor-dept">妇产科</div><div class="doctor-desc">从事妇产科临床工作25年，擅长妇科常见病、多发病诊治，在产科高危妊娠管理方面有独到见解。</div><div class="doctor-tags"><span class="doctor-tag">妇科炎症</span><span class="doctor-tag">高危妊娠</span><span class="doctor-tag">计划生育</span></div></div></div>
+<div class="doctor-card"><div class="doctor-img"><img src="doctor4.jpg" alt="赵志明"><span class="doctor-badge">副主任医师</span></div><div class="doctor-info"><h4>赵志明</h4><div class="doctor-title">外科主任</div><div class="doctor-dept">普通外科</div><div class="doctor-desc">从事外科临床工作22年，擅长普外科常见手术，在腹腔镜微创手术方面有丰富经验。</div><div class="doctor-tags"><span class="doctor-tag">腹腔镜</span><span class="doctor-tag">胆囊手术</span><span class="doctor-tag">疝修补</span></div></div></div>
+<div class="doctor-card"><div class="doctor-img"><img src="doctor5.jpg" alt="孙丽华"><span class="doctor-badge">主治医师</span></div><div class="doctor-info"><h4>孙丽华</h4><div class="doctor-title">儿科骨干</div><div class="doctor-dept">儿科</div><div class="doctor-desc">从事儿科临床工作15年，擅长小儿呼吸系统、消化系统疾病诊治，深受患儿家长信赖。</div><div class="doctor-tags"><span class="doctor-tag">小儿肺炎</span><span class="doctor-tag">腹泻</span><span class="doctor-tag">新生儿保健</span></div></div></div>
+<div class="doctor-card missing"><div class="doctor-img blurred"><img src="doctor3.jpg" alt="张明德"><span class="doctor-badge gray">原外科主任</span></div><div class="doctor-info"><h4>张明德</h4><div class="doctor-title">原外科主任 / 病理科原负责人</div><div class="doctor-dept">2003年离职</div><div class="doctor-desc">曾任景月镇人民医院外科主任，2003年洪水后辞去职务，去向不明。在器官移植、病理诊断方面曾有较高造诣。</div><div class="doctor-tags"><span class="doctor-tag">器官移植</span><span class="doctor-tag">病理诊断</span><span class="doctor-tag">去向不明</span></div></div></div>
+<div class="doctor-card admin" onclick="location.href='admin_log.html'" style="cursor:pointer"><div class="doctor-img"><img src="doctor_admin.jpg" alt="白浩然"><span class="doctor-badge red">副院长</span></div><div class="doctor-info"><h4>白浩然</h4><div class="doctor-title">副院长 / 行政管理员</div><div class="doctor-dept">行政管理 / 后勤保障</div><div class="doctor-desc">2003年洪水后调入我院，负责医院行政管理、后勤保障及设备采购工作。行事低调，极少在公开场合露面。</div><div class="doctor-tags"><span class="doctor-tag">行政管理</span><span class="doctor-tag">后勤保障</span><span class="doctor-tag">设备采购</span></div></div></div>
+</div>
+</div></section>
+<footer><div class="container"><div class="footer-grid"><div class="footer-about"><h4>景月镇人民医院</h4><p>地址：江南省月城市景月镇健康路8号</p><p>邮编：313300</p><p>急诊电话：0572-8866120</p></div><div class="footer-col"><h5>快速导航</h5><ul><li><a href="home.html">首页</a></li><li><a href="about.html">医院介绍</a></li><li><a href="departments.html">科室导航</a></li></ul></div><div class="footer-col"><h5>患者服务</h5><ul><li><a href="guide.html">就诊指南</a></li><li><a href="#">预约挂号</a></li><li><a href="contact.html">联系我们</a></li></ul></div><div class="footer-col"><h5>友情链接</h5><ul><li><a href="#">月城市卫生局</a></li><li><a href="#">江南省卫健委</a></li></ul></div></div><div class="footer-bottom"><p>© 2024 景月镇人民医院 版权所有</p><p>备案号：浙ICP备05012346号</p></div></div></footer>
+<div class="toast" id="toast"></div>
+<script>
+function goSearch(){var q=document.getElementById('siteSearch').value.trim();if(!q){showToast('请输入搜索关键词');return;}if(q.includes('白浩然')||q.includes('管理员')){location.href='admin_log.html';return;}if(q.includes('配型')||q.includes('器官')){location.href='matching_list.html';return;}if(q.includes('失踪')||q.includes('儿童')||q.includes('拐卖')){location.href='missing_children.html';return;}if(q.includes('地下')||q.includes('手术室')){location.href='underground.html';return;}if(q.includes('2003')||q.includes('洪水')){location.href='flood_archive.html';return;}if(q.includes('摩斯')||q.includes('密码')||q.includes('74')){location.href='easter_egg.html';return;}if(q.includes('手术')||q.includes('记录')){location.href='surgery_records.html';return;}if(q.includes('办公室')||q.includes('402')){location.href='bai_office.html';return;}showToast('未找到相关结果');}
+function showToast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2500);}
+document.getElementById('siteSearch').addEventListener('keypress',function(e){if(e.key==='Enter')goSearch();});
+(function(){try{var fear=sessionStorage.getItem('hospital_fear');if(fear==='1'){document.body.classList.add('fear-layer');}}catch(e){}})();
+</script>
+</body>
+</html>

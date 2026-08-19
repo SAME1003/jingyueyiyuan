@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>病历档案 - 景月镇人民医院</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'SimSun','宋体',serif;background:#e8e4dc;color:#333;line-height:1.8;padding:20px}
+.container{max-width:900px;margin:0 auto}
+.archive-header{text-align:center;margin-bottom:30px;padding-bottom:20px;border-bottom:2px solid #8b0000}
+.archive-header h1{font-size:24px;color:#8b0000;letter-spacing:4px;margin-bottom:8px}
+.archive-header .sub{font-size:12px;color:#666;letter-spacing:2px}
+.record-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;justify-content:center}
+.record-nav button{background:#fff;border:1px solid #ccc;padding:6px 14px;font-size:12px;cursor:pointer;font-family:inherit;transition:all .2s}
+.record-nav button:hover,.record-nav button.active{background:#8b0000;color:#fff;border-color:#8b0000}
+.medical-record{background:#fff;border:1px solid #ccc;padding:30px;margin-bottom:24px;box-shadow:2px 2px 8px rgba(0,0,0,.1);position:relative;display:none}
+.medical-record.active{display:block;animation:fadeIn .5s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.record-header{text-align:center;margin-bottom:20px;padding-bottom:16px;border-bottom:1px dashed #999}
+.record-header .hospital-name{font-size:18px;font-weight:bold;color:#333;letter-spacing:2px;margin-bottom:4px}
+.record-header .record-type{font-size:14px;color:#666;letter-spacing:4px}
+.record-header .record-no{font-size:11px;color:#999;margin-top:6px}
+.patient-info{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px;padding:14px;background:#f9f9f9;border:1px solid #eee}
+.info-item{font-size:12px}
+.info-item .label{color:#666;margin-right:4px}
+.info-item .value{color:#333}
+.info-item .value.red{color:#8b0000;font-weight:bold}
+.section-title{font-size:14px;font-weight:bold;color:#333;margin:16px 0 8px;padding-left:8px;border-left:3px solid #8b0000}
+.record-content{font-size:13px;color:#333;line-height:2;margin-bottom:12px}
+.record-content p{margin-bottom:8px}
+.record-content .redacted{background:#ddd;color:#ddd;padding:0 4px;border-radius:2px;user-select:none}
+.record-content .redacted:hover{color:#999}
+.signature{text-align:right;margin-top:24px;padding-top:16px;border-top:1px dashed #999}
+.signature .doctor-name{font-family:'KaiTi','楷体',serif;font-size:20px;color:#333;font-style:italic;margin-bottom:4px}
+.signature .date{font-size:12px;color:#666}
+.signature .stamp{display:inline-block;margin-top:8px;padding:4px 12px;border:2px solid #8b0000;color:#8b0000;font-size:11px;letter-spacing:2px;transform:rotate(-5deg);opacity:.7}
+.official-note{background:#fff8f0;border:1px solid #e0c090;padding:14px;margin:16px 0;font-size:12px;color:#666}
+.official-note .title{color:#8b0000;font-weight:bold;margin-bottom:6px}
+.footer-note{text-align:center;font-size:11px;color:#999;margin-top:30px;padding-top:20px;border-top:1px solid #ccc}
+@media(max-width:768px){.patient-info{grid-template-columns:repeat(2,1fr)}.medical-record{padding:20px}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="archive-header">
+<h1>景月镇人民医院 病历档案</h1>
+<div class="sub">2003年度抗洪救灾医疗记录 · 内部档案 · 非授权禁止查阅</div>
+</div>
+
+<div class="record-nav" id="recordNav">
+<button class="active" onclick="showRecord(0)">陈秀英</button>
+<button onclick="showRecord(1)">张国强</button>
+<button onclick="showRecord(2)">白浩然</button>
+<button onclick="showRecord(3)">周驰</button>
+<button onclick="showRecord(4)">张明德</button>
+<button onclick="showRecord(5)">李小宝</button>
+</div>
+
+<!-- 陈秀英病历 -->
+<div class="medical-record active">
+<div class="record-header">
+<div class="hospital-name">景月镇人民医院</div>
+<div class="record-type">门 诊 病 历</div>
+<div class="record-no">病历号：JYZ-2003-007 · 科室：内科</div>
+</div>
+<div class="patient-info">
+<div class="info-item"><span class="label">姓名：</span><span class="value">陈秀英</span></div>
+<div class="info-item"><span class="label">性别：</span><span class="value">女</span></div>
+<div class="info-item"><span class="label">年龄：</span><span class="value">68岁</span></div>
+<div class="info-item"><span class="label">籍贯：</span><span class="value">景月镇井湾村</span></div>
+<div class="info-item"><span class="label">职业：</span><span class="value">退休教师</span></div>
+<div class="info-item"><span class="label">就诊日期：</span><span class="value">2003-07-13</span></div>
+<div class="info-item"><span class="label">主治医生：</span><span class="value">王建国</span></div>
+<div class="info-item"><span class="label">状态：</span><span class="value red">已死亡</span></div>
+</div>
+<div class="section-title">主诉</div>
+<div class="record-content">
+<p>头晕、心悸3天，加重伴呼吸困难1天。</p>
+</div>
+<div class="section-title">现病史</div>
+<div class="record-content">
+<p>患者3天前无明显诱因出现头晕、心悸，活动后加重，休息后可缓解。1天前上述症状加重，伴呼吸困难、胸闷，夜间不能平卧。遂来我院就诊。</p>
+<p>患者近期精神差，食欲减退，睡眠差，大小便正常，体重无明显变化。</p>
+<p class="redacted">患者提及"井下有声音"，考虑为精神症状，未予重视。</p>
+</div>
+<div class="section-title">既往史</div>
+<div class="record-content">
+<p>高血压病史10年，最高血压180/100mmHg，规律服用降压药物（具体不详），血压控制不佳。</p>
+<p>冠心病病史5年，2001年因心绞痛住院治疗。</p>
+<p>否认糖尿病、肝炎、结核等病史。否认手术、外伤史。否认药物过敏史。</p>
+</div>
+<div class="section-title">体格检查</div>
+<div class="record-content">
+<p>T: 36.5℃ P: 110次/分 R: 24次/分 BP: 160/95mmHg</p>
+<p>神志清楚，精神差，端坐呼吸，口唇轻度发绀。颈静脉怒张，双肺底可闻及湿啰音。心界向左扩大，心率110次/分，律齐，心尖部可闻及2/6级收缩期杂音。腹软，无压痛，肝脾肋下未触及。双下肢轻度水肿。</p>
+</div>
+<div class="section-title">辅助检查</div>
+<div class="record-content">
+<p>心电图：窦性心动过速，左室肥厚伴劳损，ST-T改变。</p>
+<p>胸片：心影增大，肺淤血。</p>
+<p>血常规：WBC 8.5×10^9/L，Hb 120g/L，PLT 180×10^9/L。</p>
+<p>心肌酶：CK 120U/L，CK-MB 15U/L，LDH 200U/L。</p>
+</div>
+<div class="section-title">诊断</div>
+<div class="record-content">
+<p>1. 冠心病 急性左心衰竭</p>
+<p>2. 高血压病3级（极高危）</p>
+</div>
+<div class="section-title">处理意见</div>
+<div class="record-content">
+<p>1. 住院治疗，心电监护，吸氧。</p>
+<p>2. 利尿、扩血管、强心治疗。</p>
+<p>3. 控制血压，改善心肌供血。</p>
+<p>4. 完善相关检查，必要时转上级医院。</p>
+</div>
+<div class="official-note">
+<div class="title">⚠ 死亡记录补充</div>
+<p>患者于2003年7月13日22:40因急性左心衰竭抢救无效死亡。死亡地点：井湾村家中。</p>
+<p class="redacted">患者死亡前曾多次提及"井下的孩子在叫她"，家属未予重视。</p>
+<p>患者生前整理的井湾村村志手稿，大部分在洪水中遗失。</p>
+</div>
+<div class="signature">
+<div class="doctor-name">王建国</div>
+<div class="date">2003年7月13日</div>
+<div class="stamp">景月镇人民医院 病历专用章</div>
+</div>
+</div>
+
+<!-- 张国强病历 -->
+<div class="medical-record">
+<div class="record-header">
+<div class="hospital-name">景月镇人民医院</div>
+<div class="record-type">急 诊 病 历</div>
+<div class="record-no">病历号：JYZ-2003-042 · 科室：急诊科</div>
+</div>
+<div class="patient-info">
+<div class="info-item"><span class="label">姓名：</span><span class="value">张国强</span></div>
+<div class="info-item"><span class="label">性别：</span><span class="value">男</span></div>
+<div class="info-item"><span class="label">年龄：</span><span class="value">45岁</span></div>
+<div class="info-item"><span class="label">籍贯：</span><span class="value">景月镇沉湖村</span></div>
+<div class="info-item"><span class="label">职业：</span><span class="value">村支书</span></div>
+<div class="info-item"><span class="label">就诊日期：</span><span class="value">2003-07-14</span></div>
+<div class="info-item"><span class="label">主治医生：</span><span class="value">赵志明</span></div>
+<div class="info-item"><span class="label">状态：</span><span class="value red">失踪（推定死亡）</span></div>
+</div>
+<div class="section-title">主诉</div>
+<div class="record-content">
+<p>被发现时意识不清，全身湿透，具体时间不详。</p>
+</div>
+<div class="section-title">现病史</div>
+<div class="record-content">
+<p>患者于2003年7月14日凌晨被村民发现于北井附近，全身湿透，意识不清，呼之不应。村民拨打120后，我院救护车于02:30到达现场。</p>
+<p>到达现场时，患者已无自主呼吸，颈动脉搏动消失，瞳孔散大固定，对光反射消失。立即给予心肺复苏、气管插管、肾上腺素静推等抢救措施。</p>
+<p>抢救30分钟后，患者仍无自主呼吸及心跳，心电图呈一直线。</p>
+<p class="redacted">但在抢救过程中，患者曾短暂恢复意识，说了一句话："井底...有孩子...在叫我..." 随后再次昏迷。</p>
+<p class="redacted">患者口袋中发现一部手机，屏幕显示一条已发送的微博，内容为摩斯密码：--... ....-</p>
+</div>
+<div class="section-title">既往史</div>
+<div class="record-content">
+<p>既往体健，否认高血压、糖尿病、心脏病等慢性病史。否认肝炎、结核等传染病史。否认手术、外伤史。否认药物过敏史。</p>
+<p>患者近期精神状态异常，多次向村民提及"井下有声音"，被认为是抗洪救灾压力过大所致。</p>
+</div>
+<div class="section-title">体格检查（到达时）</div>
+<div class="record-content">
+<p>T: 不升 P: 0次/分 R: 0次/分 BP: 0mmHg</p>
+<p>意识丧失，呼之不应。全身皮肤湿冷，口唇发绀。瞳孔散大固定，直径约5mm，对光反射消失。颈软，无抵抗。双肺呼吸音消失。心音消失。腹软，无压痛。四肢冰凉，无自主活动。</p>
+</div>
+<div class="section-title">辅助检查</div>
+<div class="record-content">
+<p>心电图：呈一直线。</p>
+<p>快速血糖：5.6mmol/L。</p>
+</div>
+<div class="section-title">诊断</div>
+<div class="record-content">
+<p>1. 溺水（？）</p>
+<p>2. 心跳呼吸骤停</p>
+<p>3. 死亡</p>
+</div>
+<div class="section-title">抢救经过</div>
+<div class="record-content">
+<p>02:30 到达现场，患者已无生命体征，立即开始心肺复苏。</p>
+<p>02:35 气管插管成功，球囊辅助通气。</p>
+<p>02:40 肾上腺素1mg静推，每3分钟一次。</p>
+<p>02:45 患者短暂恢复意识，说了一句话后再次昏迷。</p>
+<p>03:00 持续抢救30分钟，患者仍无生命体征。</p>
+<p>03:00 宣布临床死亡。</p>
+</div>
+<div class="official-note">
+<div class="title">⚠ 异常记录</div>
+<p>患者被发现时，北井井盖被打开，井边有拖拽痕迹。但井内未发现其他人员。</p>
+<p>患者死亡后，其家属要求进行尸检，但被镇政府以"抗洪救灾特殊时期"为由拒绝。</p>
+<p class="redacted">患者的手机在抢救过程中"不慎丢失"，未随病历归档。</p>
+<p>官方记录：张国强同志在抗洪救灾中英勇牺牲，被追授为"抗洪抢险先进个人"。</p>
+</div>
+<div class="signature">
+<div class="doctor-name">赵志明</div>
+<div class="date">2003年7月14日</div>
+<div class="stamp">景月镇人民医院 急诊专用章</div>
+</div>
+</div>
+
+<!-- 白浩然病历 -->
+<div class="medical-record">
+<div class="record-header">
+<div class="hospital-name">景月镇人民医院</div>
+<div class="record-type">急 诊 病 历</div>
+<div class="record-no">病历号：JYZ-2003-013 · 科室：急诊科</div>
+</div>
+<div class="patient-info">
+<div class="info-item"><span class="label">姓名：</span><span class="value red">白浩然</span></div>
+<div class="info-item"><span class="label">性别：</span><span class="value">男</span></div>
+<div class="info-item"><span class="label">年龄：</span><span class="value red">？？？</span></div>
+<div class="info-item"><span class="label">籍贯：</span><span class="value red">不明</span></div>
+<div class="info-item"><span class="label">职业：</span><span class="value red">不明</span></div>
+<div class="info-item"><span class="label">就诊日期：</span><span class="value">2003-07-14</span></div>
+<div class="info-item"><span class="label">主治医生：</span><span class="value red">白浩然（？）</span></div>
+<div class="info-item"><span class="label">状态：</span><span class="value red">身份不明 / 第13人</span></div>
+</div>
+<div class="section-title">主诉</div>
+<div class="record-content">
+<p>被两名不明身份人员送达时已无生命体征，具体受伤原因不详。</p>
+</div>
+<div class="section-title">现病史</div>
+<div class="record-content">
+<p>患者于2003年7月14日11:30由两名不明身份人员送达我院急诊科。送达时已无生命体征，全身多处外伤，面部有伤痕，身份不明。</p>
+<p>两名送达人员未登记即离开，无法联系。患者身上无任何身份证明，口袋中仅有一枚生锈的钥匙，钥匙上刻有"井"字。</p>
+<p>经检查，患者已死亡，尸斑明显，推测死亡时间在6小时以上。</p>
+<p class="redacted">患者面部伤痕与"白浩然"副院长的面部特征高度相似，但年龄不符。</p>
+<p class="redacted">患者口袋中的钥匙，与北井井盖的锁孔匹配。</p>
+</div>
+<div class="section-title">既往史</div>
+<div class="record-content">
+<p>不详。</p>
+</div>
+<div class="section-title">体格检查</div>
+<div class="record-content">
+<p>T: 不升 P: 0次/分 R: 0次/分 BP: 0mmHg</p>
+<p>意识丧失，呼之不应。全身皮肤湿冷，尸斑明显，分布于腰背部。面部多处擦伤、挫伤。瞳孔散大固定，对光反射消失。颈软。双肺呼吸音消失。心音消失。腹软。四肢无自主活动。</p>
+<p class="redacted">患者手指有长期握笔的茧子，与"退休教师"身份不符。</p>
+<p class="redacted">患者脚底有长期在黑暗环境中行走的痕迹，脚趾畸形。</p>
+</div>
+<div class="section-title">辅助检查</div>
+<div class="record-content">
+<p>心电图：呈一直线。</p>
+<p class="redacted">血型：AB型（稀有血型，与配型数据库中HLA-2003-013匹配）</p>
+</div>
+<div class="section-title">诊断</div>
+<div class="record-content">
+<p>1. 死亡（原因不明）</p>
+<p>2. 身份不明</p>
+<p>3. 第13人</p>
+</div>
+<div class="official-note">
+<div class="title">⚠ 高度机密</div>
+<p>患者不在镇政府公布的12人遇难名单中。家属至今未出现。</p>
+<p>患者遗体未按常规处理，而是"内部研究用途"。</p>
+<p class="redacted">患者的面部被用于"身份置换手术"。术后，一个新的"白浩然"出现了。</p>
+<p class="redacted">真正的白浩然已经死了。现在的白浩然，是从井底爬出来的第13个人。</p>
+<p>官方记录：白浩然同志在抗洪救灾中英勇牺牲，被追授为"抗洪抢险先进个人"。</p>
+</div>
+<div class="signature">
+<div class="doctor-name" style="color:#8b0000">白浩然</div>
+<div class="date">2003年7月14日</div>
+<div class="stamp" style="border-color:#8b0000;color:#8b0000">景月镇人民医院 机密档案</div>
+</div>
+</div>
+
+<!-- 周驰病历 -->
+<div class="medical-record">
+<div class="record-header">
+<div class="hospital-name">景月镇人民医院</div>
+<div class="record-type">住 院 病 历</div>
+<div class="record-no">病历号：JYZ-2007-089 · 科室：外科</div>
+</div>
+<div class="patient-info">
+<div class="info-item"><span class="label">姓名：</span><span class="value">周驰</span></div>
+<div class="info-item"><span class="label">性别：</span><span class="value">男</span></div>
+<div class="info-item"><span class="label">年龄：</span><span class="value">35岁</span></div>
+<div class="info-item"><span class="label">籍贯：</span><span class="value">景月镇</span></div>
+<div class="info-item"><span class="label">职业：</span><span class="value">原副镇长</span></div>
+<div class="info-item"><span class="label">就诊日期：</span><span class="value">2007-10-08</span></div>
+<div class="info-item"><span class="label">主治医生：</span><span class="value">白浩然</span></div>
+<div class="info-item"><span class="label">状态：</span><span class="value red">失踪（转院治疗）</span></div>
+</div>
+<div class="section-title">主诉</div>
+<div class="record-content">
+<p>因"精神异常、行为怪异"被家属送入我院。</p>
+</div>
+<div class="section-title">现病史</div>
+<div class="record-content">
+<p>患者半年前辞去景月镇副镇长职务，前往沉湖村调查"井水上游污染"事件。调查期间，患者精神状态逐渐异常，多次提及"井底有孩子""医院地下二层有手术室"等内容，被家属认为是精神压力过大所致。</p>
+<p>2007年10月8日，患者返回景月镇，直接前往景月镇人民医院，要求"见白浩然副院长"。在办公室内，患者情绪激动，大声质问"是不是真的"。随后被"约束"并送入外科病房。</p>
+<p class="redacted">患者入院时携带一个文件袋，内有沉湖村调查记录、北井照片、医院地下二层入口照片等。文件袋被白浩然副院长"没收"。</p>
+</div>
+<div class="section-title">既往史</div>
+<div class="record-content">
+<p>既往体健，否认精神疾病史。否认高血压、糖尿病、心脏病等慢性病史。否认肝炎、结核等传染病史。否认手术、外伤史。否认药物过敏史。</p>
+<p>患者近期有失眠、噩梦、幻听等症状，未予诊治。</p>
+</div>
+<div class="section-title">体格检查</div>
+<div class="record-content">
+<p>T: 36.8℃ P: 90次/分 R: 20次/分 BP: 130/80mmHg</p>
+<p>神志清楚，精神紧张，查体欠合作。全身皮肤黏膜无黄染、出血点。浅表淋巴结未触及肿大。头颅无畸形，瞳孔等大等圆，对光反射灵敏。颈软，无抵抗。双肺呼吸音清。心率90次/分，律齐，各瓣膜听诊区未闻及病理性杂音。腹软，无压痛，肝脾肋下未触及。四肢无畸形，活动自如。生理反射存在，病理反射未引出。</p>
+</div>
+<div class="section-title">辅助检查</div>
+<div class="record-content">
+<p>血常规、肝肾功能、电解质、血糖均正常。</p>
+<p>心电图：窦性心律，正常心电图。</p>
+<p>胸片：心肺膈未见明显异常。</p>
+<p class="redacted">HLA配型：HLA-A*24:02, B*54:01, DRB1*04:05（稀有血型，已录入配型数据库）</p>
+</div>
+<div class="section-title">诊断</div>
+<div class="record-content">
+<p>1. 急性应激反应</p>
+<p>2. 精神异常（？）</p>
+<p class="redacted">3. 配型匹配（器官供体）</p>
+</div>
+<div class="section-title">诊疗经过</div>
+<div class="record-content">
+<p>患者入院后，给予"镇静、营养神经"治疗。患者情绪逐渐稳定，但仍坚持"医院地下二层有手术室"。</p>
+<p>2007年10月8日23:00，患者"因病情需要"转入地下二层"特殊病房"。</p>
+<p>2007年10月9日01:20，患者在地下二层旧手术室B接受"手术"。</p>
+<p>2007年10月9日06:00，患者"因病情危重，转上级医院治疗"。</p>
+<p class="redacted">转院记录为伪造。患者未转院。患者的肝脏、双肾、心脏均已摘取，保存于4°C冷藏柜。</p>
+</div>
+<div class="official-note">
+<div class="title">⚠ 失踪记录</div>
+<p>患者"转院"后，家属多次来院询问，均被告知"已转上级医院，具体医院不详"。</p>
+<p>患者家属报警，警方调查后以"失踪人员"立案，至今未找到。</p>
+<p>官方记录：周驰同志因精神压力过大，辞去职务后外出打工，下落不明。</p>
+</div>
+<div class="signature">
+<div class="doctor-name">白浩然</div>
+<div class="date">2007年10月8日</div>
+<div class="stamp">景月镇人民医院 外科专用章</div>
+</div>
+</div>
+
+<!-- 张明德病历 -->
+<div class="medical-record">
+<div class="record-header">
+<div class="hospital-name">景月镇人民医院</div>
+<div class="record-type">体 检 报 告</div>
+<div class="record-no">病历号：JYZ-2015-156 · 科室：体检中心</div>
+</div>
+<div class="patient-info">
+<div class="info-item"><span class="label">姓名：</span><span class="value">张明德</span></div>
+<div class="info-item"><span class="label">性别：</span><span class="value">男</span></div>
+<div class="info-item"><span class="label">年龄：</span><span class="value">58岁</span></div>
+<div class="info-item"><span class="label">籍贯：</span><span class="value">景月镇</span></div>
+<div class="info-item"><span class="label">职业：</span><span class="value">原外科主任</span></div>
+<div class="info-item"><span class="label">体检日期：</span><span class="value">2015-03-20</span></div>
+<div class="info-item"><span class="label">体检医生：</span><span class="value">白浩然</span></div>
+<div class="info-item"><span class="label">状态：</span><span class="value red">待匹配（器官供体）</span></div>
+</div>
+<div class="section-title">体检目的</div>
+<div class="record-content">
+<p>退休人员年度健康体检。</p>
+<p class="redacted">实际目的：采集HLA配型样本，录入配型数据库。</p>
+</div>
+<div class="section-title">一般检查</div>
+<div class="record-content">
+<p>身高：172cm 体重：68kg BMI：23.0</p>
+<p>血压：135/85mmHg 心率：72次/分</p>
+<p>体温：36.5℃ 呼吸：18次/分</p>
+</div>
+<div class="section-title">内科检查</div>
+<div class="record-content">
+<p>心肺未见明显异常。腹软，无压痛，肝脾肋下未触及。双下肢无水肿。</p>
+</div>
+<div class="section-title">外科检查</div>
+<div class="record-content">
+<p>皮肤、淋巴结、甲状腺、脊柱四肢未见明显异常。</p>
+<p class="redacted">患者手指有长期持握手术器械的茧子。</p>
+</div>
+<div class="section-title">辅助检查</div>
+<div class="record-content">
+<p>血常规：WBC 6.5×10^9/L，Hb 135g/L，PLT 200×10^9/L。</p>
+<p>肝肾功能：ALT 35U/L，AST 30U/L，Cr 80μmol/L，BUN 5.0mmol/L。</p>
+<p>血糖：5.2mmol/L 血脂：TC 5.0mmol/L，TG 1.5mmol/L。</p>
+<p>心电图：窦性心律，正常心电图。</p>
+<p>胸片：心肺膈未见明显异常。</p>
+<p class="redacted">HLA配型：HLA-A*02:07, B*46:01, DRB1*08:03（已录入配型数据库，编号HLA-2015-156）</p>
+</div>
+<div class="section-title">体检结论</div>
+<div class="record-content">
+<p>1. 血压偏高（建议监测）</p>
+<p>2. 血脂偏高（建议饮食控制）</p>
+<p>3. 其余未见明显异常</p>
+<p class="redacted">4. 器官功能良好，适合作为器官供体（待匹配）</p>
+</div>
+<div class="official-note">
+<div class="title">⚠ 内部备注</div>
+<p>张明德，原景月镇人民医院外科主任，2003年洪水后辞职，在外地开小诊所。</p>
+<p>2003年洪水期间，张明德参与了地下二层旧手术室B的前几例手术。他知道真相。</p>
+<p>辞职后，张明德多次写信询问"当年的事"，白浩然每次都回信说"都过去了"。</p>
+<p class="redacted">张明德的配型样本已录入数据库。如果有客户匹配上，就"请"他回来"叙旧"。</p>
+<p>张明德目前仍在外地开诊所，定期与医院联系。</p>
+</div>
+<div class="signature">
+<div class="doctor-name">白浩然</div>
+<div class="date">2015年3月20日</div>
+<div class="stamp">景月镇人民医院 体检专用章</div>
+</div>
+</div>
+
+<!-- 李小宝病历 -->
+<div class="medical-record">
+<div class="record-header">
+<div class="hospital-name">景月镇人民医院</div>
+<div class="record-type">儿 科 病 历</div>
+<div class="record-no">病历号：JYZ-2003-007 · 科室：儿科</div>
+</div>
+<div class="patient-info">
+<div class="info-item"><span class="label">姓名：</span><span class="value">李小宝</span></div>
+<div class="info-item"><span class="label">性别：</span><span class="value">男</span></div>
+<div class="info-item"><span class="label">年龄：</span><span class="value">12岁</span></div>
+<div class="info-item"><span class="label">籍贯：</span><span class="value">景月镇井湾村</span></div>
+<div class="info-item"><span class="label">职业：</span><span class="value">学生</span></div>
+<div class="info-item"><span class="label">就诊日期：</span><span class="value">2003-07-14</span></div>
+<div class="info-item"><span class="label">主治医生：</span><span class="value">孙丽华</span></div>
+<div class="info-item"><span class="label">状态：</span><span class="value red">失踪（洪水遇难）</span></div>
+</div>
+<div class="section-title">主诉</div>
+<div class="record-content">
+<p>发热、咳嗽3天，加重伴呼吸困难1天。</p>
+</div>
+<div class="section-title">现病史</div>
+<div class="record-content">
+<p>患者3天前无明显诱因出现发热，体温最高38.5℃，伴咳嗽、咳白色黏痰。1天前上述症状加重，伴呼吸困难、喘息，遂来我院就诊。</p>
+<p>患者近期精神差，食欲减退，睡眠差，大小便正常，体重无明显变化。</p>
+<p class="redacted">患者就诊时提及"晚上听到井下有孩子在唱歌"，家属认为是发烧说胡话。</p>
+</div>
+<div class="section-title">既往史</div>
+<div class="record-content">
+<p>既往体健，否认肝炎、结核等传染病史。否认手术、外伤史。否认药物过敏史。</p>
+<p>预防接种按国家计划进行。</p>
+</div>
+<div class="section-title">体格检查</div>
+<div class="record-content">
+<p>T: 38.2℃ P: 110次/分 R: 28次/分 BP: 100/60mmHg</p>
+<p>神志清楚，精神差，呼吸急促，口唇轻度发绀。咽部充血，扁桃体Ⅰ度肿大。颈软，无抵抗。双肺呼吸音粗，可闻及哮鸣音及湿啰音。心率110次/分，律齐，各瓣膜听诊区未闻及病理性杂音。腹软，无压痛，肝脾肋下未触及。双下肢无水肿。</p>
+</div>
+<div class="section-title">辅助检查</div>
+<div class="record-content">
+<p>血常规：WBC 12.5×10^9/L，N 75%，Hb 125g/L，PLT 220×10^9/L。</p>
+<p>胸片：双肺纹理增粗、紊乱，可见斑片状阴影。</p>
+<p class="redacted">HLA配型：HLA-A*02:03, B*38:02, DRB1*13:02（稀有血型，已录入配型数据库）</p>
+</div>
+<div class="section-title">诊断</div>
+<div class="record-content">
+<p>1. 支气管肺炎</p>
+<p>2. 支气管哮喘（？）</p>
+</div>
+<div class="section-title">处理意见</div>
+<div class="record-content">
+<p>1. 住院治疗，抗感染、平喘、止咳化痰。</p>
+<p>2. 完善相关检查，必要时转上级医院。</p>
+<p>3. 密切观察病情变化。</p>
+</div>
+<div class="official-note">
+<div class="title">⚠ 失踪记录</div>
+<p>患者于2003年7月14日住院治疗。7月14日晚，景月镇遭遇特大洪水，医院被淹。</p>
+<p>洪水过后，患者"失踪"。官方记录为"洪水遇难"，但遗体未找到。</p>
+<p class="redacted">患者在洪水期间被"转移"至地下二层旧手术室B，接受了骨髓采集和左肾摘取手术。</p>
+<p class="redacted">患者的配型结果稀有，骨髓已用于"客户"，左肾保存于4°C冷藏柜。</p>
+<p>患者的遗体按"无名尸"处理，火化后骨灰撒入景月湖。</p>
+</div>
+<div class="signature">
+<div class="doctor-name">孙丽华</div>
+<div class="date">2003年7月14日</div>
+<div class="stamp">景月镇人民医院 儿科专用章</div>
+</div>
+</div>
+
+<div class="footer-note">
+<p>本档案为景月镇人民医院内部机密档案，非授权人员不得查阅。</p>
+<p>所有病历均有手写签名和医院盖章，具有法律效力。</p>
+<div style="margin:20px auto;max-width:500px;border-radius:4px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.2)"><img src="medical_record_sign.jpg" alt="病历手写签名" style="width:100%;display:block"></div>
+<p style="font-size:12px;color:#666;text-align:center;margin-top:8px">▲ 病历单原件（含手写签名和红色医院公章）</p>
+<p style="margin-top:8px;color:#8b0000">但这些病历，记录的不是病情，而是命案。</p>
+</div>
+</div>
+
+<script>
+function showRecord(index){
+  var records=document.querySelectorAll('.medical-record');
+  var buttons=document.querySelectorAll('#recordNav button');
+  records.forEach(function(r,i){r.classList.toggle('active',i===index);});
+  buttons.forEach(function(b,i){b.classList.toggle('active',i===index);});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>

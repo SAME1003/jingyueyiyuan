@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> - </title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#000;color:#fff;font-family:'PingFang SC','Microsoft YaHei',sans-serif}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 1s;pointer-events:none}
+.stage.active{opacity:1;pointer-events:auto}
+
+/* Stage 1: 黑屏醒来 */
+.stage1{background:#000}
+.stage1 .text{font-size:16px;color:#888;text-align:center;max-width:600px;padding:20px;line-height:2.5}
+.stage1 .cursor{display:inline-block;width:8px;height:18px;background:#888;animation:blink 1s infinite;vertical-align:middle;margin-left:4px}
+@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+
+/* Stage 2: 真相揭示 */
+.stage2{background:linear-gradient(180deg,#0a0000,#000)}
+.stage2 .content{text-align:center;max-width:700px;padding:20px}
+.stage2 h1{font-size:32px;color:#c0392b;letter-spacing:8px;margin-bottom:24px;text-shadow:0 0 30px rgba(192,57,43,.5)}
+.stage2 p{font-size:14px;color:#888;line-height:2.5;margin-bottom:14px}
+.stage2 p.red{color:#c0392b;font-size:16px}
+.stage2 .divider{width:80px;height:1px;background:linear-gradient(90deg,transparent,#c0392b,transparent);margin:24px auto}
+
+/* Stage 3: 手术台场景 */
+.stage3{background:#000}
+.stage3 .room{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.stage3 .light{position:absolute;top:0;left:50%;transform:translateX(-50%);width:400px;max-width:80%;height:250px;background:radial-gradient(ellipse at top,rgba(255,255,200,.12),transparent 70%);pointer-events:none}
+.stage3 .table{width:400px;max-width:80%;height:70px;background:linear-gradient(180deg,#2a2a2a,#1a1a1a);border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.1);position:relative}
+.stage3 .table::before{content:'';position:absolute;inset:8px;border:1px solid #333;border-radius:4px}
+.stage3 .strap{position:absolute;width:70px;height:8px;background:#4a2020;border-radius:2px;top:50%;transform:translateY(-50%)}
+.stage3 .strap.left{left:30px}
+.stage3 .strap.right{right:30px}
+.stage3 .monitor{position:absolute;top:15%;right:10%;width:140px;height:90px;background:#000;border:2px solid #333;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px}
+.stage3 .monitor .label{font-size:9px;color:#666;margin-bottom:4px}
+.stage3 .monitor .value{font-size:24px;color:#00ff00;font-family:'Courier New',monospace;font-weight:bold;animation:heartbeat 1.5s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}10%{transform:scale(1.1)}20%{transform:scale(1)}}
+.stage3 .monitor .ecg{width:100%;height:20px;margin-top:4px}
+.stage3 .drip{position:absolute;top:12%;left:15%;width:2px;height:70px;background:linear-gradient(to bottom,transparent,#8b0000);opacity:.5}
+.stage3 .text-below{margin-top:30px;font-size:13px;color:#888;text-align:center;max-width:500px;padding:0 20px}
+.stage3 .text-below .red{color:#c0392b}
+
+/* Stage 4: 最终 */
+.stage4{background:#000}
+.stage4 .final{text-align:center;max-width:700px;padding:20px}
+.stage4 .sample-id{font-size:13px;color:#2ecc71;font-family:'Courier New',monospace;margin-bottom:16px;letter-spacing:2px}
+.stage4 h1{font-size:48px;color:#c0392b;letter-spacing:12px;margin-bottom:24px;text-shadow:0 0 40px rgba(192,57,43,.6)}
+.stage4 .info{font-size:13px;color:#666;line-height:2.5;margin-bottom:24px}
+.stage4 .info span{color:#888}
+.stage4 .info .hl{color:#c0392b}
+.stage4 .buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.stage4 .btn{background:transparent;color:#666;border:1px solid #333;padding:12px 28px;font-size:13px;cursor:pointer;font-family:inherit;letter-spacing:2px;transition:all .3s;text-decoration:none}
+.stage4 .btn:hover{border-color:#c0392b;color:#c0392b}
+.stage4 .btn.red{border-color:#c0392b;color:#c0392b}
+.stage4 .btn.red:hover{background:#c0392b;color:#fff}
+.stage4 .footer{margin-top:50px;font-size:11px;color:#333;letter-spacing:2px}
+
+.heartbeat-monitor{position:fixed;bottom:16px;right:16px;font-size:11px;color:#333;z-index:100;opacity:0;transition:opacity 1s;background:rgba(0,0,0,.8);padding:8px 12px;border-radius:4px;border:1px solid #1a1a1a}
+.heartbeat-monitor.show{opacity:1}
+.heartbeat-monitor .pulse{display:inline-block;animation:pulse 1s infinite;color:#c0392b}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+@media(max-width:768px){
+  .stage2 h1{font-size:22px;letter-spacing:4px}
+  .stage4 h1{font-size:32px;letter-spacing:6px}
+  .stage3 .table{width:300px;height:50px}
+  .stage3 .monitor{width:100px;height:70px}
+  .stage3 .monitor .value{font-size:18px}
+}
+</style>
+<script src="audio.js"></script>
+</head>
+<body>
+
+<div class="heartbeat-monitor" id="heartbeatMonitor"><span class="pulse">♥</span> 心率监测中 <span class="pulse">♥</span></div>
+
+<!-- Stage 1 -->
+<div class="stage stage1 active" id="stage1">
+<div class="text" id="stage1Text"></div>
+</div>
+
+<!-- Stage 2 -->
+<div class="stage stage2" id="stage2">
+<div class="content">
+<h1>你 没 有 逃 掉</h1>
+<p>你以为你是调查者。</p>
+<p>你以为你在寻找真相。</p>
+<p>你以为你可以把这一切公之于众。</p>
+<div class="divider"></div>
+<p>但从你打开入口页的那一刻起，</p>
+<p>你的IP就已经被记录了。</p>
+<p>你的位置就已经被定位了。</p>
+<p class="red">白浩然知道你是谁。</p>
+<div class="divider"></div>
+<p>你在地下二层看到的那些东西，</p>
+<p>他都看到了你看到。</p>
+<p>他没有阻止你，因为他不需要。</p>
+<p class="red">因为你已经是他的了。</p>
+</div>
+</div>
+
+<!-- Stage 3 -->
+<div class="stage stage3" id="stage3">
+<div class="room">
+<div class="light"></div>
+<div class="drip"></div>
+<div class="monitor">
+<div class="label">心率 HR</div>
+<div class="value" id="heartRate">72</div>
+<svg class="ecg" viewBox="0 0 120 20" preserveAspectRatio="none">
+<polyline points="0,10 20,10 25,5 30,15 35,10 60,10 65,2 70,18 75,10 120,10" fill="none" stroke="#00ff00" stroke-width="1">
+<animate attributeName="points" dur="1.5s" repeatCount="indefinite" values="0,10 20,10 25,5 30,15 35,10 60,10 65,2 70,18 75,10 120,10;0,10 20,10 25,15 30,5 35,10 60,10 65,18 70,2 75,10 120,10;0,10 20,10 25,5 30,15 35,10 60,10 65,2 70,18 75,10 120,10"/>
+</polyline>
+</svg>
+</div>
+<div class="table">
+<div class="strap left"></div>
+<div class="strap right"></div>
+</div>
+<div class="text-below">
+<p>你醒了。</p>
+<p>你躺在一张冰冷的金属台上。</p>
+<p>你的手脚被绑带固定住了。</p>
+<p>头顶的无影灯发出刺眼的光。</p>
+<p style="margin-top:14px">旁边的监护仪显示：<span class="red">心率 72</span></p>
+<p>你听到脚步声。从远到近。</p>
+<p>一个穿着白大褂的人走了进来。</p>
+<p>他戴着口罩，但你认出了他的眼睛。</p>
+<p class="red" style="margin-top:14px;font-size:15px">是白浩然。</p>
+<p style="margin-top:14px">"欢迎来到地下二层。"他说。</p>
+<p>"你的配型结果已经出来了。很稀有。"</p>
+<p>"你会帮到很多人的。"</p>
+<p class="red" style="margin-top:14px">他拿起了手术刀。</p>
+</div>
+</div>
+</div>
+
+<!-- Stage 4 -->
+<div class="stage stage4" id="stage4">
+<div class="final">
+<div class="sample-id">SAMPLE ID: HLA-2024-248</div>
+<h1>第 2 4 8 号</h1>
+<div class="info">
+<p><span>来源：</span><span class="hl">未授权访问者（你）</span></p>
+<p><span>录入日期：</span>2024年3月15日</p>
+<p><span>HLA-A：</span>A*02:01</p>
+<p><span>HLA-B：</span>B*46:01</p>
+<p><span>HLA-DR：</span>DRB1*09:01</p>
+<p><span>可用器官：</span><span class="hl">肾 / 肝 / 心脏 / 肺 / 角膜 / 骨髓</span></p>
+<p><span>状态：</span><span class="hl">待匹配</span></p>
+<p style="margin-top:16px;color:#444">—— 景月镇人民医院 地下二层 档案室 ——</p>
+<p style="color:#444">管理员：白浩然</p>
+</div>
+<div class="buttons">
+<a href="entry.html" class="btn red">重新开始</a>
+<a href="admin_log.html" class="btn">管理员日志</a>
+<a href="easter_egg7.html" class="btn">邺山彼处</a>
+</div>
+<div class="footer">
+<p>景月镇人民医院 · 地下二层 · 永远欢迎你</p>
+<p style="margin-top:8px">© 2003-2024 BLACK GOOSE · ALL PATIENTS RESERVED</p>
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+  var stage1Text=document.getElementById('stage1Text');
+  var texts=[
+    '...',
+    '你醒了。',
+    '头很疼。',
+    '你记得你在调查景月镇人民医院。',
+    '你记得你找到了地下二层的入口。',
+    '你记得你看到了那些...东西。',
+    '然后呢？',
+    '你不记得了。',
+    '你试图站起来。',
+    '但你动不了。',
+    '你的手脚被什么东西绑住了。',
+    '你睁开眼睛。',
+    '头顶是一盏刺眼的无影灯。',
+    '你听到了监护仪的声音。',
+    '滴...滴...滴...',
+    '心率：72。',
+    '你意识到了什么。',
+    '你不在原来的地方了。',
+    '你在...地下二层。',
+    '你在手术台上。',
+    '白浩然站在你旁边。',
+    '他在笑。',
+    '"欢迎回来。"他说。',
+    '"你以为你能跑掉吗？"',
+    '"从你打开这个网站的那一刻起，"',
+    '"你就已经是我的了。"',
+    '他拿起了手术刀。',
+    '屏幕变黑了。',
+    '...'
+  ];
+  var i=0;
+  function typeNext(){
+    if(i===0){ HospitalAudio.unlock(); HospitalAudio.startHeartbeat(72); }
+    if(i<texts.length){
+      stage1Text.innerHTML=texts[i]+'<span class="cursor"></span>';
+      i++;
+      setTimeout(typeNext,1100);
+    } else {
+      setTimeout(function(){
+        document.getElementById('stage1').classList.remove('active');
+        document.getElementById('stage2').classList.add('active');
+        setTimeout(function(){
+          document.getElementById('stage2').classList.remove('active');
+          document.getElementById('stage3').classList.add('active');
+          document.getElementById('heartbeatMonitor').classList.add('show');
+          HospitalAudio.startHeartbeat(110);
+          // 心率变化动画
+          var hr=72;
+          var hrEl=document.getElementById('heartRate');
+          var hrInterval=setInterval(function(){
+            hr+=Math.floor(Math.random()*5)-2;
+            if(hr<60)hr=60;
+            if(hr>120)hr=120;
+            hrEl.textContent=hr;
+          },800);
+          setTimeout(function(){
+            clearInterval(hrInterval);
+            hrEl.textContent='—';
+            document.getElementById('stage3').classList.remove('active');
+            document.getElementById('stage4').classList.add('active');
+            HospitalAudio.stopHeartbeat();
+            HospitalAudio.startAmbient(30, 0.12);
+          },8000);
+        },7000);
+      },1500);
+    }
+  }
+  typeNext();
+})();
+</script>
+</body>
+</html>

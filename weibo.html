@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>微博 - 景月镇医院事件</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#f5f5f5;color:#333;line-height:1.6}
+.header{background:#fff;border-bottom:1px solid #eee;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.header .title{font-size:16px;font-weight:600}
+.header .back{font-size:20px;color:#333;cursor:pointer}
+.topic-banner{background:linear-gradient(135deg,#1a1a2e,#16213e);color:#fff;padding:20px 16px;margin-bottom:12px}
+.topic-banner .tag{display:inline-block;background:#e74c3c;color:#fff;padding:2px 8px;border-radius:2px;font-size:11px;margin-bottom:8px}
+.topic-banner h2{font-size:18px;margin-bottom:6px}
+.topic-banner .stats{font-size:12px;color:#aaa;display:flex;gap:16px}
+.topic-banner .stats span{color:#e74c3c}
+.post{background:#fff;padding:14px 16px;border-bottom:1px solid #eee}
+.post-header{display:flex;align-items:center;margin-bottom:10px}
+.avatar{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:14px;margin-right:10px}
+.avatar.a1{background:linear-gradient(135deg,#3498db,#2980b9)}
+.avatar.a2{background:linear-gradient(135deg,#e74c3c,#c0392b)}
+.avatar.a3{background:linear-gradient(135deg,#2ecc71,#27ae60)}
+.avatar.a4{background:linear-gradient(135deg,#9b59b6,#8e44ad)}
+.avatar.a5{background:linear-gradient(135deg,#f39c12,#e67e22)}
+.avatar.a6{background:linear-gradient(135deg,#1abc9c,#16a085)}
+.avatar.official{background:linear-gradient(135deg,#ff6b6b,#ee5a5a)}
+.post-user{flex:1}
+.post-user .name{font-size:14px;font-weight:600;color:#333}
+.post-user .name .verified{color:#ff6b6b;font-size:12px;margin-left:4px}
+.post-user .time{font-size:11px;color:#999}
+.post-content{font-size:14px;color:#333;line-height:1.7;margin-bottom:10px}
+.post-content .topic{color:#ff6b6b}
+.post-content .at{color:#576b95}
+.post-content .warning{color:#e74c3c;font-weight:bold}
+.post-images{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:10px}
+.post-img{aspect-ratio:1;background:#ddd;display:flex;align-items:center;justify-content:center;color:#999;font-size:11px;border-radius:2px}
+.post-actions{display:flex;gap:24px;font-size:12px;color:#999}
+.post-actions span{cursor:pointer;display:flex;align-items:center;gap:4px}
+.post-actions span:hover{color:#ff6b6b}
+.deleted{background:#fff8f8;border-left:3px solid #e74c3c;padding:14px 16px;border-bottom:1px solid #eee}
+.deleted .post-content{color:#999;font-style:italic}
+.deleted .tag{display:inline-block;background:#e74c3c;color:#fff;padding:1px 6px;border-radius:2px;font-size:10px;margin-bottom:6px}
+.pinned{background:#fffbf0;border-left:3px solid #f39c12}
+.pinned .pin-tag{display:inline-block;background:#f39c12;color:#fff;padding:1px 6px;border-radius:2px;font-size:10px;margin-bottom:6px}
+.load-more{text-align:center;padding:16px;color:#999;font-size:13px;cursor:pointer}
+.load-more:hover{color:#ff6b6b}
+@media(max-width:768px){.post-images{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="header">
+<div class="back" onclick="history.back()">‹</div>
+<div class="title">#景月镇医院事件#</div>
+<div style="width:20px"></div>
+</div>
+
+<div class="topic-banner">
+<div class="tag">🔥 热搜 #37</div>
+<h2>#景月镇人民医院 地下二层#</h2>
+<div class="stats">
+阅读 <span>128.6万</span> · 讨论 <span>3,847</span> · 原创 <span>1,209</span>
+</div>
+</div>
+
+<div class="post pinned">
+<div class="pin-tag">📌 置顶</div>
+<div class="post-header">
+<div class="avatar official">景</div>
+<div class="post-user">
+<div class="name">景月镇人民医院 <span class="verified">✓</span></div>
+<div class="time">2024-3-10 09:00 · 来自微博 weibo.com</div>
+</div>
+</div>
+<div class="post-content">
+【关于近期网络不实传言的声明】<br><br>
+近期，网络上出现关于我院"地下二层手术室""器官贩卖"等不实传言，对此我院严正声明：<br><br>
+1. 我院地下二层为设备机房和物资仓库，不存在所谓"旧手术室"<br>
+2. 我院病理科、配型中心因设备维护暂停接诊，系正常医疗安排<br>
+3. 2003年抗洪救灾相关记录均已归档，可按规定查阅<br><br>
+请广大网民不信谣、不传谣。对于恶意造谣者，我院将保留追究法律责任的权利。<br><br>
+<span class="topic">#景月镇人民医院#</span>
+</div>
+<div class="post-actions">
+<span>👍 1.2万</span><span>💬 8,642</span><span>🔄 3,421</span>
+</div>
+</div>
+
+<div class="post">
+<div class="post-header">
+<div class="avatar a1">匿</div>
+<div class="post-user">
+<div class="name">匿名用户_847291</div>
+<div class="time">2024-3-10 03:15 · 来自微博国际版</div>
+</div>
+</div>
+<div class="post-content">
+我是景月镇人。我爷爷2003年洪水后"转院"去了上级医院，但我们全家从来没有收到过转院通知。医院说他"抢救无效死亡"，但遗体也没有给我们。<br><br>
+<span class="warning">21年了，我们连骨灰都没有。</span><br><br>
+<span class="topic">#景月镇医院事件#</span> <span class="topic">#2003洪水真相#</span>
+</div>
+<div class="post-actions">
+<span>👍 8,421</span><span>💬 2,104</span><span>🔄 5,672</span>
+</div>
+</div>
+
+<div class="deleted">
+<div class="tag">已删除</div>
+<div class="post-header">
+<div class="avatar a2">调</div>
+<div class="post-user">
+<div class="name">调查记者_李明</div>
+<div class="time">2024-3-9 23:47 · 已被博主删除</div>
+</div>
+</div>
+<div class="post-content">
+[此微博已被作者删除]<br><br>
+（原内容：我在景月镇人民医院调查了三个月，发现了一些可怕的事情。地下二层的入口在后勤保障部旁边，有一个上锁的铁门...）
+</div>
+</div>
+
+<div class="post">
+<div class="post-header">
+<div class="avatar a3">医</div>
+<div class="post-user">
+<div class="name">医疗圈内人</div>
+<div class="time">2024-3-10 01:23 · 来自微博 weibo.com</div>
+</div>
+</div>
+<div class="post-content">
+说个业内的事。景月镇人民医院的病理科"暂停接诊"已经21年了。正常医院病理科停诊最多半年，21年？这根本不可能。<br><br>
+还有配型中心，全国县级医院有配型中心的不超过5家。一个乡镇医院为什么要有配型中心？<br><br>
+<span class="topic">#景月镇医院事件#</span>
+</div>
+<div class="post-actions">
+<span>👍 6,892</span><span>💬 1,847</span><span>🔄 4,123</span>
+</div>
+</div>
+
+<div class="post">
+<div class="post-header">
+<div class="avatar a4">当</div>
+<div class="post-user">
+<div class="name">当年的护士_退休</div>
+<div class="time">2024-3-10 02:15 · 来自微博 weibo.com</div>
+</div>
+</div>
+<div class="post-content">
+我2002年到2005年在景月镇人民医院当护士。2003年洪水后，医院来了一个新的副院长，叫白浩然。他来了之后，病理科就"停诊"了，地下二层也不让我们去了。<br><br>
+有一次我值夜班，听到地下二层有声音。像是...孩子在哭。我跟护士长说了，她让我不要管，说"那是水管的声音"。<br><br>
+<span class="warning">但我知道，水管不会哭。</span><br><br>
+我2005年就辞职了。太可怕了。
+</div>
+<div class="post-actions">
+<span>👍 12,403</span><span>💬 3,567</span><span>🔄 8,921</span>
+</div>
+</div>
+
+<div class="deleted">
+<div class="tag">已删除</div>
+<div class="post-header">
+<div class="avatar a5">周</div>
+<div class="post-user">
+<div class="name">周驰的女儿</div>
+<div class="time">2024-3-8 15:30 · 已被博主删除</div>
+</div>
+</div>
+<div class="post-content">
+[此微博已被作者删除]<br><br>
+（原内容：我爸爸周驰，2007年辞去景月镇副镇长的职务，说要去沉湖村调查井水污染。然后他就失踪了。医院说他"转院治疗"，但我们从来没有见过他...）
+</div>
+</div>
+
+<div class="post">
+<div class="post-header">
+<div class="avatar a6">吃</div>
+<div class="post-user">
+<div class="name">吃瓜群众_日常</div>
+<div class="time">2024-3-10 04:00 · 来自微博 weibo.com</div>
+</div>
+</div>
+<div class="post-content">
+整理一下目前的线索：<br><br>
+1. 2003年洪水，医院47个伤员，13个死亡，34个"转院"<br>
+2. 第13个死者白浩然，身份不明，口袋有刻"井"字钥匙<br>
+3. 白浩然"牺牲"后，新副院长也叫白浩然<br>
+4. 病理科、配型中心"停诊"21年<br>
+5. 地下二层不让进，有孩子哭声<br>
+6. 调查记者、护士、周驰都"消失"了<br>
+7. 张国强微博发摩斯密码74后跳井<br><br>
+<span class="warning">这已经不是阴谋论了，这是连环杀人案。</span>
+</div>
+<div class="post-actions">
+<span>👍 15,672</span><span>💬 4,892</span><span>🔄 12,340</span>
+</div>
+</div>
+
+<div class="post">
+<div class="post-header">
+<div class="avatar official">景</div>
+<div class="post-user">
+<div class="name">景月镇人民医院 <span class="verified">✓</span></div>
+<div class="time">2024-3-10 10:30 · 来自微博 weibo.com</div>
+</div>
+</div>
+<div class="post-content">
+【再次声明】<br><br>
+针对目前网络上的不实传言，我院再次声明：所有传言均系捏造。我院将配合公安机关调查，对于造谣者将依法追究责任。<br><br>
+同时，我院将于今日下午召开新闻发布会，通报相关情况。请关注我院官方发布。<br><br>
+<span class="topic">#景月镇人民医院#</span> <span class="topic">#不信谣不传谣#</span>
+</div>
+<div class="post-actions">
+<span>👍 3,241</span><span>💬 15,672</span><span>🔄 2,104</span>
+</div>
+</div>
+
+<div class="load-more" onclick="alert('更多内容已被屏蔽')">
+点击加载更多（已被屏蔽）
+</div>
+
+<script>
+// 随机闪烁
+setInterval(function(){
+  if(Math.random()>0.95){
+    document.body.style.opacity='0.8';
+    setTimeout(function(){document.body.style.opacity='1';},100);
+  }
+},3000);
+</script>
+</body>
+</html>

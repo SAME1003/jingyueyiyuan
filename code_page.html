@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JYZ-2003-B2-OR-74</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Courier New',monospace;background:#000;color:#00ff00;line-height:1.8;min-height:100vh;overflow-x:hidden}
+.container{max-width:800px;margin:0 auto;padding:40px 20px}
+.code-header{text-align:center;margin-bottom:30px;padding-bottom:20px;border-bottom:1px solid #003300}
+.code-header h1{font-size:24px;letter-spacing:4px;margin-bottom:8px;color:#00ff00}
+.code-header .sub{font-size:12px;color:#006600;letter-spacing:2px}
+.access-granted{background:#001100;border:1px solid #00ff00;border-radius:4px;padding:20px;margin-bottom:24px;text-align:center}
+.access-granted .icon{font-size:32px;margin-bottom:10px}
+.access-granted h2{font-size:18px;color:#00ff00;letter-spacing:4px;margin-bottom:6px}
+.access-granted p{font-size:12px;color:#006600}
+.section{background:#0a0a0a;border:1px solid #1a1a1a;border-radius:4px;padding:20px;margin-bottom:20px}
+.section h3{color:#00ff00;font-size:14px;letter-spacing:2px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #1a1a1a}
+.section p{font-size:12px;color:#888;line-height:2;margin-bottom:10px}
+.section .red{color:#ff3333}
+.section .green{color:#00ff00}
+.section .yellow{color:#ffff00}
+.data-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:11px}
+.data-table th{background:#111;color:#00ff00;padding:8px;text-align:left;border-bottom:1px solid #003300}
+.data-table td{padding:8px;border-bottom:1px solid #1a1a1a;color:#888}
+.data-table tr:hover{background:#0a0a0a}
+.coordinates{background:#000;border:1px solid #003300;border-radius:4px;padding:16px;margin:14px 0;font-family:monospace}
+.coordinates .label{color:#006600;font-size:10px;margin-bottom:8px;letter-spacing:1px}
+.coordinates .value{color:#00ff00;font-size:14px;letter-spacing:2px}
+.map-placeholder{height:200px;background:#000;border:1px solid #1a1a1a;border-radius:4px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin:14px 0}
+.map-placeholder::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 20px,rgba(0,255,0,.05) 20px,rgba(0,255,0,.05) 21px),repeating-linear-gradient(90deg,transparent,transparent 20px,rgba(0,255,0,.05) 20px,rgba(0,255,0,.05) 21px)}
+.map-marker{position:relative;z-index:1;text-align:center;color:#ff3333;font-size:14px}
+.map-marker .pin{font-size:32px;margin-bottom:8px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.2);opacity:.7}}
+.warning-box{background:#1a0000;border:1px solid #ff3333;border-radius:4px;padding:16px;margin:20px 0}
+.warning-box h4{color:#ff3333;font-size:13px;letter-spacing:2px;margin-bottom:10px}
+.warning-box p{font-size:12px;color:#999;line-height:2}
+.nav-links{margin-top:30px;padding-top:20px;border-top:1px solid #1a1a1a;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.nav-links a{color:#00ff00;font-size:12px;border:1px solid #003300;padding:10px 18px;border-radius:4px;letter-spacing:1px;text-decoration:none}
+.nav-links a:hover{background:#003300}
+.nav-links a.red{color:#ff3333;border-color:#330000}
+.nav-links a.red:hover{background:#330000}
+.scanline{position:fixed;top:0;left:0;width:100%;height:100%;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,0,.02) 2px,rgba(0,255,0,.02) 4px);pointer-events:none;z-index:1000}
+@media(max-width:768px){.container{padding:20px 15px}.code-header h1{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="scanline"></div>
+<div class="container">
+<div class="code-header">
+<h1>JYZ-2003-B2-OR-74</h1>
+<div class="sub">ACCESS LEVEL: ROOT · CLEARANCE: HIGHEST · SOURCE: ANONYMOUS</div>
+</div>
+
+<div class="access-granted">
+<div class="icon">✓</div>
+<h2>ACCESS GRANTED</h2>
+<p>身份验证通过 · 权限等级：最高 · 欢迎，匿名者</p>
+</div>
+
+<div class="section">
+<h3>▸ 代码解析</h3>
+<table class="data-table">
+<tr><th>字段</th><th>值</th><th>含义</th></tr>
+<tr><td>JYZ</td><td>JingYue Zhen</td><td>景月镇</td></tr>
+<tr><td>2003</td><td>Year 2003</td><td>洪水年份</td></tr>
+<tr><td>B2</td><td>Basement 2</td><td>地下二层</td></tr>
+<tr><td>OR</td><td>Operating Room</td><td>旧手术室B</td></tr>
+<tr><td>74</td><td>Key Code</td><td>张国强微博摩斯密码</td></tr>
+</table>
+<p style="margin-top:14px">这串代码是张国强在2003年7月14日跳井前，通过摩斯密码留下的。它指向了景月镇人民医院地下二层旧手术室B的具体位置和权限。</p>
+<p class="red">张国强知道真相。他用生命留下了这把钥匙。</p>
+</div>
+
+<div class="section">
+<h3>▸ 地下二层 精确坐标</h3>
+<div class="coordinates">
+<div class="label">LATITUDE / LONGITUDE</div>
+<div class="value">30.6789° N, 119.8765° E</div>
+</div>
+<div class="coordinates">
+<div class="label">BUILDING / FLOOR / ROOM</div>
+<div class="value">景月镇人民医院 · B2 · OR-B</div>
+</div>
+<div class="coordinates">
+<div class="label">ACCESS CODE</div>
+<div class="value">7474 · 2003 · B2OR</div>
+</div>
+<div class="map-placeholder">
+<div class="map-marker">
+<div class="pin">📍</div>
+<div>地下二层 旧手术室B</div>
+<div style="font-size:10px;color:#666;margin-top:4px">（已标记）</div>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h3>▸ 2003年7月14日 时间线</h3>
+<table class="data-table">
+<tr><th>时间</th><th>事件</th><th>地点</th></tr>
+<tr><td>00:00</td><td>景月湖水位超过警戒线</td><td>景月湖</td></tr>
+<tr><td>02:10</td><td>张国强在北井边站了很久</td><td>北井</td></tr>
+<tr><td>02:30</td><td>张国强发出最后一条微博（摩斯密码74）</td><td>未知</td></tr>
+<tr><td>02:47</td><td>张国强跳入北井</td><td>北井</td></tr>
+<tr><td>03:00</td><td>白浩然（第13人）从井底爬出</td><td>北井 → 地下二层</td></tr>
+<tr><td>03:47</td><td>地下二层旧手术室B第一例手术开始</td><td>B2-OR-B</td></tr>
+<tr><td>11:30</td><td>第13人"白浩然"被宣布死亡</td><td>医院急诊科</td></tr>
+</table>
+<p class="red" style="margin-top:14px">张国强不是跳井自杀。他是跳进井底，去阻止白浩然。但他失败了。</p>
+<p>他在井底看到了12个孩子。他试图救他们，但白浩然已经从另一个出口爬走了。</p>
+<p>张国强被困在井底。他用最后的力气，把摩斯密码发了出去。</p>
+<p class="green">然后，他和孩子们待在了一起。21年了。</p>
+</div>
+
+<div class="section">
+<h3>▸ 井底的12个孩子</h3>
+<table class="data-table">
+<tr><th>编号</th><th>姓名</th><th>性别</th><th>年龄</th><th>失踪日期</th></tr>
+<tr><td>001</td><td>李小宝</td><td>男</td><td>12</td><td>2003-07-14</td></tr>
+<tr><td>002</td><td>王小明</td><td>男</td><td>8</td><td>2003-07-14</td></tr>
+<tr><td>003</td><td>张小雨</td><td>女</td><td>10</td><td>2003-07-14</td></tr>
+<tr><td>004</td><td>刘小强</td><td>男</td><td>9</td><td>2003-07-13</td></tr>
+<tr><td>005</td><td>陈小燕</td><td>女</td><td>7</td><td>2003-07-13</td></tr>
+<tr><td>006</td><td>赵小宇</td><td>男</td><td>11</td><td>2003-07-12</td></tr>
+<tr><td>007</td><td>孙小乐</td><td>男</td><td>6</td><td>2003-07-12</td></tr>
+<tr><td>008</td><td>周小星</td><td>男</td><td>8</td><td>2003-07-11</td></tr>
+<tr><td>009</td><td>吴小婷</td><td>女</td><td>9</td><td>2003-07-11</td></tr>
+<tr><td>010</td><td>郑小浩</td><td>男</td><td>10</td><td>2003-07-10</td></tr>
+<tr><td>011</td><td>钱小芳</td><td>女</td><td>8</td><td>2003-07-10</td></tr>
+<tr><td>012</td><td>冯小磊</td><td>男</td><td>11</td><td>2003-07-09</td></tr>
+</table>
+<p style="margin-top:14px">这12个孩子，在2003年洪水前就已经失踪了。官方记录他们是"洪水遇难者"。但实际上，他们被关在井底。</p>
+<p class="red">白浩然用洪水掩盖了他们的失踪。然后用他们的器官，开始了他的"事业"。</p>
+</div>
+
+<div class="warning-box">
+<h4>⚠ 最 后 警 告</h4>
+<p>你已经看到了不该看的东西。白浩然知道你访问了这个页面。</p>
+<p>你的IP地址已经被记录。你的位置已经被定位。</p>
+<p>他正在来的路上。</p>
+<p style="margin-top:10px;color:#ff3333;font-size:14px">快跑。</p>
+<p style="margin-top:10px;color:#666">或者...继续调查。把真相公之于众。</p>
+<p style="color:#666">张国强用生命留下了这把钥匙。你要用它做什么？</p>
+</div>
+
+<div class="nav-links">
+<a href="home.html">← 返回医院首页</a>
+<a href="underground.html" class="red">地下二层 →</a>
+<a href="surgery_records.html" class="red">手术记录 →</a>
+<a href="medical_records.html" class="red">病历档案 →</a>
+<a href="ending.html" class="red">面对真相 →</a>
+</div>
+</div>
+<script>
+(function(){
+  try{sessionStorage.setItem('hospital_fear','1');}catch(e){}
+  setInterval(function(){
+    if(Math.random()>0.95){
+      document.body.style.opacity='0.7';
+      setTimeout(function(){document.body.style.opacity='1';},80);
+    }
+  },2000);
+})();
+</script>
+</body>
+</html>

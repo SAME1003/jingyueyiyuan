@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>??? - 景月镇人民医院</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Courier New',monospace;background:#000;color:#00ff00;line-height:1.8;min-height:100vh}
+a{text-decoration:none;color:inherit}
+.container{max-width:800px;margin:0 auto;padding:40px 20px}
+.terminal{background:#000;border:1px solid #00ff00;border-radius:4px;padding:30px;box-shadow:0 0 30px rgba(0,255,0,.1)}
+.terminal-header{border-bottom:1px solid #003300;padding-bottom:10px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center}
+.terminal-title{color:#00ff00;font-size:14px;letter-spacing:2px}
+.terminal-dots{display:flex;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot.red{background:#ff5f56}
+.dot.yellow{background:#ffbd2e}
+.dot.green{background:#27c93f}
+.cursor{display:inline-block;width:8px;height:16px;background:#00ff00;animation:blink 1s infinite;vertical-align:middle;margin-left:2px}
+@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+.line{font-size:13px;color:#00ff00;margin-bottom:8px;line-height:1.8}
+.line.prompt::before{content:'> ';color:#00aa00}
+.line.error{color:#ff0000}
+.line.warning{color:#ffff00}
+.line.info{color:#00aaff}
+.line.dim{color:#006600}
+.morse-box{background:#001100;border:1px solid #003300;border-radius:4px;padding:20px;margin:20px 0;text-align:center}
+.morse-box .label{font-size:11px;color:#006600;margin-bottom:10px;letter-spacing:2px}
+.morse-code{font-size:24px;color:#00ff00;letter-spacing:8px;word-spacing:16px;font-weight:bold}
+.morse-hint{font-size:11px;color:#006600;margin-top:10px}
+.decoded{margin-top:20px;padding:16px;background:#001100;border-left:3px solid #00ff00;font-size:14px;color:#00ff00}
+.decoded .label{font-size:11px;color:#006600;margin-bottom:8px}
+.hidden-msg{margin-top:30px;padding:20px;background:#110000;border:1px solid #330000;border-radius:4px;display:none}
+.hidden-msg.show{display:block}
+.hidden-msg .line{color:#ff3333}
+.hidden-msg .title{color:#ff0000;font-size:16px;font-weight:bold;margin-bottom:12px;letter-spacing:2px}
+.nav-links{margin-top:30px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.nav-links a{color:#00ff00;font-size:12px;border:1px solid #003300;padding:10px 18px;border-radius:4px;letter-spacing:1px}
+.nav-links a:hover{background:#003300}
+.nav-links a.red{color:#ff3333;border-color:#330000}
+.nav-links a.red:hover{background:#330000}
+.scanline{position:fixed;top:0;left:0;width:100%;height:100%;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,0,.03) 2px,rgba(0,255,0,.03) 4px);pointer-events:none;z-index:1000}
+@media(max-width:768px){.container{padding:20px 15px}.terminal{padding:20px}.morse-code{font-size:18px;letter-spacing:4px}}
+</style>
+<script src="audio.js"></script>
+</head>
+<body>
+<div class="scanline"></div>
+<div class="container">
+<div class="terminal">
+<div class="terminal-header">
+<div class="terminal-title">JYZ_HOSPITAL_SECURE_TERMINAL v1.0</div>
+<div class="terminal-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+</div>
+
+<div class="line info">[系统] 正在建立安全连接...</div>
+<div class="line info">[系统] 连接已建立。身份验证中...</div>
+<div class="line warning">[系统] 检测到未授权访问。记录IP地址...</div>
+<div class="line error">[系统] 警告：你正在访问受限区域。</div>
+<div class="line dim">[系统] 追踪来源：景月镇人民医院 地下二层 终端B2-03</div>
+<div class="line dim">[系统] 最后登录：2003-07-15 03:47:22</div>
+<div class="line dim">[系统] 登录用户：admin_bai</div>
+<div class="line" style="margin-top:20px"></div>
+<div class="line prompt">whoami<span class="cursor"></span></div>
+<div class="line">admin_bai (白浩然) - 系统管理员 - 最高权限</div>
+<div class="line prompt">cat /etc/motd</div>
+<div class="line dim">欢迎使用景月镇人民医院内部系统。</div>
+<div class="line dim">所有操作均被记录。未经授权的访问将被追究责任。</div>
+<div class="line" style="margin-top:20px"></div>
+<div class="line prompt">ls /secret/</div>
+<div class="line">admin_log.txt</div>
+<div class="line">matching_list.db</div>
+<div class="line">missing_children.xls</div>
+<div class="line">underground_cam.avi</div>
+<div class="line warning">zhang_guoqiang_weibo.txt</div>
+<div class="line" style="margin-top:20px"></div>
+<div class="line prompt">cat /secret/zhang_guoqiang_weibo.txt</div>
+
+<div class="morse-box">
+<div class="label">—— 张国强 微博最后一条动态 ——</div>
+<div class="morse-code" id="morseCode">--... ....-</div>
+<div class="morse-hint">（摩斯密码 / Morse Code）</div>
+</div>
+
+<div class="decoded">
+<div class="label">解码结果 / DECODED</div>
+<div style="font-size:28px;font-weight:bold;letter-spacing:8px">7 4</div>
+<div style="font-size:12px;color:#006600;margin-top:10px">--... = 7 &nbsp;&nbsp; ....- = 4</div>
+</div>
+
+<div class="line" style="margin-top:20px"></div>
+<div class="line prompt">echo "74是什么意思？"</div>
+<div class="line dim">74 = 7月4日？</div>
+<div class="line dim">74 = 74号病房？</div>
+<div class="line dim">74 = 第74号样本？</div>
+<div class="line warning">74 = 井的笔画数？（井 = 4画...不对）</div>
+<div class="line error">74 = 张国强跳井的日期？（7月14日...不对）</div>
+<div class="line" style="margin-top:10px"></div>
+<div class="line info">[提示] 张国强的微博发布于2003年7月14日。</div>
+<div class="line info">[提示] 他在微博上只发了这串摩斯密码，然后就跳井了。</div>
+<div class="line info">[提示] 他想告诉我们什么？</div>
+
+<div class="line" style="margin-top:20px"></div>
+<div class="line prompt">grep -r "74" /secret/</div>
+<div class="line dim">matching_list.db: HLA-2003-074 （不存在）</div>
+<div class="line dim">admin_log.txt: "7月4日" （未提及）</div>
+<div class="line warning">underground_cam.avi: 第7分4秒 （画面异常）</div>
+<div class="line error">zhang_guoqiang_weibo.txt: --... ....- = 74</div>
+
+<div class="line" style="margin-top:20px"></div>
+<div class="line prompt">cat /secret/note.txt</div>
+<div class="line dim">（这是张国强留下的最后一张纸条，被夹在他的工作日记里）</div>
+<div class="line dim" style="margin-top:10px">"如果你看到这个，说明你已经找到了这里。"</div>
+<div class="line dim">"井底的东西，不是水鬼。是孩子们。"</div>
+<div class="line dim">"白浩然没有死。他在医院里。地下二层。"</div>
+<div class="line dim">"74是钥匙。用它打开你该打开的东西。"</div>
+<div class="line warning">"不要相信医院里的任何人。"</div>
+<div class="line error">"快跑。"</div>
+
+<div class="hidden-msg" id="hiddenMsg">
+<div class="title">⚠ 系统检测到你已经理解了</div>
+<div class="line">74不是日期，不是编号，不是笔画。</div>
+<div class="line">74是<span style="color:#ff0000;font-weight:bold">密码</span>。</div>
+<div class="line" style="margin-top:10px">在景月镇政府官网的镇史馆里，有一个上锁的档案。</div>
+<div class="line">密码就是<span style="color:#ff0000;font-weight:bold">74</span>。</div>
+<div class="line" style="margin-top:10px">那个档案里，记录着2003年洪水的真相。</div>
+<div class="line">记录着白浩然是谁。</div>
+<div class="line">记录着井底的孩子们。</div>
+<div class="line" style="margin-top:20px;color:#ff0000;font-size:16px">你找到我了吗？</div>
+<div class="line dim" style="margin-top:10px">—— 张国强（2003年7月14日）</div>
+</div>
+
+<div class="line" style="margin-top:30px"></div>
+<div class="line prompt"><span class="cursor"></span></div>
+</div>
+
+<div class="nav-links">
+<a href="home.html">← 断开连接</a>
+<a href="admin_log.html" class="red">管理员日志 →</a>
+<a href="matching_list.html" class="red">配型数据库 →</a>
+<a href="underground.html" class="red">地下二层 →</a>
+<a href="surgery_records.html" class="red">手术记录 →</a>
+<a href="bai_office.html" class="red">副院长办公室 →</a>
+<a href="flood_archive.html">洪水档案 →</a>
+</div>
+</div>
+<script>
+(function(){
+  try{sessionStorage.setItem('hospital_fear','1');}catch(e){}
+  // 3秒后显示隐藏信息
+  setTimeout(function(){
+    document.getElementById('hiddenMsg').classList.add('show');
+  },3000);
+  // 随机终端闪烁
+  setInterval(function(){
+    if(Math.random()>0.95){
+      document.querySelector('.terminal').style.opacity='0.7';
+      setTimeout(function(){document.querySelector('.terminal').style.opacity='1';},80);
+    }
+  },1500);
+})();
+</script>
+<div style="margin-top:30px;text-align:center">
+<button onclick="playMorseAudio()" style="background:transparent;border:1px solid #00ff00;color:#00ff00;padding:10px 24px;font-size:13px;cursor:pointer;font-family:inherit;border-radius:4px;letter-spacing:2px;transition:all .2s">▶ 播放摩斯密码音频</button>
+<p style="font-size:11px;color:#006600;margin-top:10px">（点击后收听 --... ....- 的滴嗒声）</p>
+</div>
+<script>
+function playMorseAudio(){
+  HospitalAudio.unlock();
+  HospitalAudio.playNumberMorse(74, function(){
+    console.log('Morse playback complete');
+  });
+}
+</script>
+</body>
+</html>
